@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.17.xsd">
+
+    <changeSet id="5" author="yourname">
+        <createTable tableName="tbl_quranic_seniority">
+            <column name="quranic_seniority_id" type="CHAR(32)">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="quranic_seniority_type" type="NVARCHAR(50)">
+                <constraints nullable="true"/>
+            </column>
+            <column name="quranic_seniority_amount" type="NVARCHAR(50)">
+                <constraints nullable="true"/>
+            </column>
+            <column name="quranic_seniority_max_amount" type="TINYINT">
+                <constraints nullable="true"/>
+            </column>
+        </createTable>
+    </changeSet>
+
+</databaseChangeLog>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.17.xsd">
+
+    <changeSet id="4" author="yourname">
+        <createTable tableName="tbl_registrar_power_limits">
+            <column name="registrar_power_limits_id" type="CHAR(32)">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="registrar_power_limits_encouragement_type_id" type="CHAR(32)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="registrar_power_limits_grade_id" type="CHAR(32)">
+                <constraints nullable="true"/>
+            </column>
+            <column name="registrar_power_limits_job_position_id" type="CHAR(32)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="registrar_power_limits_max_amount" type="DECIMAL(18,0)">
+                <constraints nullable="true"/>
+            </column>
+            <column name="registrar_power_limits_max_duration" type="TINYINT">
+                <constraints nullable="true"/>
+            </column>
+            <column name="registrar_power_limits_duration_type" type="TINYINT">
+                <constraints nullable="true"/>
+            </column>
+        </createTable>
+
+
+
+    </changeSet>
+
+</databaseChangeLog>

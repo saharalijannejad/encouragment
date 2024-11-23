@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd">
+
+    <!-- Include separate changelog files for each table -->
+    <include file="tables/tbl_encouragement_type.xml" relativeToChangelogFile="true" />
+    <include file="tables/tbl_encouragement_reason.xml" relativeToChangelogFile="true" />
+    <include file="tables/tbl_encouragement_reason_type.xml" relativeToChangelogFile="true" />
+    <include file="tables/tbl_quranic_seniority.xml" relativeToChangelogFile="true" />
+    <include file="tables/tbl_registrar_power_limits.xml" relativeToChangelogFile="true" />
+
+
+
+
+</databaseChangeLog>
