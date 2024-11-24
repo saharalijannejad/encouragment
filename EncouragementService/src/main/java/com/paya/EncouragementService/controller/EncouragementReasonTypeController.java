@@ -2,10 +2,14 @@ package com.paya.EncouragementService.controller;
 
 import com.paya.EncouragementService.entity.EncouragementReasonType;
 import com.paya.EncouragementService.service.EncouragementReasonTypeService;
+import io.swagger.v3.oas.annotations.Operation;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import java.util.List;
+
 import java.util.Optional;
 
 @RestController
@@ -19,30 +23,34 @@ public class EncouragementReasonTypeController {
         this.service = service;
     }
 
-    // گرفتن همه موارد
+    @Operation(summary = "Get all encouragement reason types with pagination and filtering")
     @GetMapping
-    public List<EncouragementReasonType> getAll() {
-        return service.getAll();
+    public Page<EncouragementReasonType> getAllWithFilters(
+            @RequestParam(required = false) String reasonId,
+            @RequestParam(required = false) String typeId,
+            @RequestParam(required = false) Double maxAmount,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size) {
+
+        Pageable pageable = PageRequest.of(page, size);
+        return service.getAllWithFilters(reasonId, typeId, maxAmount, pageable);
     }
 
-    // گرفتن یک مورد خاص بر اساس ID
+    @Operation(summary = "Get a specific encouragement reason type by ID")
     @GetMapping("/{id}")
     public ResponseEntity<EncouragementReasonType> getById(@PathVariable String id) {
         Optional<EncouragementReasonType> result = service.getById(id);
         return result.map(ResponseEntity::ok).orElseGet(() -> ResponseEntity.notFound().build());
     }
 
-    // ذخیره یا آپدیت یک مورد
+    @Operation(summary = "Create or update an encouragement reason type")
     @PostMapping
     public ResponseEntity<EncouragementReasonType> createOrUpdate(@RequestBody EncouragementReasonType encouragementReasonType) {
         EncouragementReasonType saved = service.save(encouragementReasonType);
-        System.out.println("Received: " + encouragementReasonType);
         return ResponseEntity.ok(saved);
     }
 
-
-
-    // حذف یک مورد
+    @Operation(summary = "Delete an encouragement reason type by ID")
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> delete(@PathVariable String id) {
         service.delete(id);
