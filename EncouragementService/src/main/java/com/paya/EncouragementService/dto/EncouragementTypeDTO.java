@@ -4,9 +4,8 @@ import lombok.Data;
 
 @Data
 public class EncouragementTypeDTO {
-
-    private String encouragementTypeId;
-    private String encouragementTypeTitle;
-    private boolean encouragementTypeStatus;
-    private byte encouragementTypeNatureType;
+    private String id;
+    private String title;
+    private Boolean isActive;
+    private Byte natureType;
 }
