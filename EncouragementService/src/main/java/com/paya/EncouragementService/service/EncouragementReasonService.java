@@ -1,10 +1,12 @@
 package com.paya.EncouragementService.service;
 
+import com.paya.EncouragementService.Specification.EncouragementReasonSpecification;
 import com.paya.EncouragementService.entity.EncouragementReason;
 import com.paya.EncouragementService.repository.EncouragementReasonRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 
 import java.util.Optional;
@@ -15,9 +17,12 @@ public class EncouragementReasonService {
     @Autowired
     private EncouragementReasonRepository repository;
 
-    // Get All with Pagination
-    public Page<EncouragementReason> getAll(Pageable pageable) {
-        return repository.findAll(pageable);
+    // Get All with Pagination and Filtering
+    public Page<EncouragementReason> getAll(String title, Boolean isActive, Pageable pageable) {
+        Specification<EncouragementReason> spec = Specification.where(EncouragementReasonSpecification.hasTitle(title))
+                .and(EncouragementReasonSpecification.isActive(isActive));
+
+        return repository.findAll(spec, pageable);
     }
 
     // Get by ID
@@ -25,12 +30,12 @@ public class EncouragementReasonService {
         return repository.findById(id);
     }
 
-    // Create new Encouragement Reason
+    // Create
     public EncouragementReason create(EncouragementReason encouragementReason) {
         return repository.save(encouragementReason);
     }
 
-    // Update Encouragement Reason (Patch)
+    // Update
     public EncouragementReason update(String id, EncouragementReason encouragementReason) {
         return repository.findById(id)
                 .map(existing -> {
@@ -41,7 +46,7 @@ public class EncouragementReasonService {
                 .orElseThrow(() -> new RuntimeException("Encouragement Reason not found"));
     }
 
-    // Delete by ID
+    // Delete
     public void delete(String id) {
         repository.deleteById(id);
     }
