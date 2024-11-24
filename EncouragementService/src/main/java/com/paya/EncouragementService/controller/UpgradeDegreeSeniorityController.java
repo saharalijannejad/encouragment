@@ -1,57 +1,59 @@
 package com.paya.EncouragementService.controller;
 
-import com.paya.EncouragementService.entity.UpgradeDegreeSeniority;
+import com.paya.EncouragementService.dto.UpgradeDegreeSeniorityDTO;
 import com.paya.EncouragementService.service.UpgradeDegreeSeniorityService;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
-
-/**
- * کنترلر برای عملیات CRUD ارشدیت
- */
 @RestController
 @RequestMapping("/api/upgrade-degree-seniority")
 public class UpgradeDegreeSeniorityController {
 
-    @Autowired
-    private UpgradeDegreeSeniorityService service;
+    private final UpgradeDegreeSeniorityService service;
 
-    /**
-     * دریافت همه رکوردها
-     */
-    @GetMapping
-    public ResponseEntity<List<UpgradeDegreeSeniority>> getAll() {
-        List<UpgradeDegreeSeniority> records = service.getAll();
-        return ResponseEntity.ok(records);
+    @Autowired
+    public UpgradeDegreeSeniorityController(UpgradeDegreeSeniorityService service) {
+        this.service = service;
     }
 
-    /**
-     * دریافت یک رکورد بر اساس ID
-     */
+    // Create or Update
+    @PostMapping
+    public ResponseEntity<UpgradeDegreeSeniorityDTO> createOrUpdate(@Valid @RequestBody UpgradeDegreeSeniorityDTO dto) {
+        UpgradeDegreeSeniorityDTO savedDTO = service.save(dto);
+        return ResponseEntity.status(HttpStatus.CREATED).body(savedDTO);
+    }
+
+    // Get by ID
     @GetMapping("/{id}")
-    public ResponseEntity<UpgradeDegreeSeniority> getById(@PathVariable String id) {
+    public ResponseEntity<UpgradeDegreeSeniorityDTO> getById(@PathVariable String id) {
         return service.getById(id)
                 .map(ResponseEntity::ok)
-                .orElse(ResponseEntity.notFound().build());
+                .orElseGet(() -> ResponseEntity.status(HttpStatus.NOT_FOUND).build());
     }
 
-    /**
-     * ایجاد یا بروزرسانی رکورد
-     */
-    @PostMapping
-    public ResponseEntity<UpgradeDegreeSeniority> createOrUpdate(@RequestBody UpgradeDegreeSeniority seniority) {
-        UpgradeDegreeSeniority saved = service.createOrUpdate(seniority);
-        return ResponseEntity.ok(saved);
-    }
-
-    /**
-     * حذف رکورد بر اساس ID
-     */
+    // Delete by ID
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteById(@PathVariable String id) {
         service.deleteById(id);
-        return ResponseEntity.noContent().build();
+        return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
+    }
+
+    // Get all with filters and pagination
+    @GetMapping
+    public ResponseEntity<Page<UpgradeDegreeSeniorityDTO>> getAllWithFilters(
+            UpgradeDegreeSeniorityDTO filters,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size) {
+
+        Pageable pageable = PageRequest.of(page, size);
+        Page<UpgradeDegreeSeniorityDTO> result = service.getAllWithFilters(filters, pageable);
+
+        return ResponseEntity.ok(result);
     }
 }
