@@ -11,8 +11,9 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 import java.util.Optional;
 
-@RestController
+@RestController // این حتماً باید باشد
 @RequestMapping("/api/encouragement-type")
+
 public class EncouragementTypeController {
 
     @Autowired
@@ -26,6 +27,7 @@ public class EncouragementTypeController {
      * @param natureType  Optional filter by nature type (0, 1, 2)
      * @return List of filtered encouragement types
      */
+
     @GetMapping
     public ResponseEntity<List<EncouragementType>> getEncouragementTypes(
             @RequestParam(required = false) String title,
@@ -34,6 +36,10 @@ public class EncouragementTypeController {
         List<EncouragementType> result = service.getEncouragementTypes(title, isActive, natureType);
         return ResponseEntity.ok(result);
     }
+
+
+
+
 
     /**
      * Create a new Encouragement Type or update an existing one.

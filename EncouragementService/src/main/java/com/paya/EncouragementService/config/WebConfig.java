@@ -9,11 +9,11 @@ public class WebConfig implements WebMvcConfigurer {
 
     @Override
     public void addCorsMappings(CorsRegistry registry) {
-        registry.addMapping("/**")  // Apply to all endpoints
-                .allowedOrigins("http://10.16.113.31:5174")  // Allow specific client IP
-                .allowedMethods("GET", "POST", "PUT", "DELETE","OPTIONS", "PATCH")  // Allow specific methods
-                .allowedHeaders("*")  // Allow all headers
-                .allowCredentials(true);  // Allow credentials (cookies, authorization headers, etc.)
+        registry.addMapping("/**")
+                .allowedOrigins("http://10.16.113.31:5174")
+                .allowedMethods("GET", "POST", "PUT", "DELETE","OPTIONS", "PATCH")
+                .allowedHeaders("*")
+                .allowCredentials(true);
     }
 }
 
