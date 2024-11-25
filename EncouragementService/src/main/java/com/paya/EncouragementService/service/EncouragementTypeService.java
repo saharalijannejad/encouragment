@@ -1,72 +1,53 @@
 package com.paya.EncouragementService.service;
 
+import com.paya.EncouragementService.Specification.EncouragementTypeSpecification;
 import com.paya.EncouragementService.dto.EncouragementTypeDTO;
 import com.paya.EncouragementService.entity.EncouragementType;
 import com.paya.EncouragementService.repository.EncouragementTypeRepository;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
-import lombok.extern.slf4j.Slf4j;
+import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
 
 @Service
-@Slf4j  // اینجا برای استفاده از log
 public class EncouragementTypeService {
 
     @Autowired
-    private EncouragementTypeRepository encouragementTypeRepository;
+    private EncouragementTypeRepository repository;
 
-    // برای ایجاد یا به‌روزرسانی
-    public EncouragementType createOrUpdateEncouragementType(EncouragementTypeDTO encouragementTypeDTO) {
-        try {
-            EncouragementType encouragementType;
+    public List<EncouragementType> getEncouragementTypes(String title, Boolean isActive, Integer natureType) {
+        Specification<EncouragementType> spec = Specification.where(EncouragementTypeSpecification.filterByTitle(title))
+                .and(EncouragementTypeSpecification.filterByStatus(isActive))
+                .and(EncouragementTypeSpecification.filterByNatureType(natureType));
+        return repository.findAll(spec);
+    }
 
-            if (encouragementTypeDTO.getEncouragementTypeId() == null) {
-                // اگر ID وجود ندارد، یعنی می‌خواهیم رکورد جدید ایجاد کنیم
-                encouragementType = new EncouragementType(
-                        null,  // برای رکورد جدید، ID را null می‌گذاریم تا دیتابیس خودش ID جدید بسازد
-                        encouragementTypeDTO.getEncouragementTypeTitle(),
-                        encouragementTypeDTO.isEncouragementTypeIsActive(),
-                        encouragementTypeDTO.getEncouragementTypeNatureType()
-                );
-                log.info("Creating new EncouragementType with title: {}", encouragementTypeDTO.getEncouragementTypeTitle());
-            } else {
-                // اگر ID وجود دارد، یعنی می‌خواهیم رکورد موجود را به‌روزرسانی کنیم
-                encouragementType = encouragementTypeRepository.findById(encouragementTypeDTO.getEncouragementTypeId())
-                        .orElseThrow(() -> {
-                            String errorMsg = "EncouragementType with ID " + encouragementTypeDTO.getEncouragementTypeId() + " not found";
-                            log.error(errorMsg);
-                            return new IllegalArgumentException(errorMsg);
-                        });
+    public EncouragementType createOrUpdateEncouragementType(EncouragementTypeDTO dto) {
+        EncouragementType entity;
 
-                // به‌روزرسانی مقادیر رکورد
-                encouragementType.setEncouragementTypeTitle(encouragementTypeDTO.getEncouragementTypeTitle());
-                encouragementType.setEncouragementTypeIsActive(encouragementTypeDTO.isEncouragementTypeIsActive());
-                encouragementType.setEncouragementTypeNatureType(encouragementTypeDTO.getEncouragementTypeNatureType());
-
-                log.info("Updating EncouragementType with ID: {}", encouragementTypeDTO.getEncouragementTypeId());
-            }
-
-            // ذخیره رکورد (ایجاد یا به‌روزرسانی)
-            return encouragementTypeRepository.save(encouragementType);
-        } catch (Exception e) {
-            log.error("Error while creating or updating encouragement type", e);
-            throw new RuntimeException("Error while creating or updating encouragement type", e);
+        if (dto.getEncouragementTypeId() != null) {
+            // Find existing entity for update
+            entity = repository.findById(dto.getEncouragementTypeId())
+                    .orElseThrow(() -> new IllegalArgumentException("Entity with ID not found"));
+        } else {
+            // Create new entity
+            entity = new EncouragementType();
+            entity.setEncouragementTypeId(UUID.randomUUID().toString().replace("-", ""));
         }
+
+        entity.setEncouragementTypeTitle(dto.getEncouragementTypeTitle());
+        entity.setEncouragementTypeIsActive(dto.getEncouragementTypeIsActive());
+        entity.setEncouragementTypeNatureType(dto.getEncouragementTypeNatureType());
+
+        return repository.save(entity);
+    }
+    public Optional<EncouragementType> getEncouragementTypeById(String id) {
+        return repository.findById(id);
     }
 
-    // برای دریافت تمام داده‌ها با پشتیبانی از pagination
-    public Page<EncouragementType> getAllEncouragementTypes(Pageable pageable) {
-        return encouragementTypeRepository.findAll(pageable);
-    }
-
-    // برای دریافت یک داده خاص با id
-    public EncouragementType getEncouragementTypeById(String id) {
-        return encouragementTypeRepository.findById(id).orElse(null);
-    }
-
-    // برای حذف یک داده
     public void deleteEncouragementType(String id) {
-        encouragementTypeRepository.deleteById(id);
+        repository.deleteById(id);
     }
 }

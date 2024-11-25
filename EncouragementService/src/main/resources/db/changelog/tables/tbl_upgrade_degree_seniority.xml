@@ -13,8 +13,9 @@
             </not>
         </preConditions>
 
+        <!-- ایجاد جدول tbl_upgrade_degree_seniority -->
         <createTable tableName="tbl_upgrade_degree_seniority">
-            <column name="upgrade_degree_seniority_id" type="CHAR(32)">
+            <column name="upgrade_degree_seniority_id" type="uniqueidentifier">
                 <constraints primaryKey="true" nullable="false"/>
             </column>
             <column name="upgrade_degree_seniority_from_degree" type="TINYINT">
@@ -30,6 +31,14 @@
                 <constraints nullable="true"/>
             </column>
         </createTable>
+    </changeSet>
+
+    <!-- تغییر برای اضافه کردن مقدار پیش‌فرض برای شناسه upgrade_degree_seniority_id -->
+    <changeSet id="8-add-default-upgrade_degree_seniority_id" author="yourname">
+        <addDefaultValue
+            tableName="tbl_upgrade_degree_seniority"
+            columnName="upgrade_degree_seniority_id"
+            defaultValue="NEWID()"/>
     </changeSet>
 
 </databaseChangeLog>

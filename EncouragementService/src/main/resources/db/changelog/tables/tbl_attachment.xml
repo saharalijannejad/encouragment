@@ -5,9 +5,10 @@
     xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
         http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.17.xsd">
 
+    <!-- تغییر برای ایجاد جدول tbl_attachment -->
     <changeSet id="12" author="yourname">
         <createTable tableName="tbl_attachment">
-            <column name="attachment_id" type="CHAR(32)">
+            <column name="attachment_id" type="uniqueidentifier">
                 <constraints primaryKey="true" nullable="false"/>
             </column>
             <column name="attachment_file" type="NVARCHAR(MAX)">
@@ -26,6 +27,14 @@
                 <constraints nullable="true"/>
             </column>
         </createTable>
+    </changeSet>
+
+    <!-- تغییر برای اضافه کردن مقدار پیش‌فرض برای شناسه attachment_id -->
+    <changeSet id="13-add-default-attachment_id" author="yourname">
+        <addDefaultValue
+            tableName="tbl_attachment"
+            columnName="attachment_id"
+            defaultValue="NEWID()"/>
     </changeSet>
 
 </databaseChangeLog>

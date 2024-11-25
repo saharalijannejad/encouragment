@@ -5,30 +5,39 @@
         xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
         http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd">
 
+    <!-- تغییر برای ایجاد جدول tbl_encouragement_reason_type -->
     <changeSet id="3-create-tbl-encouragement-reason-type" author="your_name">
         <createTable tableName="tbl_encouragement_reason_type">
-            <column name="encouragement_reason_type_id" type="char(32)">
-                <constraints primaryKey="true" nullable="false" />
+            <column name="encouragement_reason_type_id" type="uniqueidentifier">
+                <constraints primaryKey="true" nullable="false"/>
             </column>
             <column name="encouragement_reason_type_encouragement_reason_id" type="char(32)">
-                <constraints nullable="false" />
+                <constraints nullable="false"/>
             </column>
             <column name="encouragement_reason_type_encouragement_type_id" type="char(32)">
-                <constraints nullable="false" />
+                <constraints nullable="false"/>
             </column>
             <column name="encouragement_reason_type_max_amount" type="decimal(18,0)">
-                <constraints nullable="true" />
+                <constraints nullable="true"/>
             </column>
             <column name="encouragement_reason_type_max_duration" type="tinyint">
-                <constraints nullable="true" />
+                <constraints nullable="true"/>
             </column>
             <column name="encouragement_reason_type_duration_type" type="tinyint">
-                <constraints nullable="true" />
+                <constraints nullable="true"/>
             </column>
         </createTable>
 
         <comment>Encoding for encouragement_reason_type_duration_type:
             0=Hour, 1=Day, 2=Week, 3=Month, 4=Year</comment>
+    </changeSet>
+
+    <!-- تغییر برای تنظیم مقدار پیش‌فرض برای شناسه -->
+    <changeSet id="4-add-default-encouragement_reason_type_id" author="your_name">
+        <addDefaultValue
+            tableName="tbl_encouragement_reason_type"
+            columnName="encouragement_reason_type_id"
+            defaultValue="NEWID()"/>
     </changeSet>
 
 </databaseChangeLog>

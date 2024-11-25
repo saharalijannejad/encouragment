@@ -5,9 +5,10 @@
     xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
         http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.17.xsd">
 
+    <!-- تغییر برای ایجاد جدول tbl_quranic_seniority -->
     <changeSet id="5" author="yourname">
         <createTable tableName="tbl_quranic_seniority">
-            <column name="quranic_seniority_id" type="CHAR(32)">
+            <column name="quranic_seniority_id" type="uniqueidentifier">
                 <constraints primaryKey="true" nullable="false"/>
             </column>
             <column name="quranic_seniority_type" type="NVARCHAR(50)">
@@ -20,6 +21,14 @@
                 <constraints nullable="true"/>
             </column>
         </createTable>
+    </changeSet>
+
+    <!-- تغییر برای اضافه کردن مقدار پیش‌فرض برای شناسه quranic_seniority_id -->
+    <changeSet id="6-add-default-quranic_seniority_id" author="yourname">
+        <addDefaultValue
+            tableName="tbl_quranic_seniority"
+            columnName="quranic_seniority_id"
+            defaultValue="NEWID()"/>
     </changeSet>
 
 </databaseChangeLog>

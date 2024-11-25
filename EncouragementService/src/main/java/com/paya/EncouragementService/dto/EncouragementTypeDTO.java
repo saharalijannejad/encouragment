@@ -1,16 +1,22 @@
 package com.paya.EncouragementService.dto;
 
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import jakarta.validation.constraints.NotNull;
+import lombok.*;
 
-@Data
+@Getter
+@Setter
 @NoArgsConstructor
 @AllArgsConstructor
+@Data
 public class EncouragementTypeDTO {
+    private String encouragementTypeId; // nullable for new records
 
-    private String encouragementTypeId;  // همانطور که در Entity از UUID استفاده می‌شود، در DTO می‌توانید از String استفاده کنید
+    @NotNull(message = "Title is required")
     private String encouragementTypeTitle;
-    private boolean encouragementTypeIsActive;
-    private byte encouragementTypeNatureType;
+
+    @NotNull(message = "Active status is required")
+    private Boolean encouragementTypeIsActive;
+
+    @NotNull(message = "Nature type is required")
+    private Integer encouragementTypeNatureType;
 }

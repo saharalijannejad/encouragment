@@ -1,36 +1,17 @@
-<?xml version="1.0" encoding="UTF-8"?>
 <databaseChangeLog
     xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
     xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
         http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd">
 
-    <changeSet id="1-create-tbl-encouragement-type" author="your_name">
+    <changeSet id="1" author="user">
         <createTable tableName="tbl_encouragement_type">
-            <column name="encouragement_type_id" type="uniqueidentifier">
-                <constraints primaryKey="true" nullable="false"/>
+            <column name="encouragement_type_id" type="char(32)">
+                <constraints primaryKey="true"/>
             </column>
-            <column name="encouragement_type_title" type="nvarchar(50)">
-                <constraints nullable="false"/>
-            </column>
-            <column name="encouragement_type_is_active" type="bit">
-                <constraints nullable="false"/>
-            </column>
-            <column name="encouragement_type_nature_type" type="tinyint">
-                <constraints nullable="false"/>
-            </column>
+            <column name="encouragement_type_title" type="nvarchar(50)"/>
+            <column name="encouragement_type_is_active" type="bit"/>
+            <column name="encouragement_type_nature_type" type="tinyint"/>
         </createTable>
-        
-        <comment>Encoding for encouragement_type_is_active: 0=Inactive, 1=Active</comment>
-        <comment>Encoding for encouragement_type_nature_type: 0=No Nature, 1=Monetary, 2=Time-bound</comment>
     </changeSet>
-
-    <!-- تغییر برای اضافه کردن مقدار پیش‌فرض -->
-    <changeSet id="2-add-default-encouragement_type_id" author="your_name">
-        <addDefaultValue
-            tableName="tbl_encouragement_type"
-            columnName="encouragement_type_id"
-            defaultValue="NEWID()"/>
-    </changeSet>
-
 </databaseChangeLog>

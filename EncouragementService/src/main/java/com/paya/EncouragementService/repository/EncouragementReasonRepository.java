@@ -4,5 +4,6 @@ import com.paya.EncouragementService.entity.EncouragementReason;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 
-public interface EncouragementReasonRepository extends JpaRepository<EncouragementReason, String>, JpaSpecificationExecutor<EncouragementReason> {
+public interface EncouragementReasonRepository
+        extends JpaRepository<EncouragementReason, String>, JpaSpecificationExecutor<EncouragementReason> {
 }

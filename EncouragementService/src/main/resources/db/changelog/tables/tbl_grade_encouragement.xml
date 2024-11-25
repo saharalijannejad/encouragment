@@ -5,9 +5,10 @@
     xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
         http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.17.xsd">
 
+    <!-- تغییر برای ایجاد جدول tbl_grade_encouragement -->
     <changeSet id="11" author="yourname">
         <createTable tableName="tbl_grade_encouragement">
-            <column name="grade_encouragement_id" type="CHAR(32)">
+            <column name="grade_encouragement_id" type="uniqueidentifier">
                 <constraints primaryKey="true" nullable="false"/>
             </column>
             <column name="grade_encouragement_new_grade" type="TINYINT">
@@ -23,6 +24,14 @@
                 <constraints nullable="true"/>
             </column>
         </createTable>
+    </changeSet>
+
+    <!-- تغییر برای اضافه کردن مقدار پیش‌فرض برای شناسه grade_encouragement_id -->
+    <changeSet id="12-add-default-grade_encouragement_id" author="yourname">
+        <addDefaultValue
+            tableName="tbl_grade_encouragement"
+            columnName="grade_encouragement_id"
+            defaultValue="NEWID()"/>
     </changeSet>
 
 </databaseChangeLog>

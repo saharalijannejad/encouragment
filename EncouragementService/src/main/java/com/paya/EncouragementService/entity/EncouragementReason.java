@@ -1,22 +1,25 @@
 package com.paya.EncouragementService.entity;
 
 import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+
 @Data
+@AllArgsConstructor
 @NoArgsConstructor
 @Entity
 @Table(name = "tbl_encouragement_reason")
 public class EncouragementReason {
 
     @Id
-    @Column(name = "encouragement_reason_id", length = 32, nullable = false)
-    private String id;
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    private String encouragementReasonId;
 
-    @Column(name = "encouragement_reason_title", length = 50, nullable = false)
-    private String title;
+    @Column(nullable = false, length = 50)
+    private String encouragementReasonTitle;
 
-    @Column(name = "encouragement_reason_is_active", nullable = false)
-    private Boolean isActive;
+    @Column(nullable = false)
+    private boolean encouragementReasonIsActive;
 }

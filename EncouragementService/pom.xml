@@ -43,7 +43,7 @@
 		<dependency>
 			<groupId>org.projectlombok</groupId>
 			<artifactId>lombok</artifactId>
-			<version>1.18.30</version> <!-- Ensure latest version -->
+			<version>1.18.30</version>
 			<scope>provided</scope>
 		</dependency>
 
@@ -52,12 +52,6 @@
 			<groupId>com.microsoft.sqlserver</groupId>
 			<artifactId>mssql-jdbc</artifactId>
 			<scope>runtime</scope>
-		</dependency>
-
-		<!-- Spring Boot Logging (automatically configured by Spring Boot) -->
-		<dependency>
-			<groupId>org.springframework.boot</groupId>
-			<artifactId>spring-boot-starter-logging</artifactId>
 		</dependency>
 
 		<!-- Springdoc OpenAPI for API documentation -->
