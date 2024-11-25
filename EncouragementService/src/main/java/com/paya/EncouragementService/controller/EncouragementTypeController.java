@@ -3,51 +3,64 @@ package com.paya.EncouragementService.controller;
 import com.paya.EncouragementService.dto.EncouragementTypeDTO;
 import com.paya.EncouragementService.entity.EncouragementType;
 import com.paya.EncouragementService.service.EncouragementTypeService;
-import io.swagger.v3.oas.annotations.Operation;
-import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/encouragement-types")
-@Tag(name = "Encouragement Type Controller", description = "CRUD and filtering APIs for Encouragement Type")
 public class EncouragementTypeController {
 
     @Autowired
-    private EncouragementTypeService service;
+    private EncouragementTypeService encouragementTypeService;
 
-    @Operation(summary = "Get all encouragement types with optional filters and pagination")
-    @GetMapping
-    public Page<EncouragementType> getAll(Pageable pageable,
-                                          @RequestParam(required = false) String title,
-                                          @RequestParam(required = false) Boolean isActive,
-                                          @RequestParam(required = false) Byte natureType) {
-        return service.getAll(pageable, title, isActive, natureType);
-    }
-
-    @Operation(summary = "Get an encouragement type by ID")
-    @GetMapping("/{id}")
-    public EncouragementType getById(@PathVariable String id) {
-        return service.getById(id).orElseThrow(() -> new RuntimeException("Encouragement Type not found"));
-    }
-
-    @Operation(summary = "Create a new encouragement type")
+    // برای ایجاد یا به‌روزرسانی EncouragementType
     @PostMapping
-    public EncouragementType create(@RequestBody EncouragementTypeDTO dto) {
-        return service.create(dto);
+    public ResponseEntity<EncouragementType> createOrUpdateEncouragementType(@RequestBody EncouragementTypeDTO encouragementTypeDTO) {
+        try {
+            EncouragementType encouragementType = encouragementTypeService.createOrUpdateEncouragementType(encouragementTypeDTO);
+            return new ResponseEntity<>(encouragementType, HttpStatus.CREATED);
+        } catch (Exception e) {
+            return new ResponseEntity<>(null, HttpStatus.INTERNAL_SERVER_ERROR);
+        }
     }
 
-    @Operation(summary = "Update an existing encouragement type")
-    @PatchMapping("/{id}")
-    public EncouragementType update(@PathVariable String id, @RequestBody EncouragementTypeDTO dto) {
-        return service.update(id, dto);
+    // برای دریافت تمام داده‌ها با pagination
+    @GetMapping
+    public ResponseEntity<Page<EncouragementType>> getAllEncouragementTypes(Pageable pageable) {
+        try {
+            Page<EncouragementType> encouragementTypes = encouragementTypeService.getAllEncouragementTypes(pageable);
+            return new ResponseEntity<>(encouragementTypes, HttpStatus.OK);
+        } catch (Exception e) {
+            return new ResponseEntity<>(null, HttpStatus.INTERNAL_SERVER_ERROR);
+        }
     }
 
-    @Operation(summary = "Delete an encouragement type by ID")
+    // برای دریافت یک داده خاص با id
+    @GetMapping("/{id}")
+    public ResponseEntity<EncouragementType> getEncouragementTypeById(@PathVariable("id") String id) {
+        try {
+            EncouragementType encouragementType = encouragementTypeService.getEncouragementTypeById(id);
+            if (encouragementType == null) {
+                return new ResponseEntity<>(null, HttpStatus.NOT_FOUND);
+            }
+            return new ResponseEntity<>(encouragementType, HttpStatus.OK);
+        } catch (Exception e) {
+            return new ResponseEntity<>(null, HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+    }
+
+    // برای حذف یک داده با id
     @DeleteMapping("/{id}")
-    public void delete(@PathVariable String id) {
-        service.delete(id);
+    public ResponseEntity<HttpStatus> deleteEncouragementType(@PathVariable("id") String id) {
+        try {
+            encouragementTypeService.deleteEncouragementType(id);
+            return new ResponseEntity<>(HttpStatus.NO_CONTENT);
+        } catch (Exception e) {
+            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
+        }
     }
 }
