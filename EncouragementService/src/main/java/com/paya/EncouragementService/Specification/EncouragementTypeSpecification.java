@@ -8,16 +8,16 @@ public class EncouragementTypeSpecification {
 
     public static Specification<EncouragementType> filterByTitle(String title) {
         return (root, query, criteriaBuilder) ->
-                title != null ? criteriaBuilder.like(root.get("encouragementTypeTitle"), "%" + title + "%") : criteriaBuilder.conjunction();
+                title == null ? null : criteriaBuilder.like(root.get("encouragementTypeTitle"), "%" + title + "%");
     }
 
     public static Specification<EncouragementType> filterByStatus(Boolean isActive) {
         return (root, query, criteriaBuilder) ->
-                isActive != null ? criteriaBuilder.equal(root.get("encouragementTypeIsActive"), isActive) : criteriaBuilder.conjunction();
+                isActive == null ? null : criteriaBuilder.equal(root.get("encouragementTypeIsActive"), isActive);
     }
 
     public static Specification<EncouragementType> filterByNatureType(Integer natureType) {
         return (root, query, criteriaBuilder) ->
-                natureType != null ? criteriaBuilder.equal(root.get("encouragementTypeNatureType"), natureType) : criteriaBuilder.conjunction();
+                natureType == null ? null : criteriaBuilder.equal(root.get("encouragementTypeNatureType"), natureType);
     }
 }

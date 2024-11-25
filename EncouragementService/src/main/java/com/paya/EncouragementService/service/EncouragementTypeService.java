@@ -1,13 +1,14 @@
 package com.paya.EncouragementService.service;
 
-import com.paya.EncouragementService.Specification.EncouragementTypeSpecification;
 import com.paya.EncouragementService.dto.EncouragementTypeDTO;
 import com.paya.EncouragementService.entity.EncouragementType;
 import com.paya.EncouragementService.repository.EncouragementTypeRepository;
+import com.paya.EncouragementService.Specification.EncouragementTypeSpecification;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
-import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -17,37 +18,42 @@ public class EncouragementTypeService {
     @Autowired
     private EncouragementTypeRepository repository;
 
-    public List<EncouragementType> getEncouragementTypes(String title, Boolean isActive, Integer natureType) {
-        Specification<EncouragementType> spec = Specification.where(EncouragementTypeSpecification.filterByTitle(title))
-                .and(EncouragementTypeSpecification.filterByStatus(isActive))
-                .and(EncouragementTypeSpecification.filterByNatureType(natureType));
-        return repository.findAll(spec);
-    }
-
-    public EncouragementType createOrUpdateEncouragementType(EncouragementTypeDTO dto) {
-        EncouragementType entity;
-
-        if (dto.getEncouragementTypeId() != null) {
-            // Find existing entity for update
-            entity = repository.findById(dto.getEncouragementTypeId())
-                    .orElseThrow(() -> new IllegalArgumentException("Entity with ID not found"));
-        } else {
-            // Create new entity
-            entity = new EncouragementType();
-            entity.setEncouragementTypeId(UUID.randomUUID().toString().replace("-", ""));
-        }
-
+    // Create a new EncouragementType
+    public EncouragementType createEncouragementType(EncouragementTypeDTO dto) {
+        EncouragementType entity = new EncouragementType();
+        entity.setEncouragementTypeId(UUID.randomUUID().toString().replace("-", ""));
         entity.setEncouragementTypeTitle(dto.getEncouragementTypeTitle());
         entity.setEncouragementTypeIsActive(dto.getEncouragementTypeIsActive());
         entity.setEncouragementTypeNatureType(dto.getEncouragementTypeNatureType());
-
         return repository.save(entity);
     }
-    public Optional<EncouragementType> getEncouragementTypeById(String id) {
-        return repository.findById(id);
+
+    // Update an existing EncouragementType
+    public EncouragementType updateEncouragementType(EncouragementTypeDTO dto) {
+        EncouragementType entity = repository.findById(dto.getEncouragementTypeId())
+                .orElseThrow(() -> new IllegalArgumentException("Entity with ID not found"));
+        entity.setEncouragementTypeTitle(dto.getEncouragementTypeTitle());
+        entity.setEncouragementTypeIsActive(dto.getEncouragementTypeIsActive());
+        entity.setEncouragementTypeNatureType(dto.getEncouragementTypeNatureType());
+        return repository.save(entity);
     }
 
+    // Pagination with Filtering
+    public Page<EncouragementType> getEncouragementTypes(String title, Boolean isActive, Integer natureType, int page, int size) {
+        Specification<EncouragementType> spec = Specification
+                .where(EncouragementTypeSpecification.filterByTitle(title))
+                .and(EncouragementTypeSpecification.filterByStatus(isActive))
+                .and(EncouragementTypeSpecification.filterByNatureType(natureType));
+
+        return repository.findAll(spec, PageRequest.of(page, size));
+    }
+
+    // Delete an EncouragementType
     public void deleteEncouragementType(String id) {
         repository.deleteById(id);
+    }
+
+    public Optional<EncouragementType> getEncouragementTypeById(String id) {
+        return repository.findById(id);
     }
 }
