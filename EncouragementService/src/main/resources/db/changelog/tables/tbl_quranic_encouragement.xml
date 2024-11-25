@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.11.xsd">
+
+    <changeSet id="1-create-tbl_quranic_encouragement" author="your-name">
+        <createTable tableName="tbl_quranic_encouragement">
+            <column name="quranic_encouragement_id" type="CHAR(32)">
+                <constraints primaryKey="true" nullable="false" />
+            </column>
+            <column name="quranic_encouragement_quranic_seniority_id" type="CHAR(32)">
+                <constraints nullable="false" />
+            </column>
+            <column name="quranic_encouragement_registrar_personnel_id" type="CHAR(32)">
+                <constraints nullable="false" />
+            </column>
+            <column name="quranic_encouragement_related_personnel_id" type="CHAR(32)">
+                <constraints nullable="false" />
+            </column>
+            <column name="quranic_encouragement_created_at" type="DATE">
+                <constraints nullable="true" />
+            </column>
+            <column name="quranic_encouragement_amount" type="TINYINT">
+                <constraints nullable="true" />
+            </column>
+            <column name="quranic_encouragement_updated_at" type="DATE">
+                <constraints nullable="true" />
+            </column>
+        </createTable>
+
+       
+    </changeSet>
+</databaseChangeLog>
