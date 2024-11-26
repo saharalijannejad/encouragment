@@ -5,12 +5,14 @@ import com.paya.EncouragementService.dto.EducationalLevelGradeDTO;
 import com.paya.EncouragementService.entity.EducationalLevelGrade;
 import com.paya.EncouragementService.repository.EducationalLevelGradeRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 
 import java.util.Optional;
+import java.util.UUID;
 
 @Service
 public class EducationalLevelGradeService {
@@ -18,53 +20,42 @@ public class EducationalLevelGradeService {
     @Autowired
     private EducationalLevelGradeRepository repository;
 
-    // Get all records with filters and pagination
-    public Page<EducationalLevelGradeDTO> getAllPagedWithFilters(
-            String id,
-            Byte degree,
-            String grade,
-            Boolean status,
-            int page,
-            int size) {
-
-        Specification<EducationalLevelGrade> spec = EducationalLevelGradeSpecification.getFilterSpecification(id, degree, grade, status);
-        Page<EducationalLevelGrade> entityPage = repository.findAll(spec, PageRequest.of(page, size));
-        return entityPage.map(this::convertToDTO);
+    // Create
+    public EducationalLevelGrade createEducationalLevelGrade(EducationalLevelGradeDTO dto) {
+        EducationalLevelGrade entity = new EducationalLevelGrade();
+        entity.setEducationalLevelGradeId(UUID.randomUUID().toString().replace("-", ""));
+        entity.setEducationalLevelGradeDegree(dto.getEducationalLevelGradeDegree());
+        entity.setEducationalLevelGradeGrade(dto.getEducationalLevelGradeGrade());
+        entity.setEducationalLevelGradeIsActive(dto.getEducationalLevelGradeIsActive());
+        return repository.save(entity);
     }
 
-    // Get a record by ID
-    public EducationalLevelGradeDTO getById(String id) {
-        Optional<EducationalLevelGrade> entity = repository.findById(id);
-        return entity.map(this::convertToDTO).orElse(null);
+    // Update
+    public EducationalLevelGrade updateEducationalLevelGrade(EducationalLevelGradeDTO dto) {
+        EducationalLevelGrade entity = repository.findById(dto.getEducationalLevelGradeId())
+                .orElseThrow(() -> new IllegalArgumentException("Entity with ID not found"));
+        entity.setEducationalLevelGradeDegree(dto.getEducationalLevelGradeDegree());
+        entity.setEducationalLevelGradeGrade(dto.getEducationalLevelGradeGrade());
+        entity.setEducationalLevelGradeIsActive(dto.getEducationalLevelGradeIsActive());
+        return repository.save(entity);
     }
 
-    // Create or Update a record
-    public EducationalLevelGradeDTO createOrUpdate(EducationalLevelGradeDTO dto) {
-        EducationalLevelGrade entity = convertToEntity(dto);
-        EducationalLevelGrade saved = repository.save(entity);
-        return convertToDTO(saved);
+    // Pagination with Filtering
+    public Page<EducationalLevelGrade> getEducationalLevelGrades(Integer degree, String grade, Boolean isActive, int page, int size) {
+        Specification<EducationalLevelGrade> spec = Specification
+                .where(EducationalLevelGradeSpecification.filterByDegree(degree))
+                .and(EducationalLevelGradeSpecification.filterByGrade(grade))
+                .and(EducationalLevelGradeSpecification.filterByStatus(isActive));
+
+        return repository.findAll(spec, PageRequest.of(page, size));
     }
 
-    // Delete by ID
-    public void deleteById(String id) {
+    // Delete
+    public void deleteEducationalLevelGrade(String id) {
         repository.deleteById(id);
     }
 
-    private EducationalLevelGradeDTO convertToDTO(EducationalLevelGrade entity) {
-        EducationalLevelGradeDTO dto = new EducationalLevelGradeDTO();
-        dto.setId(entity.getId());
-        dto.setDegree(entity.getDegree());
-        dto.setGrade(entity.getGrade());
-        dto.setStatus(entity.getStatus());
-        return dto;
-    }
-
-    private EducationalLevelGrade convertToEntity(EducationalLevelGradeDTO dto) {
-        EducationalLevelGrade entity = new EducationalLevelGrade();
-        entity.setId(dto.getId());
-        entity.setDegree(dto.getDegree());
-        entity.setGrade(dto.getGrade());
-        entity.setStatus(dto.getStatus());
-        return entity;
+    public Optional<EducationalLevelGrade> getEducationalLevelGradeById(String id) {
+        return repository.findById(id);
     }
 }

@@ -1,31 +1,23 @@
 package com.paya.EncouragementService.Specification;
 
+
 import com.paya.EncouragementService.entity.EducationalLevelGrade;
 import org.springframework.data.jpa.domain.Specification;
-import org.springframework.util.StringUtils;
 
 public class EducationalLevelGradeSpecification {
 
-    public static Specification<EducationalLevelGrade> getFilterSpecification(String id, Byte degree, String grade, Boolean status) {
-        return (root, query, criteriaBuilder) -> {
-            // Filters for the ID
-            if (StringUtils.hasText(id)) {
-                query.where(criteriaBuilder.equal(root.get("id"), id));
-            }
-            // Filters for the degree
-            if (degree != null) {
-                query.where(criteriaBuilder.equal(root.get("degree"), degree));
-            }
-            // Filters for the grade
-            if (StringUtils.hasText(grade)) {
-                query.where(criteriaBuilder.like(root.get("grade"), "%" + grade + "%"));
-            }
-            // Filters for the status
-            if (status != null) {
-                query.where(criteriaBuilder.equal(root.get("status"), status));
-            }
+    public static Specification<EducationalLevelGrade> filterByDegree(Integer degree) {
+        return (root, query, criteriaBuilder) ->
+                degree == null ? null : criteriaBuilder.equal(root.get("educationalLevelGradeDegree"), degree);
+    }
 
-            return query.getRestriction();
-        };
+    public static Specification<EducationalLevelGrade> filterByGrade(String grade) {
+        return (root, query, criteriaBuilder) ->
+                grade == null ? null : criteriaBuilder.equal(root.get("educationalLevelGradeGrade"), grade);
+    }
+
+    public static Specification<EducationalLevelGrade> filterByStatus(Boolean isActive) {
+        return (root, query, criteriaBuilder) ->
+                isActive == null ? null : criteriaBuilder.equal(root.get("educationalLevelGradeIsActive"), isActive);
     }
 }

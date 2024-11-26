@@ -1,6 +1,7 @@
 package com.paya.EncouragementService.entity;
 
 import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
@@ -8,18 +9,19 @@ import lombok.NoArgsConstructor;
 @Table(name = "tbl_educational_level_grade")
 @Data
 @NoArgsConstructor
+@AllArgsConstructor
 public class EducationalLevelGrade {
 
     @Id
-    @Column(name = "educational_level_grade_id", length = 32, nullable = false)
-    private String id;
+    @Column(name = "educational_level_grade_id", nullable = false, length = 32)
+    private String educationalLevelGradeId;
 
-    @Column(name = "educational_level_grade_degree")
-    private Byte degree;
+    @Column(name = "educational_level_grade_degree", nullable = false)
+    private Integer educationalLevelGradeDegree;
 
-    @Column(name = "educational_level_grade_grade", length = 32, nullable = false)
-    private String grade;
+    @Column(name = "educational_level_grade_grade", nullable = false, length = 32)
+    private String educationalLevelGradeGrade;
 
-    @Column(name = "educational_level_grade_status")
-    private Boolean status;
+    @Column(name = "educational_level_grade_is_active", nullable = false)
+    private Boolean educationalLevelGradeIsActive;
 }

@@ -1,54 +1,55 @@
 package com.paya.EncouragementService.controller;
 
 import com.paya.EncouragementService.dto.EducationalLevelGradeDTO;
+import com.paya.EncouragementService.entity.EducationalLevelGrade;
 import com.paya.EncouragementService.service.EducationalLevelGradeService;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.data.domain.Page;
 
 @RestController
-@RequestMapping("/api/educational-level-grades")
+@RequestMapping("/api/educational-level-grade")
 public class EducationalLevelGradeController {
 
     @Autowired
     private EducationalLevelGradeService service;
 
-    // Get all records with filters and pagination
+    @PostMapping("/create")
+    public ResponseEntity<EducationalLevelGrade> createEducationalLevelGrade(@RequestBody @Valid EducationalLevelGradeDTO dto) {
+        EducationalLevelGrade entity = service.createEducationalLevelGrade(dto);
+        return ResponseEntity.status(201).body(entity);
+    }
+
+    @PutMapping("/update")
+    public ResponseEntity<EducationalLevelGrade> updateEducationalLevelGrade(@RequestBody @Valid EducationalLevelGradeDTO dto) {
+        EducationalLevelGrade entity = service.updateEducationalLevelGrade(dto);
+        return ResponseEntity.ok(entity);
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<EducationalLevelGrade> getEducationalLevelGradeById(@PathVariable String id) {
+        return service.getEducationalLevelGradeById(id)
+                .map(ResponseEntity::ok)
+                .orElseGet(() -> ResponseEntity.notFound().build());
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteEducationalLevelGrade(@PathVariable String id) {
+        service.deleteEducationalLevelGrade(id);
+        return ResponseEntity.noContent().build();
+    }
+
     @GetMapping
-    public ResponseEntity<Page<EducationalLevelGradeDTO>> getAllPaged(
-            @RequestParam(required = false) String id,
-            @RequestParam(required = false) Byte degree,
+    public ResponseEntity<Page<EducationalLevelGrade>> getEducationalLevelGrades(
+            @RequestParam(required = false) Integer degree,
             @RequestParam(required = false) String grade,
-            @RequestParam(required = false) Boolean status,
+            @RequestParam(required = false) Boolean isActive,
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "10") int size) {
 
-        Page<EducationalLevelGradeDTO> result = service.getAllPagedWithFilters(id, degree, grade, status, page, size);
+        Page<EducationalLevelGrade> result = service.getEducationalLevelGrades(degree, grade, isActive, page, size);
         return ResponseEntity.ok(result);
-    }
-
-    // Get a record by ID
-    @GetMapping("/{id}")
-    public ResponseEntity<EducationalLevelGradeDTO> getById(@PathVariable String id) {
-        EducationalLevelGradeDTO dto = service.getById(id);
-        if (dto == null) {
-            return ResponseEntity.notFound().build();
-        }
-        return ResponseEntity.ok(dto);
-    }
-
-    // Create or update a record
-    @PostMapping
-    public ResponseEntity<EducationalLevelGradeDTO> createOrUpdate(@RequestBody EducationalLevelGradeDTO dto) {
-        EducationalLevelGradeDTO savedDto = service.createOrUpdate(dto);
-        return ResponseEntity.ok(savedDto);
-    }
-
-    // Delete by ID
-    @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteById(@PathVariable String id) {
-        service.deleteById(id);
-        return ResponseEntity.noContent().build();
     }
 }
