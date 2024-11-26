@@ -1,50 +1,22 @@
-package com.paya.EncouragementService.specification;
+package com.paya.EncouragementService.Specification;
 
 import com.paya.EncouragementService.entity.QuranicSeniority;
-import jakarta.persistence.criteria.Predicate;
 import org.springframework.data.jpa.domain.Specification;
-import org.springframework.util.StringUtils;
 
 public class QuranicSenioritySpecification {
 
-    public static Specification<QuranicSeniority> getFilterSpecification(
-            String quranicSeniorityId,
-            String quranicSeniorityType,
-            String quranicSeniorityAmount,
-            Byte quranicSeniorityMaxAmount
-    ) {
-        return (root, query, criteriaBuilder) -> {
-            Predicate predicate = criteriaBuilder.conjunction();
+    public static Specification<QuranicSeniority> filterByType(String type) {
+        return (root, query, criteriaBuilder) ->
+                type == null ? null : criteriaBuilder.like(root.get("quranicSeniorityType"), "%" + type + "%");
+    }
 
-            if (StringUtils.hasText(quranicSeniorityId)) {
-                predicate = criteriaBuilder.and(
-                        predicate,
-                        criteriaBuilder.equal(root.get("quranicSeniorityId"), quranicSeniorityId)
-                );
-            }
+    public static Specification<QuranicSeniority> filterByAmount(String amount) {
+        return (root, query, criteriaBuilder) ->
+                amount == null ? null : criteriaBuilder.like(root.get("quranicSeniorityAmount"), "%" + amount + "%");
+    }
 
-            if (StringUtils.hasText(quranicSeniorityType)) {
-                predicate = criteriaBuilder.and(
-                        predicate,
-                        criteriaBuilder.like(root.get("quranicSeniorityType"), "%" + quranicSeniorityType + "%")
-                );
-            }
-
-            if (StringUtils.hasText(quranicSeniorityAmount)) {
-                predicate = criteriaBuilder.and(
-                        predicate,
-                        criteriaBuilder.like(root.get("quranicSeniorityAmount"), "%" + quranicSeniorityAmount + "%")
-                );
-            }
-
-            if (quranicSeniorityMaxAmount != null) {
-                predicate = criteriaBuilder.and(
-                        predicate,
-                        criteriaBuilder.equal(root.get("quranicSeniorityMaxAmount"), quranicSeniorityMaxAmount)
-                );
-            }
-
-            return predicate;
-        };
+    public static Specification<QuranicSeniority> filterByMaxAmount(Integer maxAmount) {
+        return (root, query, criteriaBuilder) ->
+                maxAmount == null ? null : criteriaBuilder.equal(root.get("quranicSeniorityMaxAmount"), maxAmount);
     }
 }

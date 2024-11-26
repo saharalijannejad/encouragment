@@ -3,32 +3,23 @@
     xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
     xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
-        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.17.xsd">
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd">
 
-    <!-- تغییر برای ایجاد جدول tbl_quranic_seniority -->
-    <changeSet id="5" author="yourname">
+    <changeSet id="1" author="yourname">
         <createTable tableName="tbl_quranic_seniority">
-            <column name="quranic_seniority_id" type="uniqueidentifier">
+            <column name="quranic_seniority_id" type="varchar(32)">
                 <constraints primaryKey="true" nullable="false"/>
             </column>
-            <column name="quranic_seniority_type" type="NVARCHAR(50)">
-                <constraints nullable="true"/>
+            <column name="quranic_seniority_type" type="varchar(50)">
+                <constraints nullable="false"/>
             </column>
-            <column name="quranic_seniority_amount" type="NVARCHAR(50)">
-                <constraints nullable="true"/>
+            <column name="quranic_seniority_amount" type="varchar(50)">
+                <constraints nullable="false"/>
             </column>
-            <column name="quranic_seniority_max_amount" type="TINYINT">
-                <constraints nullable="true"/>
+            <column name="quranic_seniority_max_amount" type="int">
+                <constraints nullable="false"/>
             </column>
         </createTable>
-    </changeSet>
-
-    <!-- تغییر برای اضافه کردن مقدار پیش‌فرض برای شناسه quranic_seniority_id -->
-    <changeSet id="6-add-default-quranic_seniority_id" author="yourname">
-        <addDefaultValue
-            tableName="tbl_quranic_seniority"
-            columnName="quranic_seniority_id"
-            defaultValue="NEWID()"/>
     </changeSet>
 
 </databaseChangeLog>

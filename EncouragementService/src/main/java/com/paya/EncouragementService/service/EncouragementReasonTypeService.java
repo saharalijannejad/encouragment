@@ -1,50 +1,60 @@
 package com.paya.EncouragementService.service;
 
-import com.paya.EncouragementService.Specification.EncouragementReasonTypeSpecification;
+import com.paya.EncouragementService.dto.EncouragementReasonTypeDTO;
 import com.paya.EncouragementService.entity.EncouragementReasonType;
 import com.paya.EncouragementService.repository.EncouragementReasonTypeRepository;
+import com.paya.EncouragementService.Specification.EncouragementReasonTypeSpecification;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.data.domain.*;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 
-import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 @Service
 public class EncouragementReasonTypeService {
 
-    private final EncouragementReasonTypeRepository repository;
-
     @Autowired
-    public EncouragementReasonTypeService(EncouragementReasonTypeRepository repository) {
-        this.repository = repository;
+    private EncouragementReasonTypeRepository repository;
+
+    public EncouragementReasonType createEncouragementReasonType(EncouragementReasonTypeDTO dto) {
+        EncouragementReasonType entity = new EncouragementReasonType();
+        entity.setId(UUID.randomUUID().toString().replace("-", ""));
+        entity.setEncouragementReasonId(dto.getEncouragementReasonId());
+        entity.setEncouragementTypeId(dto.getEncouragementTypeId());
+        entity.setMaxAmount(dto.getMaxAmount());
+        entity.setMaxDuration(dto.getMaxDuration());
+        entity.setDurationType(dto.getDurationType());
+        return repository.save(entity);
     }
 
-    // Create or Update
-    public EncouragementReasonType save(EncouragementReasonType encouragementReasonType) {
-        return repository.save(encouragementReasonType);
+    public EncouragementReasonType updateEncouragementReasonType(EncouragementReasonTypeDTO dto) {
+        EncouragementReasonType entity = repository.findById(dto.getId())
+                .orElseThrow(() -> new IllegalArgumentException("Entity with ID not found"));
+        entity.setEncouragementReasonId(dto.getEncouragementReasonId());
+        entity.setEncouragementTypeId(dto.getEncouragementTypeId());
+        entity.setMaxAmount(dto.getMaxAmount());
+        entity.setMaxDuration(dto.getMaxDuration());
+        entity.setDurationType(dto.getDurationType());
+        return repository.save(entity);
     }
 
-    // Read - Get All with Filters and Pagination
-    public Page<EncouragementReasonType> getAllWithFilters(
-            String reasonId, String typeId, Double maxAmount, Pageable pageable) {
-
+    public Page<EncouragementReasonType> getEncouragementReasonTypes(String reasonId, String typeId, Integer durationType, int page, int size) {
         Specification<EncouragementReasonType> spec = Specification
-                .where(EncouragementReasonTypeSpecification.hasField("encouragementReasonTypeEncouragementReasonId", reasonId))
-                .and(EncouragementReasonTypeSpecification.hasField("encouragementReasonTypeEncouragementTypeId", typeId))
-                .and(EncouragementReasonTypeSpecification.hasMaxAmount(maxAmount));
+                .where(EncouragementReasonTypeSpecification.filterByEncouragementReasonId(reasonId))
+                .and(EncouragementReasonTypeSpecification.filterByEncouragementTypeId(typeId))
+                .and(EncouragementReasonTypeSpecification.filterByDurationType(durationType));
 
-        return repository.findAll(spec, pageable);
+        return repository.findAll(spec, PageRequest.of(page, size));
     }
 
-    // Read - Get By ID
-    public Optional<EncouragementReasonType> getById(String id) {
-        return repository.findById(id);
-    }
-
-    // Delete
-    public void delete(String id) {
+    public void deleteEncouragementReasonType(String id) {
         repository.deleteById(id);
+    }
+
+    public Optional<EncouragementReasonType> getEncouragementReasonTypeById(String id) {
+        return repository.findById(id);
     }
 }

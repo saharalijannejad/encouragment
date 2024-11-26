@@ -1,56 +1,56 @@
 package com.paya.EncouragementService.service;
 
+import com.paya.EncouragementService.dto.QuranicSeniorityDTO;
 import com.paya.EncouragementService.entity.QuranicSeniority;
 import com.paya.EncouragementService.repository.QuranicSeniorityRepository;
-import com.paya.EncouragementService.specification.QuranicSenioritySpecification;
+import com.paya.EncouragementService.Specification.QuranicSenioritySpecification;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
-import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 
 import java.util.Optional;
+import java.util.UUID;
 
 @Service
 public class QuranicSeniorityService {
 
-    private final QuranicSeniorityRepository repository;
-
     @Autowired
-    public QuranicSeniorityService(QuranicSeniorityRepository repository) {
-        this.repository = repository;
+    private QuranicSeniorityRepository repository;
+
+    public QuranicSeniority createQuranicSeniority(QuranicSeniorityDTO dto) {
+        QuranicSeniority entity = new QuranicSeniority();
+        entity.setQuranicSeniorityId(UUID.randomUUID().toString().replace("-", ""));
+        entity.setQuranicSeniorityType(dto.getQuranicSeniorityType());
+        entity.setQuranicSeniorityAmount(dto.getQuranicSeniorityAmount());
+        entity.setQuranicSeniorityMaxAmount(dto.getQuranicSeniorityMaxAmount());
+        return repository.save(entity);
     }
 
-    // Create or Update Quranic Seniority
-    public QuranicSeniority createOrUpdateQuranicSeniority(QuranicSeniority quranicSeniority) {
-        return repository.save(quranicSeniority);
+    public QuranicSeniority updateQuranicSeniority(QuranicSeniorityDTO dto) {
+        QuranicSeniority entity = repository.findById(dto.getQuranicSeniorityId())
+                .orElseThrow(() -> new IllegalArgumentException("Entity with ID not found"));
+        entity.setQuranicSeniorityType(dto.getQuranicSeniorityType());
+        entity.setQuranicSeniorityAmount(dto.getQuranicSeniorityAmount());
+        entity.setQuranicSeniorityMaxAmount(dto.getQuranicSeniorityMaxAmount());
+        return repository.save(entity);
     }
 
-    // Get all Quranic Seniorities
-    public Page<QuranicSeniority> getQuranicSenioritiesWithFilters(
-            String quranicSeniorityId,
-            String quranicSeniorityType,
-            String quranicSeniorityAmount,
-            Byte quranicSeniorityMaxAmount,
-            Pageable pageable) {
+    public Page<QuranicSeniority> getQuranicSeniorities(String type, String amount, Integer maxAmount, int page, int size) {
+        Specification<QuranicSeniority> spec = Specification
+                .where(QuranicSenioritySpecification.filterByType(type))
+                .and(QuranicSenioritySpecification.filterByAmount(amount))
+                .and(QuranicSenioritySpecification.filterByMaxAmount(maxAmount));
 
-        return repository.findAll(
-                QuranicSenioritySpecification.getFilterSpecification(
-                        quranicSeniorityId,
-                        quranicSeniorityType,
-                        quranicSeniorityAmount,
-                        quranicSeniorityMaxAmount
-                ),
-                pageable
-        );
+        return repository.findAll(spec, PageRequest.of(page, size));
     }
 
-    // Get Quranic Seniority by ID
-    public Optional<QuranicSeniority> getQuranicSeniorityById(String id) {
-        return repository.findById(id);
-    }
-
-    // Delete Quranic Seniority by ID
     public void deleteQuranicSeniority(String id) {
         repository.deleteById(id);
+    }
+
+    public Optional<QuranicSeniority> getQuranicSeniorityById(String id) {
+        return repository.findById(id);
     }
 }

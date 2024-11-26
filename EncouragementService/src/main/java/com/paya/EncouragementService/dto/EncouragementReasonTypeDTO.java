@@ -1,31 +1,26 @@
 package com.paya.EncouragementService.dto;
 
-import io.swagger.v3.oas.annotations.media.Schema;
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import jakarta.validation.constraints.NotNull;
+import lombok.*;
 
-@Data
+@Getter
+@Setter
 @NoArgsConstructor
 @AllArgsConstructor
-@Schema(description = "Encouragement Reason Type Data Transfer Object")
+@Data
 public class EncouragementReasonTypeDTO {
 
-    @Schema(description = "ID of the Encouragement Reason Type", example = "123456")
-    private String encouragementReasonTypeId;
+    private String id; // Nullable for new records
 
-    @Schema(description = "Encouragement Reason ID", example = "789123")
-    private String encouragementReasonTypeEncouragementReasonId;
+    @NotNull(message = "Encouragement reason ID is required")
+    private String encouragementReasonId;
 
-    @Schema(description = "Encouragement Type ID", example = "456789")
-    private String encouragementReasonTypeEncouragementTypeId;
+    @NotNull(message = "Encouragement type ID is required")
+    private String encouragementTypeId;
 
-    @Schema(description = "Maximum amount for this type", example = "5000.0")
-    private Double encouragementReasonTypeMaxAmount;
+    private Double maxAmount;
+    private Integer maxDuration;
 
-    @Schema(description = "Maximum duration for this type", example = "30")
-    private Integer encouragementReasonTypeMaxDuration;
-
-    @Schema(description = "Type of duration (e.g., hours, days, etc.)", example = "1")
-    private Integer encouragementReasonTypeDurationType;
+    @NotNull(message = "Duration type is required")
+    private Integer durationType;
 }

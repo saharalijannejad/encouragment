@@ -1,15 +1,20 @@
 package com.paya.EncouragementService.dto;
 
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import jakarta.validation.constraints.NotNull;
+import lombok.*;
 
-@Data
-@AllArgsConstructor
+@Getter
+@Setter
 @NoArgsConstructor
+@AllArgsConstructor
+@Data
 public class EncouragementReasonDTO {
 
-    private String encouragementReasonId; // Optional for creation, mandatory for updates
+    private String encouragementReasonId; // nullable for new records
+
+    @NotNull(message = "Title is required")
     private String encouragementReasonTitle;
-    private boolean encouragementReasonIsActive;
+
+    @NotNull(message = "Active status is required")
+    private Boolean encouragementReasonIsActive;
 }

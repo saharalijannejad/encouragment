@@ -1,25 +1,22 @@
 package com.paya.EncouragementService.Specification;
 
-
 import com.paya.EncouragementService.entity.EncouragementReasonType;
 import org.springframework.data.jpa.domain.Specification;
 
 public class EncouragementReasonTypeSpecification {
 
-    public static Specification<EncouragementReasonType> hasField(String fieldName, Object value) {
-        return (root, query, criteriaBuilder) -> {
-            if (value == null) {
-                return criteriaBuilder.conjunction(); // Ignore null values
-            }
-            return criteriaBuilder.equal(root.get(fieldName), value);
-        };
+    public static Specification<EncouragementReasonType> filterByEncouragementReasonId(String reasonId) {
+        return (root, query, criteriaBuilder) ->
+                reasonId == null ? null : criteriaBuilder.equal(root.get("encouragementReasonId"), reasonId);
     }
 
-    public static Specification<EncouragementReasonType> hasMaxAmount(Double maxAmount) {
-        return (root, query, criteriaBuilder) -> maxAmount == null ?
-                criteriaBuilder.conjunction() :
-                criteriaBuilder.equal(root.get("encouragementReasonTypeMaxAmount"), maxAmount);
+    public static Specification<EncouragementReasonType> filterByEncouragementTypeId(String typeId) {
+        return (root, query, criteriaBuilder) ->
+                typeId == null ? null : criteriaBuilder.equal(root.get("encouragementTypeId"), typeId);
     }
 
-    // Add similar methods for other fields as needed.
+    public static Specification<EncouragementReasonType> filterByDurationType(Integer durationType) {
+        return (root, query, criteriaBuilder) ->
+                durationType == null ? null : criteriaBuilder.equal(root.get("durationType"), durationType);
+    }
 }

@@ -7,10 +7,12 @@
 
     <!-- Include separate changelog files for each table -->
     <include file="tables/tbl_encouragement_type.xml" relativeToChangelogFile="true" />
- <!--   <include file="tables/tbl_encouragement_reason.xml" relativeToChangelogFile="true" />
+    <include file="tables/tbl_encouragement_reason.xml" relativeToChangelogFile="true" />
     <include file="tables/tbl_encouragement_reason_type.xml" relativeToChangelogFile="true" />
-    <include file="tables/tbl_quranic_seniority.xml" relativeToChangelogFile="true" />
     <include file="tables/tbl_registrar_power_limits.xml" relativeToChangelogFile="true" />
+    <include file="tables/tbl_quranic_seniority.xml" relativeToChangelogFile="true" />
+  <!--
+
     <include file="tables/tbl_upgrade_degree_seniority.xml" relativeToChangelogFile="true" />
     <include file="tables/tbl_quranic_encouragement.xml" relativeToChangelogFile="true" />
 -->
