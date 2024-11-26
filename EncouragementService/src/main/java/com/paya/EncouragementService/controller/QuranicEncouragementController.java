@@ -1,69 +1,50 @@
 package com.paya.EncouragementService.controller;
 
+import com.paya.EncouragementService.dto.QuranicEncouragementDTO;
 import com.paya.EncouragementService.entity.QuranicEncouragement;
 import com.paya.EncouragementService.service.QuranicEncouragementService;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
-import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.time.LocalDateTime;
-
 @RestController
-@RequestMapping("/api/quranic-encouragements")
+@RequestMapping("/api/quranic-encouragement")
 public class QuranicEncouragementController {
 
     @Autowired
     private QuranicEncouragementService service;
 
-    // Create a new Quranic Encouragement
     @PostMapping
-    public ResponseEntity<QuranicEncouragement> create(@RequestBody QuranicEncouragement encouragement) {
-        QuranicEncouragement created = service.createOrUpdate(encouragement);
-        return ResponseEntity.status(201).body(created); // 201 Created
+    public QuranicEncouragement createQuranicEncouragement(@Valid @RequestBody QuranicEncouragementDTO dto) {
+        return service.createQuranicEncouragement(dto);
     }
 
-    // Get a specific Quranic Encouragement by ID
+    @PutMapping
+    public QuranicEncouragement updateQuranicEncouragement(@Valid @RequestBody QuranicEncouragementDTO dto) {
+        return service.updateQuranicEncouragement(dto);
+    }
+
     @GetMapping("/{id}")
-    public ResponseEntity<QuranicEncouragement> getById(@PathVariable String id) {
-        return service.getById(id)
-                .map(ResponseEntity::ok) // 200 OK
-                .orElse(ResponseEntity.notFound().build()); // 404 Not Found
+    public QuranicEncouragement getQuranicEncouragementById(@PathVariable String id) {
+        return service.getQuranicEncouragementById(id)
+                .orElseThrow(() -> new IllegalArgumentException("Quranic Encouragement not found"));
     }
 
-    // Update an existing Quranic Encouragement
-    @PutMapping("/{id}")
-    public ResponseEntity<QuranicEncouragement> update(@PathVariable String id, @RequestBody QuranicEncouragement encouragement) {
-        if (!id.equals(encouragement.getQuranicEncouragementId())) {
-            return ResponseEntity.badRequest().build(); // 400 Bad Request
-        }
-        QuranicEncouragement updated = service.createOrUpdate(encouragement);
-        return ResponseEntity.ok(updated); // 200 OK
-    }
-
-    // Delete a Quranic Encouragement by ID
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> delete(@PathVariable String id) {
-        service.deleteById(id);
-        return ResponseEntity.noContent().build(); // 204 No Content
+    public void deleteQuranicEncouragement(@PathVariable String id) {
+        service.deleteQuranicEncouragement(id);
     }
 
-    // Get all Quranic Encouragements with filters and pagination
     @GetMapping
-    public ResponseEntity<Page<QuranicEncouragement>> getFilteredEncouragements(
-            @RequestParam(required = false) String quranicEncouragementId,
-            @RequestParam(required = false) String quranicSeniorityId,
-            @RequestParam(required = false) String registrarPersonnelId,
+    public Page<QuranicEncouragement> getQuranicEncouragements(
+            @RequestParam(required = false) String seniorityId,
+            @RequestParam(required = false) String registrarId,
             @RequestParam(required = false) String relatedPersonnelId,
-            @RequestParam(required = false) Byte amount,
-            @RequestParam(required = false) LocalDateTime createdAt,
-            @RequestParam(required = false) LocalDateTime updatedAt,
-            @RequestParam(defaultValue = "0") int page,
-            @RequestParam(defaultValue = "10") int size) {
-
-        Page<QuranicEncouragement> filteredEncouragements = service.getFilteredEncouragements(
-                quranicEncouragementId, quranicSeniorityId, registrarPersonnelId, relatedPersonnelId, amount, createdAt, updatedAt, page, size);
-
-        return ResponseEntity.ok(filteredEncouragements); // 200 OK
+            @RequestParam(required = false) Integer amount,
+            @RequestParam(required = false) java.sql.Date createdAt,
+            @RequestParam int page,
+            @RequestParam int size) {
+        return service.getQuranicEncouragements(seniorityId, registrarId, relatedPersonnelId, amount, createdAt, page, size);
     }
 }

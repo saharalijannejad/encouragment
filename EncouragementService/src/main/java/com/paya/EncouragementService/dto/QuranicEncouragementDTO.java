@@ -1,20 +1,29 @@
 package com.paya.EncouragementService.dto;
 
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
-import java.time.LocalDateTime;
+import jakarta.validation.constraints.NotNull;
+import lombok.*;
 
-@Data
+@Getter
+@Setter
 @NoArgsConstructor
 @AllArgsConstructor
+@Data
 public class QuranicEncouragementDTO {
 
-    private String quranicEncouragementId;
+    private String quranicEncouragementId; // nullable for new records
+
+    @NotNull(message = "Quranic seniority ID is required")
     private String quranicSeniorityId;
+
+    @NotNull(message = "Registrar personnel ID is required")
     private String registrarPersonnelId;
+
+    @NotNull(message = "Related personnel ID is required")
     private String relatedPersonnelId;
-    private LocalDateTime createdAt;
-    private Byte amount;
-    private LocalDateTime updatedAt;
+
+    private java.sql.Date createdAt;
+
+    private Integer amount;
+
+    private java.sql.Date updatedAt;
 }

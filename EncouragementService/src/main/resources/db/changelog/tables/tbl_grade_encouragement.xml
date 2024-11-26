@@ -1,37 +1,30 @@
 <?xml version="1.0" encoding="UTF-8"?>
+
 <databaseChangeLog
     xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
     xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
-        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.17.xsd">
-
-    <!-- تغییر برای ایجاد جدول tbl_grade_encouragement -->
-    <changeSet id="11" author="yourname">
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd">
+    <changeSet id="1" author="yourname">
         <createTable tableName="tbl_grade_encouragement">
-            <column name="grade_encouragement_id" type="uniqueidentifier">
+            <column name="grade_encouragement_id" type="varchar(32)">
                 <constraints primaryKey="true" nullable="false"/>
             </column>
-            <column name="grade_encouragement_new_grade" type="TINYINT">
+            <column name="grade_encouragement_new_grade" type="int">
                 <constraints nullable="false"/>
             </column>
-            <column name="grade_encouragement_registrar_personnel_id" type="CHAR(32)">
+            <column name="grade_encouragement_registrar_personnel_id" type="varchar(32)">
                 <constraints nullable="false"/>
             </column>
-            <column name="grade_encouragement_related_personnel_id" type="CHAR(32)">
+            <column name="grade_encouragement_related_personnel_id" type="varchar(32)">
                 <constraints nullable="false"/>
             </column>
-            <column name="grade_encouragement_created_at" type="DATE">
-                <constraints nullable="true"/>
+            <column name="grade_encouragement_created_at" type="date">
+                <constraints nullable="false"/>
+            </column>
+            <column name="grade_encouragement_updated_at" type="date">
+                <constraints nullable="false"/>
             </column>
         </createTable>
     </changeSet>
-
-    <!-- تغییر برای اضافه کردن مقدار پیش‌فرض برای شناسه grade_encouragement_id -->
-    <changeSet id="12-add-default-grade_encouragement_id" author="yourname">
-        <addDefaultValue
-            tableName="tbl_grade_encouragement"
-            columnName="grade_encouragement_id"
-            defaultValue="NEWID()"/>
-    </changeSet>
-
 </databaseChangeLog>

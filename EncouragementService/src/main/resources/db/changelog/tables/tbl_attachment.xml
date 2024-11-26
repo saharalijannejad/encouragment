@@ -1,40 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
+
 <databaseChangeLog
     xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
     xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
-        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.17.xsd">
-
-    <!-- تغییر برای ایجاد جدول tbl_attachment -->
-    <changeSet id="12" author="yourname">
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd">
+    <changeSet id="1" author="yourname">
         <createTable tableName="tbl_attachment">
-            <column name="attachment_id" type="uniqueidentifier">
+            <column name="attachment_id" type="varchar(32)">
                 <constraints primaryKey="true" nullable="false"/>
             </column>
-            <column name="attachment_file" type="NVARCHAR(MAX)">
+            <column name="attachment_file" type="nvarchar(max)">
                 <constraints nullable="false"/>
             </column>
-            <column name="attachment_quranic_encouragement_id" type="CHAR(32)">
+            <column name="attachment_quranic_encouragement_id" type="varchar(32)">
                 <constraints nullable="true"/>
             </column>
-            <column name="attachment_grade_encouragement_id" type="CHAR(32)">
-                <constraints nullable="true"/>
-            </column>
-            <column name="attachment_encouragement_id" type="CHAR(32)">
-                <constraints nullable="true"/>
-            </column>
-            <column name="attachment_created_at" type="DATE">
+            <column name="attachment_grade_encouragement_id" type="varchar(32)">
                 <constraints nullable="true"/>
             </column>
         </createTable>
     </changeSet>
-
-    <!-- تغییر برای اضافه کردن مقدار پیش‌فرض برای شناسه attachment_id -->
-    <changeSet id="13-add-default-attachment_id" author="yourname">
-        <addDefaultValue
-            tableName="tbl_attachment"
-            columnName="attachment_id"
-            defaultValue="NEWID()"/>
-    </changeSet>
-
 </databaseChangeLog>
