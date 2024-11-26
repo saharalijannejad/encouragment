@@ -1,13 +1,11 @@
 package com.paya.EncouragementService.controller;
 
 import com.paya.EncouragementService.dto.UpgradeDegreeSeniorityDTO;
+import com.paya.EncouragementService.entity.UpgradeDegreeSeniority;
 import com.paya.EncouragementService.service.UpgradeDegreeSeniorityService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Pageable;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -15,45 +13,42 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/api/upgrade-degree-seniority")
 public class UpgradeDegreeSeniorityController {
 
-    private final UpgradeDegreeSeniorityService service;
-
     @Autowired
-    public UpgradeDegreeSeniorityController(UpgradeDegreeSeniorityService service) {
-        this.service = service;
+    private UpgradeDegreeSeniorityService service;
+
+    @PostMapping("/create")
+    public ResponseEntity<UpgradeDegreeSeniority> createUpgradeDegreeSeniority(@RequestBody @Valid UpgradeDegreeSeniorityDTO dto) {
+        UpgradeDegreeSeniority entity = service.createUpgradeDegreeSeniority(dto);
+        return ResponseEntity.status(201).body(entity);
     }
 
-    // Create or Update
-    @PostMapping
-    public ResponseEntity<UpgradeDegreeSeniorityDTO> createOrUpdate(@Valid @RequestBody UpgradeDegreeSeniorityDTO dto) {
-        UpgradeDegreeSeniorityDTO savedDTO = service.save(dto);
-        return ResponseEntity.status(HttpStatus.CREATED).body(savedDTO);
+    @PutMapping("/update")
+    public ResponseEntity<UpgradeDegreeSeniority> updateUpgradeDegreeSeniority(@RequestBody @Valid UpgradeDegreeSeniorityDTO dto) {
+        UpgradeDegreeSeniority entity = service.updateUpgradeDegreeSeniority(dto);
+        return ResponseEntity.ok(entity);
     }
 
-    // Get by ID
     @GetMapping("/{id}")
-    public ResponseEntity<UpgradeDegreeSeniorityDTO> getById(@PathVariable String id) {
-        return service.getById(id)
+    public ResponseEntity<UpgradeDegreeSeniority> getUpgradeDegreeSeniorityById(@PathVariable String id) {
+        return service.getUpgradeDegreeSeniorityById(id)
                 .map(ResponseEntity::ok)
-                .orElseGet(() -> ResponseEntity.status(HttpStatus.NOT_FOUND).build());
+                .orElseGet(() -> ResponseEntity.notFound().build());
     }
 
-    // Delete by ID
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteById(@PathVariable String id) {
-        service.deleteById(id);
-        return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
+    public ResponseEntity<Void> deleteUpgradeDegreeSeniority(@PathVariable String id) {
+        service.deleteUpgradeDegreeSeniority(id);
+        return ResponseEntity.noContent().build();
     }
 
-    // Get all with filters and pagination
     @GetMapping
-    public ResponseEntity<Page<UpgradeDegreeSeniorityDTO>> getAllWithFilters(
-            UpgradeDegreeSeniorityDTO filters,
+    public ResponseEntity<Page<UpgradeDegreeSeniority>> getUpgradeDegreeSeniorities(
+            @RequestParam(required = false) Integer fromDegree,
+            @RequestParam(required = false) Integer toDegree,
+            @RequestParam(required = false) Boolean isActive,
+            @RequestParam(required = false) Integer maxAmount,
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "10") int size) {
-
-        Pageable pageable = PageRequest.of(page, size);
-        Page<UpgradeDegreeSeniorityDTO> result = service.getAllWithFilters(filters, pageable);
-
-        return ResponseEntity.ok(result);
+        return ResponseEntity.ok(service.getUpgradeDegreeSeniorities(fromDegree, toDegree, isActive, maxAmount, page, size));
     }
 }

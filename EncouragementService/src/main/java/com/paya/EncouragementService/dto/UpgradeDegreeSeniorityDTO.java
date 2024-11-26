@@ -1,15 +1,25 @@
 package com.paya.EncouragementService.dto;
 
-import lombok.Data;
+import jakarta.validation.constraints.NotNull;
+import lombok.*;
 
-/**
- * DTO برای انتقال داده‌های مربوط به ارشدیت
- */
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
 @Data
 public class UpgradeDegreeSeniorityDTO {
-    private String id; // شناسه
-    private Integer fromDegree; // از مقطع تحصیلی
-    private Integer toDegree; // به مقطع تحصیلی
-    private Boolean isActive; // وضعیت
-    private Integer maxAmount; // حداکثر میزان ارشدیت
+    private String upgradeDegreeSeniorityId; // Nullable for new records
+
+    @NotNull(message = "From degree is required")
+    private Integer upgradeDegreeSeniorityFromDegree;
+
+    @NotNull(message = "To degree is required")
+    private Integer upgradeDegreeSeniorityToDegree;
+
+    @NotNull(message = "Active status is required")
+    private Boolean upgradeDegreeSeniorityIsActive;
+
+    @NotNull(message = "Max amount is required")
+    private Integer upgradeDegreeSeniorityMaxAmount;
 }

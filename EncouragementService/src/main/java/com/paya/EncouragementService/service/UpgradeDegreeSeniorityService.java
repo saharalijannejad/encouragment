@@ -1,73 +1,59 @@
 package com.paya.EncouragementService.service;
 
-import com.paya.EncouragementService.entity.UpgradeDegreeSeniority;
-import com.paya.EncouragementService.dto.UpgradeDegreeSeniorityDTO;
-import com.paya.EncouragementService.repository.UpgradeDegreeSeniorityRepository;
 import com.paya.EncouragementService.Specification.UpgradeDegreeSenioritySpecification;
-import jakarta.transaction.Transactional;
+import com.paya.EncouragementService.dto.UpgradeDegreeSeniorityDTO;
+import com.paya.EncouragementService.entity.UpgradeDegreeSeniority;
+import com.paya.EncouragementService.repository.UpgradeDegreeSeniorityRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
-import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 
 import java.util.Optional;
+import java.util.UUID;
 
 @Service
-@Transactional
 public class UpgradeDegreeSeniorityService {
 
-    private final UpgradeDegreeSeniorityRepository repository;
-
     @Autowired
-    public UpgradeDegreeSeniorityService(UpgradeDegreeSeniorityRepository repository) {
-        this.repository = repository;
-    }
+    private UpgradeDegreeSeniorityRepository repository;
 
-    // Create or Update
-    public UpgradeDegreeSeniorityDTO save(UpgradeDegreeSeniorityDTO dto) {
+    public UpgradeDegreeSeniority createUpgradeDegreeSeniority(UpgradeDegreeSeniorityDTO dto) {
         UpgradeDegreeSeniority entity = new UpgradeDegreeSeniority();
-        entity.setId(dto.getId());
-        entity.setFromDegree(dto.getFromDegree());
-        entity.setToDegree(dto.getToDegree());
-        entity.setIsActive(dto.getIsActive());
-        entity.setMaxAmount(dto.getMaxAmount());
-
-        entity = repository.save(entity);
-
-        return convertToDTO(entity);
+        entity.setUpgradeDegreeSeniorityId(UUID.randomUUID().toString().replace("-", ""));
+        entity.setUpgradeDegreeSeniorityFromDegree(dto.getUpgradeDegreeSeniorityFromDegree());
+        entity.setUpgradeDegreeSeniorityToDegree(dto.getUpgradeDegreeSeniorityToDegree());
+        entity.setUpgradeDegreeSeniorityIsActive(dto.getUpgradeDegreeSeniorityIsActive());
+        entity.setUpgradeDegreeSeniorityMaxAmount(dto.getUpgradeDegreeSeniorityMaxAmount());
+        return repository.save(entity);
     }
 
-    // Get by ID
-    public Optional<UpgradeDegreeSeniorityDTO> getById(String id) {
-        return repository.findById(id).map(this::convertToDTO);
+    public UpgradeDegreeSeniority updateUpgradeDegreeSeniority(UpgradeDegreeSeniorityDTO dto) {
+        UpgradeDegreeSeniority entity = repository.findById(dto.getUpgradeDegreeSeniorityId())
+                .orElseThrow(() -> new IllegalArgumentException("Entity with ID not found"));
+        entity.setUpgradeDegreeSeniorityFromDegree(dto.getUpgradeDegreeSeniorityFromDegree());
+        entity.setUpgradeDegreeSeniorityToDegree(dto.getUpgradeDegreeSeniorityToDegree());
+        entity.setUpgradeDegreeSeniorityIsActive(dto.getUpgradeDegreeSeniorityIsActive());
+        entity.setUpgradeDegreeSeniorityMaxAmount(dto.getUpgradeDegreeSeniorityMaxAmount());
+        return repository.save(entity);
     }
 
-    // Delete by ID
-    public void deleteById(String id) {
+    public Page<UpgradeDegreeSeniority> getUpgradeDegreeSeniorities(Integer fromDegree, Integer toDegree, Boolean isActive, Integer maxAmount, int page, int size) {
+        Specification<UpgradeDegreeSeniority> spec = Specification
+                .where(UpgradeDegreeSenioritySpecification.filterByFromDegree(fromDegree))
+                .and(UpgradeDegreeSenioritySpecification.filterByToDegree(toDegree))
+                .and(UpgradeDegreeSenioritySpecification.filterByStatus(isActive))
+                .and(UpgradeDegreeSenioritySpecification.filterByMaxAmount(maxAmount));
+
+        return repository.findAll(spec, PageRequest.of(page, size));
+    }
+
+    public void deleteUpgradeDegreeSeniority(String id) {
         repository.deleteById(id);
     }
 
-    // Get all with filters and pagination
-    public Page<UpgradeDegreeSeniorityDTO> getAllWithFilters(UpgradeDegreeSeniorityDTO filters, Pageable pageable) {
-        Specification<UpgradeDegreeSeniority> spec = Specification.where(null);
-        spec = spec.and(UpgradeDegreeSenioritySpecification.hasId(filters.getId()))
-                .and(UpgradeDegreeSenioritySpecification.hasFromDegree(filters.getFromDegree()))
-                .and(UpgradeDegreeSenioritySpecification.hasToDegree(filters.getToDegree()))
-                .and(UpgradeDegreeSenioritySpecification.isActive(filters.getIsActive()))
-                .and(UpgradeDegreeSenioritySpecification.hasMaxAmount(filters.getMaxAmount()));
-
-        Page<UpgradeDegreeSeniority> result = repository.findAll(spec, pageable);
-        return result.map(this::convertToDTO);
-    }
-
-    private UpgradeDegreeSeniorityDTO convertToDTO(UpgradeDegreeSeniority entity) {
-        UpgradeDegreeSeniorityDTO dto = new UpgradeDegreeSeniorityDTO();
-        dto.setId(entity.getId());
-        dto.setFromDegree(entity.getFromDegree());
-        dto.setToDegree(entity.getToDegree());
-        dto.setIsActive(entity.getIsActive());
-        dto.setMaxAmount(entity.getMaxAmount());
-        return dto;
+    public Optional<UpgradeDegreeSeniority> getUpgradeDegreeSeniorityById(String id) {
+        return repository.findById(id);
     }
 }
