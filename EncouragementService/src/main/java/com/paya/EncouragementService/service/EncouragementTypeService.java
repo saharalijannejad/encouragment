@@ -20,6 +20,9 @@ public class EncouragementTypeService {
 
     // Create a new EncouragementType
     public EncouragementType createEncouragementType(EncouragementTypeDTO dto) {
+        if (repository.existsByEncouragementTypeTitle(dto.getEncouragementTypeTitle())) {
+            throw new IllegalArgumentException("Title already exists: " + dto.getEncouragementTypeTitle());
+        }
         EncouragementType entity = new EncouragementType();
         entity.setEncouragementTypeId(UUID.randomUUID().toString().replace("-", ""));
         entity.setEncouragementTypeTitle(dto.getEncouragementTypeTitle());
@@ -30,8 +33,14 @@ public class EncouragementTypeService {
 
     // Update an existing EncouragementType
     public EncouragementType updateEncouragementType(EncouragementTypeDTO dto) {
-        EncouragementType entity = repository.findById(dto.getEncouragementTypeId())
-                .orElseThrow(() -> new IllegalArgumentException("Entity with ID not found"));
+        Optional<EncouragementType> existingEntity = repository.findById(dto.getEncouragementTypeId());
+        if (existingEntity.isEmpty()) {
+            throw new IllegalArgumentException("Entity with ID not found: " + dto.getEncouragementTypeId());
+        }
+        if (repository.existsByEncouragementTypeTitle(dto.getEncouragementTypeTitle())) {
+            throw new IllegalArgumentException("Title already exists: " + dto.getEncouragementTypeTitle());
+        }
+        EncouragementType entity = existingEntity.get();
         entity.setEncouragementTypeTitle(dto.getEncouragementTypeTitle());
         entity.setEncouragementTypeIsActive(dto.getEncouragementTypeIsActive());
         entity.setEncouragementTypeNatureType(dto.getEncouragementTypeNatureType());
