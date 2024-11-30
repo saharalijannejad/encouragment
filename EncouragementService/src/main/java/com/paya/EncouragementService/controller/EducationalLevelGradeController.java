@@ -18,14 +18,22 @@ public class EducationalLevelGradeController {
 
     @PostMapping("/create")
     public ResponseEntity<EducationalLevelGrade> createEducationalLevelGrade(@RequestBody @Valid EducationalLevelGradeDTO dto) {
-        EducationalLevelGrade entity = service.createEducationalLevelGrade(dto);
-        return ResponseEntity.status(201).body(entity);
+        try {
+            EducationalLevelGrade entity = service.createEducationalLevelGrade(dto);
+            return ResponseEntity.status(201).body(entity);
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.status(409).body(null); // Conflict برای مقادیر تکراری
+        }
     }
 
     @PutMapping("/update")
     public ResponseEntity<EducationalLevelGrade> updateEducationalLevelGrade(@RequestBody @Valid EducationalLevelGradeDTO dto) {
-        EducationalLevelGrade entity = service.updateEducationalLevelGrade(dto);
-        return ResponseEntity.ok(entity);
+        try {
+            EducationalLevelGrade entity = service.updateEducationalLevelGrade(dto);
+            return ResponseEntity.ok(entity);
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.status(409).body(null); // Conflict برای مقادیر تکراری
+        }
     }
 
     @GetMapping("/{id}")

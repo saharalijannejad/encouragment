@@ -9,4 +9,7 @@ import java.util.UUID;
 
 public interface EncouragementTypeRepository extends JpaRepository<EncouragementType, String>, JpaSpecificationExecutor<EncouragementType> {
     boolean existsByEncouragementTypeTitle(String title);
+
+
+
 }

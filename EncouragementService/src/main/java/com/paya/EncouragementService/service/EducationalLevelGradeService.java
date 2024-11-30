@@ -22,6 +22,10 @@ public class EducationalLevelGradeService {
 
     // Create
     public EducationalLevelGrade createEducationalLevelGrade(EducationalLevelGradeDTO dto) {
+        // بررسی تکراری بودن درجه
+        if (repository.findByEducationalLevelGradeDegree(dto.getEducationalLevelGradeDegree()).isPresent()) {
+            throw new IllegalArgumentException("Degree must be unique.");
+        }
         EducationalLevelGrade entity = new EducationalLevelGrade();
         entity.setEducationalLevelGradeId(UUID.randomUUID().toString().replace("-", ""));
         entity.setEducationalLevelGradeDegree(dto.getEducationalLevelGradeDegree());
@@ -34,6 +38,16 @@ public class EducationalLevelGradeService {
     public EducationalLevelGrade updateEducationalLevelGrade(EducationalLevelGradeDTO dto) {
         EducationalLevelGrade entity = repository.findById(dto.getEducationalLevelGradeId())
                 .orElseThrow(() -> new IllegalArgumentException("Entity with ID not found"));
+
+        // بررسی تکراری بودن درجه (به جز رکورد فعلی)
+        repository.findByEducationalLevelGradeDegree(dto.getEducationalLevelGradeDegree())
+                .ifPresent(existing -> {
+                    if (!existing.getEducationalLevelGradeId().equals(dto.getEducationalLevelGradeId())) {
+                        throw new IllegalArgumentException("Degree must be unique.");
+                    }
+                });
+
+        // به‌روزرسانی رکورد
         entity.setEducationalLevelGradeDegree(dto.getEducationalLevelGradeDegree());
         entity.setEducationalLevelGradeGrade(dto.getEducationalLevelGradeGrade());
         entity.setEducationalLevelGradeIsActive(dto.getEducationalLevelGradeIsActive());
@@ -58,4 +72,6 @@ public class EducationalLevelGradeService {
     public Optional<EducationalLevelGrade> getEducationalLevelGradeById(String id) {
         return repository.findById(id);
     }
+
+
 }
