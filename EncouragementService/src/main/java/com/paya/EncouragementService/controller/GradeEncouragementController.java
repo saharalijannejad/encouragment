@@ -6,6 +6,7 @@ import com.paya.EncouragementService.service.GradeEncouragementService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.sql.Date;
@@ -47,5 +48,11 @@ public class GradeEncouragementController {
     @DeleteMapping("/{id}")
     public void deleteGradeEncouragement(@PathVariable String id) {
         service.deleteGradeEncouragement(id);
+    }
+
+
+    @ExceptionHandler(IllegalArgumentException.class)
+    public ResponseEntity<String> handleIllegalArgument(IllegalArgumentException ex) {
+        return ResponseEntity.status(409).body(ex.getMessage());
     }
 }

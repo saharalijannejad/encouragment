@@ -52,4 +52,9 @@ public class AttachmentController {
         Page<Attachment> result = service.getAttachments(quranicId, gradeId, page, size);
         return ResponseEntity.ok(result);
     }
+
+    @ExceptionHandler(IllegalArgumentException.class)
+    public ResponseEntity<String> handleIllegalArgument(IllegalArgumentException ex) {
+        return ResponseEntity.status(409).body(ex.getMessage());
+    }
 }

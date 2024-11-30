@@ -7,4 +7,6 @@ import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 import java.util.UUID;
 
 public interface EncouragementReasonRepository extends JpaRepository<EncouragementReason, String>, JpaSpecificationExecutor<EncouragementReason> {
+
+    boolean existsByEncouragementReasonTitle(String title);
 }

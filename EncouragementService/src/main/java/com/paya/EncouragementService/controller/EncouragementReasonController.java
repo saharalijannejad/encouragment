@@ -51,4 +51,9 @@ public class EncouragementReasonController {
         Page<EncouragementReason> result = service.getEncouragementReasons(title, isActive, page, size);
         return ResponseEntity.ok(result);
     }
+
+    @ExceptionHandler(IllegalArgumentException.class)
+    public ResponseEntity<String> handleIllegalArgument(IllegalArgumentException ex) {
+        return ResponseEntity.status(409).body(ex.getMessage());
+    }
 }

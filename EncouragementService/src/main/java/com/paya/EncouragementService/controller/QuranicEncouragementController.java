@@ -6,6 +6,7 @@ import com.paya.EncouragementService.service.QuranicEncouragementService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -46,5 +47,10 @@ public class QuranicEncouragementController {
             @RequestParam int page,
             @RequestParam int size) {
         return service.getQuranicEncouragements(seniorityId, registrarId, relatedPersonnelId, amount, createdAt, page, size);
+    }
+
+    @ExceptionHandler(IllegalArgumentException.class)
+    public ResponseEntity<String> handleIllegalArgument(IllegalArgumentException ex) {
+        return ResponseEntity.status(409).body(ex.getMessage());
     }
 }

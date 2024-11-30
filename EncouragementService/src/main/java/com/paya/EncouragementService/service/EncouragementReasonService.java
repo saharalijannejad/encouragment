@@ -21,6 +21,9 @@ public class EncouragementReasonService {
 
     // Create a new EncouragementReason
     public EncouragementReason createEncouragementReason(EncouragementReasonDTO dto) {
+        if (repository.existsByEncouragementReasonTitle(dto.getEncouragementReasonTitle())) {
+            throw new IllegalArgumentException("Title already exists: " + dto.getEncouragementReasonTitle());
+        }
         EncouragementReason entity = new EncouragementReason();
         entity.setEncouragementReasonId(UUID.randomUUID().toString().replace("-", ""));
         entity.setEncouragementReasonTitle(dto.getEncouragementReasonTitle());

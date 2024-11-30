@@ -51,4 +51,9 @@ public class RegistrarPowerLimitsController {
             @RequestParam(defaultValue = "10") int size) {
         return ResponseEntity.ok(service.getRegistrarPowerLimits(encouragementTypeId, gradeId, jobPositionId, page, size));
     }
+
+    @ExceptionHandler(IllegalArgumentException.class)
+    public ResponseEntity<String> handleIllegalArgument(IllegalArgumentException ex) {
+        return ResponseEntity.status(409).body(ex.getMessage());
+    }
 }
