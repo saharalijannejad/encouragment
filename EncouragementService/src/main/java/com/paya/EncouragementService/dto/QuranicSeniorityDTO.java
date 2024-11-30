@@ -19,4 +19,9 @@ public class QuranicSeniorityDTO {
 
     @NotNull(message = "Max amount is required")
     private Integer quranicSeniorityMaxAmount;
+
+    @NotNull(message = "Active status is required")
+    private Boolean quranicSeniorityIsActive;
+
+
 }

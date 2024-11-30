@@ -25,6 +25,7 @@ public class QuranicSeniorityService {
         entity.setQuranicSeniorityType(dto.getQuranicSeniorityType());
         entity.setQuranicSeniorityAmount(dto.getQuranicSeniorityAmount());
         entity.setQuranicSeniorityMaxAmount(dto.getQuranicSeniorityMaxAmount());
+        entity.setQuranicSeniorityIsActive(dto.getQuranicSeniorityIsActive());
         return repository.save(entity);
     }
 
@@ -34,14 +35,16 @@ public class QuranicSeniorityService {
         entity.setQuranicSeniorityType(dto.getQuranicSeniorityType());
         entity.setQuranicSeniorityAmount(dto.getQuranicSeniorityAmount());
         entity.setQuranicSeniorityMaxAmount(dto.getQuranicSeniorityMaxAmount());
+        entity.setQuranicSeniorityIsActive(dto.getQuranicSeniorityIsActive());
         return repository.save(entity);
     }
 
-    public Page<QuranicSeniority> getQuranicSeniorities(String type, String amount, Integer maxAmount, int page, int size) {
+    public Page<QuranicSeniority> getQuranicSeniorities(String type, String amount, Integer maxAmount, Boolean isActive, int page, int size) {
         Specification<QuranicSeniority> spec = Specification
                 .where(QuranicSenioritySpecification.filterByType(type))
                 .and(QuranicSenioritySpecification.filterByAmount(amount))
-                .and(QuranicSenioritySpecification.filterByMaxAmount(maxAmount));
+                .and(QuranicSenioritySpecification.filterByMaxAmount(maxAmount))
+                .and(QuranicSenioritySpecification.filterByStatus(isActive));
 
         return repository.findAll(spec, PageRequest.of(page, size));
     }

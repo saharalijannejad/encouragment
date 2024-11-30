@@ -22,4 +22,7 @@ public class QuranicSeniority {
 
     @Column(name = "quranic_seniority_max_amount", nullable = false)
     private Integer quranicSeniorityMaxAmount;
+
+    @Column(name = "quranic_seniority_is_active", nullable = false)
+    private Boolean quranicSeniorityIsActive = true; // مقدار پیش‌فرض
 }

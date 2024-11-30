@@ -19,6 +19,9 @@
             <column name="quranic_seniority_max_amount" type="int">
                 <constraints nullable="false"/>
             </column>
+             <column name="quranic_seniority_is_active" type="boolean">
+                <constraints nullable="false"/>
+            </column>
         </createTable>
     </changeSet>
 
