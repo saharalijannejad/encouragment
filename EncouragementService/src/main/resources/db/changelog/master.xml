@@ -15,6 +15,8 @@
     <include file="tables/tbl_upgrade_degree_seniority.xml" relativeToChangelogFile="true" />
     <include file="tables/tbl_quranic_encouragement.xml" relativeToChangelogFile="true" />
     <include file="tables/tbl_attachment.xml" relativeToChangelogFile="true" />
+    <include file="tables/tbl_encouragement.xml" relativeToChangelogFile="true" />
+    <include file="tables/tbl_encouragement_review.xml" relativeToChangelogFile="true" />
 
 
 
