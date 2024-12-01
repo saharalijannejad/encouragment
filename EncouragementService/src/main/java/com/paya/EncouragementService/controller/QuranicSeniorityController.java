@@ -16,6 +16,22 @@ public class QuranicSeniorityController {
     @Autowired
     private QuranicSeniorityService service;
 
+
+    // متد برای دریافت مقدار حداکثر ارشدیت
+    @GetMapping("/max-seniority")
+    public ResponseEntity<Integer> getMaxSeniority() {
+        int maxSeniority = service.getMaxSeniority();
+        return ResponseEntity.ok(maxSeniority);
+    }
+
+    // متد برای بروزرسانی مقدار حداکثر ارشدیت
+    @PutMapping("/max-seniority")
+    public ResponseEntity<Void> updateMaxSeniority(@RequestParam int newMaxSeniority) {
+        service.updateMaxSeniority(newMaxSeniority);
+        return ResponseEntity.noContent().build();
+    }
+
+
     @PostMapping("/create")
     public ResponseEntity<QuranicSeniority> createQuranicSeniority(@RequestBody @Valid QuranicSeniorityDTO dto) {
         QuranicSeniority entity = service.createQuranicSeniority(dto);

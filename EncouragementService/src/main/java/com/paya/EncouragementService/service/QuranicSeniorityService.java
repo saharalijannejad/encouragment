@@ -19,6 +19,19 @@ public class QuranicSeniorityService {
     @Autowired
     private QuranicSeniorityRepository repository;
 
+    // متغیر global برای حداکثر میزان ارشدیت
+    private static int MAX_SENIORITY = 48;
+
+    // متد برای دریافت مقدار ارشدیت حداکثر
+    public int getMaxSeniority() {
+        return MAX_SENIORITY;
+    }
+
+    // متد برای بروزرسانی مقدار ارشدیت حداکثر
+    public void updateMaxSeniority(int newMaxSeniority) {
+        MAX_SENIORITY = newMaxSeniority;
+    }
+
     public QuranicSeniority createQuranicSeniority(QuranicSeniorityDTO dto) {
         QuranicSeniority entity = new QuranicSeniority();
         entity.setQuranicSeniorityId(UUID.randomUUID().toString().replace("-", ""));
