@@ -1,15 +1,12 @@
 package com.paya.EncouragementService.entity;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.List;
 
 @Entity
 @Table(name = "tbl_encouragement")
@@ -22,36 +19,37 @@ public class Encouragement {
     @Column(name = "encouragement_id", nullable = false, length = 32)
     private String encouragementId;
 
-    @Column(name = "encouragement_related_personnel_id", nullable = false, length = 32)
-    private String relatedPersonnelId;
+    @ElementCollection
+    @Column(name = "encouragement_related_personnel_id")
+    private List<String> encouragementRelatedPersonnelIds; // لیست شناسه های تشویق شونده
 
     @Column(name = "encouragement_registrar_personnel_id", nullable = false, length = 32)
-    private String registrarPersonnelId;
+    private String encouragementRegistrarPersonnelId;
 
     @Column(name = "encouragement_approver_personnel_id", nullable = false, length = 32)
-    private String approverPersonnelId;
+    private String encouragementApproverPersonnelId;
 
     @Column(name = "encouragement_reason_type_id", nullable = false, length = 32)
-    private String reasonTypeId;
+    private String encouragementReasonTypeId;
 
-    @Column(name = "encouragement_number", nullable = false, length = 15, unique = true)
+    @Column(name = "encouragement_number", nullable = false, length = 15)
     private String encouragementNumber;
 
     @Column(name = "encouragement_created_at", nullable = false)
-    private LocalDate createdAt;
+    private LocalDate encouragementCreatedAt;  // تغییر از String به LocalDate
 
-    @Column(name = "encouragement_amount", precision = 18, scale = 0)
-    private BigDecimal encouragementAmount;
+    @Column(name = "encouragement_amount", nullable = false)
+    private Long encouragementAmount;
 
-    @Column(name = "encouragement_amount_type")
-    private Integer amountType;
+    @Column(name = "encouragement_amount_type", nullable = false)
+    private Integer encouragementAmountType;
 
-    @Column(name = "encouragement_description", columnDefinition = "TEXT")
-    private String description;
+    @Column(name = "encouragement_description", nullable = false)
+    private String encouragementDescription;
 
     @Column(name = "encouragement_status", nullable = false)
-    private Integer status;
+    private Integer encouragementStatus;
 
     @Column(name = "encouragement_approved_at")
-    private LocalDate approvedAt;
+    private String encouragementApprovedAt;  // باقی می‌ماند String
 }

@@ -3,8 +3,8 @@ package com.paya.EncouragementService.dto;
 import jakarta.validation.constraints.NotNull;
 import lombok.*;
 
-import java.math.BigDecimal;
-import java.time.LocalDate;
+import java.time.LocalDate;  // اضافه کردن LocalDate
+import java.util.List;
 
 @Getter
 @Setter
@@ -13,32 +13,37 @@ import java.time.LocalDate;
 @Data
 public class EncouragementDTO {
 
-    private String encouragementId; // Optional for create, required for update
+    private String encouragementId; // nullable for new records
 
-    @NotNull(message = "Related personnel ID is required")
-    private String relatedPersonnelId;
+    @NotNull(message = "Related personnel IDs are required")
+    private List<String> encouragementRelatedPersonnelIds; // لیست شناسه‌های تشویق شونده
 
     @NotNull(message = "Registrar personnel ID is required")
-    private String registrarPersonnelId;
+    private String encouragementRegistrarPersonnelId;
 
     @NotNull(message = "Approver personnel ID is required")
-    private String approverPersonnelId;
+    private String encouragementApproverPersonnelId;
 
     @NotNull(message = "Reason type ID is required")
-    private String reasonTypeId;
+    private String encouragementReasonTypeId;
 
-    private String encouragementNumber; // Auto-generated for create
+    @NotNull(message = "Number is required")
+    private String encouragementNumber;
 
-    private LocalDate createdAt; // Auto-generated for create
+    @NotNull(message = "Amount is required")
+    private Long encouragementAmount;
 
-    private BigDecimal encouragementAmount;
+    @NotNull(message = "Amount type is required")
+    private Integer encouragementAmountType;
 
-    private Integer amountType;
-
-    private String description;
+    @NotNull(message = "Description is required")
+    private String encouragementDescription;
 
     @NotNull(message = "Status is required")
-    private Integer status;
+    private Integer encouragementStatus;
 
-    private LocalDate approvedAt;
+    private String encouragementApprovedAt;
+
+    @NotNull(message = "Creation date is required")
+    private LocalDate encouragementCreatedAt;  // تغییر به LocalDate
 }
