@@ -9,18 +9,21 @@ import lombok.*;
 @AllArgsConstructor
 @Data
 public class RegistrarPowerLimitsDTO {
-    private String id; // nullable for create
 
-    @NotNull(message = "Encouragement Type ID is required")
+    private String id; // Nullable for new records
+
+    @NotNull(message = "Encouragement type ID is required")
     private String encouragementTypeId;
 
     @NotNull(message = "Grade ID is required")
     private String gradeId;
 
-    @NotNull(message = "Job Position ID is required")
+    @NotNull(message = "Job position ID is required")
     private String jobPositionId;
 
     private Long maxAmount;
     private Integer maxDuration;
+
+    @NotNull(message = "Duration type is required")
     private Integer durationType;
 }

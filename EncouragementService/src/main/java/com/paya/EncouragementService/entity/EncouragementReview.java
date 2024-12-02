@@ -1,6 +1,5 @@
 package com.paya.EncouragementService.entity;
 
-
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -15,41 +14,48 @@ public class EncouragementReview {
 
     @Id
     @Column(name = "encouragement_review_id", nullable = false, length = 32)
-    private String id;
+    private String encouragementReviewId;
 
     @Column(name = "encouragement_review_encouragement_id", nullable = false, length = 32)
-    private String encouragementId;
+    private String encouragementReviewEncouragementId;
 
     @Column(name = "encouragement_review_registrar_personnel_id", nullable = false, length = 32)
-    private String registrarPersonnelId;
+    private String encouragementReviewRegistrarPersonnelId;
 
     @Column(name = "encouragement_review_paying_authority_id", nullable = false, length = 32)
-    private String payingAuthorityId;
+    private String encouragementReviewPayingAuthorityId;
 
     @Column(name = "encouragement_review_encouragement_type_id", nullable = false, length = 32)
-    private String encouragementTypeId;
+    private String encouragementReviewEncouragementTypeId;
 
     @Column(name = "encouragement_review_result", nullable = false)
-    private Integer result;
+    private Integer encouragementReviewResult;
 
-    @Column(name = "encouragement_review_description")
-    private String description;
+    @Column(name = "encouragement_review_description", columnDefinition = "nvarchar(max)")
+    private String encouragementReviewDescription;
 
     @Column(name = "encouragement_review_created_at", nullable = false)
-    private String createdAt;
+    private java.sql.Date encouragementReviewCreatedAt;
 
-    @Column(name = "encouragement_review_amount")
-    private Double amount;
+    @Column(name = "encouragement_review_amount", precision = 18, scale = 0)
+    private Double encouragementReviewAmount;
 
     @Column(name = "encouragement_review_amount_type")
-    private Integer amountType;
+    private Integer encouragementReviewAmountType;
 
     @Column(name = "encouragement_review_percentage")
-    private Integer percentage;
+    private Integer encouragementReviewPercentage;
 
-    @Column(name = "encouragement_review_type")
-    private Integer reviewType;
+    @Column(name = "encouragement_review_type", nullable = false)
+    private Integer encouragementReviewType;
 
     @Column(name = "encouragement_review_updated_at")
-    private String updatedAt;
+    private java.sql.Date encouragementReviewUpdatedAt;
+
+    // New fields
+    @Column(name = "encouragement_review_approval_date")
+    private java.sql.Date encouragementReviewApprovalDate;
+
+    @Column(name = "encouragement_review_organization_id", length = 32)
+    private String encouragementReviewOrganizationId;
 }
