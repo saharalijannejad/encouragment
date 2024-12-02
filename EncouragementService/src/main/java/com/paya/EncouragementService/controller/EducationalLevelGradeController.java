@@ -26,7 +26,7 @@ public class EducationalLevelGradeController {
         }
     }
 
-    @PutMapping("/update")
+    @PatchMapping("/update")
     public ResponseEntity<EducationalLevelGrade> updateEducationalLevelGrade(@RequestBody @Valid EducationalLevelGradeDTO dto) {
         try {
             EducationalLevelGrade entity = service.updateEducationalLevelGrade(dto);

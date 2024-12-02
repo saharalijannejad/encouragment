@@ -22,7 +22,7 @@ public class UpgradeDegreeSeniorityController {
         return ResponseEntity.status(201).body(entity);
     }
 
-    @PutMapping("/update")
+    @PatchMapping("/update")
     public ResponseEntity<UpgradeDegreeSeniority> updateUpgradeDegreeSeniority(@RequestBody @Valid UpgradeDegreeSeniorityDTO dto) {
         UpgradeDegreeSeniority entity = service.updateUpgradeDegreeSeniority(dto);
         return ResponseEntity.ok(entity);

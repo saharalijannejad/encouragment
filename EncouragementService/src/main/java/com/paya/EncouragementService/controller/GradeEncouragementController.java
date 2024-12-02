@@ -23,7 +23,7 @@ public class GradeEncouragementController {
         return service.createGradeEncouragement(dto);
     }
 
-    @PutMapping
+    @PatchMapping
     public GradeEncouragement updateGradeEncouragement(@RequestBody @Valid GradeEncouragementDTO dto) {
         return service.updateGradeEncouragement(dto);
     }

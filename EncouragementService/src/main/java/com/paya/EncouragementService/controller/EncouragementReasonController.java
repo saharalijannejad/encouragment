@@ -22,7 +22,7 @@ public class EncouragementReasonController {
         return ResponseEntity.status(201).body(entity);
     }
 
-    @PutMapping("/update")
+    @PatchMapping("/update")
     public ResponseEntity<EncouragementReason> updateEncouragementReason(@RequestBody @Valid EncouragementReasonDTO dto) {
         EncouragementReason entity = service.updateEncouragementReason(dto);
         return ResponseEntity.ok(entity);

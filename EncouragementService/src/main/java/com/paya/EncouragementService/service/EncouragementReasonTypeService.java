@@ -10,6 +10,7 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -19,26 +20,30 @@ public class EncouragementReasonTypeService {
     @Autowired
     private EncouragementReasonTypeRepository repository;
 
-    public EncouragementReasonType createEncouragementReasonType(EncouragementReasonTypeDTO dto) {
-        EncouragementReasonType entity = new EncouragementReasonType();
-        entity.setId(UUID.randomUUID().toString().replace("-", ""));
-        entity.setEncouragementReasonId(dto.getEncouragementReasonId());
-        entity.setEncouragementTypeId(dto.getEncouragementTypeId());
-        entity.setMaxAmount(dto.getMaxAmount());
-        entity.setMaxDuration(dto.getMaxDuration());
-        entity.setDurationType(dto.getDurationType());
-        return repository.save(entity);
+    public List<EncouragementReasonType> createEncouragementReasonTypes(List<EncouragementReasonTypeDTO> dtos) {
+        return dtos.stream().map(dto -> {
+            EncouragementReasonType entity = new EncouragementReasonType();
+            entity.setId(UUID.randomUUID().toString().replace("-", ""));
+            entity.setEncouragementReasonId(dto.getEncouragementReasonId());
+            entity.setEncouragementTypeId(dto.getEncouragementTypeId());
+            entity.setMaxAmount(dto.getMaxAmount());
+            entity.setMaxDuration(dto.getMaxDuration());
+            entity.setDurationType(dto.getDurationType());
+            return repository.save(entity);
+        }).toList();
     }
 
-    public EncouragementReasonType updateEncouragementReasonType(EncouragementReasonTypeDTO dto) {
-        EncouragementReasonType entity = repository.findById(dto.getId())
-                .orElseThrow(() -> new IllegalArgumentException("Entity with ID not found"));
-        entity.setEncouragementReasonId(dto.getEncouragementReasonId());
-        entity.setEncouragementTypeId(dto.getEncouragementTypeId());
-        entity.setMaxAmount(dto.getMaxAmount());
-        entity.setMaxDuration(dto.getMaxDuration());
-        entity.setDurationType(dto.getDurationType());
-        return repository.save(entity);
+    public List<EncouragementReasonType> updateEncouragementReasonTypes(List<EncouragementReasonTypeDTO> dtos) {
+        return dtos.stream().map(dto -> {
+            EncouragementReasonType entity = repository.findById(dto.getId())
+                    .orElseThrow(() -> new IllegalArgumentException("Entity with ID " + dto.getId() + " not found"));
+            entity.setEncouragementReasonId(dto.getEncouragementReasonId());
+            entity.setEncouragementTypeId(dto.getEncouragementTypeId());
+            entity.setMaxAmount(dto.getMaxAmount());
+            entity.setMaxDuration(dto.getMaxDuration());
+            entity.setDurationType(dto.getDurationType());
+            return repository.save(entity);
+        }).toList();
     }
 
     public Page<EncouragementReasonType> getEncouragementReasonTypes(String reasonId, String typeId, Integer durationType, int page, int size) {

@@ -22,7 +22,7 @@ public class EncouragementReviewController {
         return ResponseEntity.status(201).body(review);
     }
 
-    @PutMapping("/update")
+    @PatchMapping("/update")
     public ResponseEntity<EncouragementReview> updateReview(@RequestBody @Valid EncouragementReviewDTO dto) {
         EncouragementReview review = service.updateReview(dto);
         return ResponseEntity.ok(review);

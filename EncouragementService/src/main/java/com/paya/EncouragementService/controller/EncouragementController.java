@@ -26,7 +26,7 @@ public class EncouragementController {
         return ResponseEntity.status(201).body(service.createEncouragement(dto));
     }
 
-    @PutMapping("/update")
+    @PatchMapping("/update")
     public ResponseEntity<Encouragement> updateEncouragement(@RequestBody @Valid EncouragementDTO dto) {
         return ResponseEntity.ok(service.updateEncouragement(dto));
     }

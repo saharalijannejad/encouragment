@@ -1,6 +1,7 @@
 package com.paya.EncouragementService.controller;
 
 import com.paya.EncouragementService.dto.EncouragementReasonTypeDTO;
+import com.paya.EncouragementService.dto.EncouragementReasonTypeListDTO;
 import com.paya.EncouragementService.entity.EncouragementReasonType;
 import com.paya.EncouragementService.service.EncouragementReasonTypeService;
 import jakarta.validation.Valid;
@@ -9,6 +10,8 @@ import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/api/encouragement-reason-type")
 public class EncouragementReasonTypeController {
@@ -16,14 +19,14 @@ public class EncouragementReasonTypeController {
     @Autowired
     private EncouragementReasonTypeService service;
 
-    @PostMapping("/create")
-    public ResponseEntity<EncouragementReasonType> create(@RequestBody @Valid EncouragementReasonTypeDTO dto) {
-        return ResponseEntity.status(201).body(service.createEncouragementReasonType(dto));
+    @PostMapping("/create-list")
+    public ResponseEntity<List<EncouragementReasonType>> createList(@RequestBody @Valid EncouragementReasonTypeListDTO listDTO) {
+        return ResponseEntity.status(201).body(service.createEncouragementReasonTypes(listDTO.getEncouragementReasonTypes()));
     }
 
-    @PutMapping("/update")
-    public ResponseEntity<EncouragementReasonType> update(@RequestBody @Valid EncouragementReasonTypeDTO dto) {
-        return ResponseEntity.ok(service.updateEncouragementReasonType(dto));
+    @PatchMapping("/update-list")
+    public ResponseEntity<List<EncouragementReasonType>> updateList(@RequestBody @Valid EncouragementReasonTypeListDTO listDTO) {
+        return ResponseEntity.ok(service.updateEncouragementReasonTypes(listDTO.getEncouragementReasonTypes()));
     }
 
     @GetMapping("/{id}")

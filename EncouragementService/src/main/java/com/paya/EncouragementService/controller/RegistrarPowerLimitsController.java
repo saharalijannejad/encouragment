@@ -23,7 +23,7 @@ public class RegistrarPowerLimitsController {
         return ResponseEntity.status(201).body(entity);
     }
 
-    @PutMapping("/update")
+    @PatchMapping("/update")
     public ResponseEntity<RegistrarPowerLimits> updateRegistrarPowerLimits(@RequestBody @Valid RegistrarPowerLimitsDTO dto) {
         RegistrarPowerLimits entity = service.updateRegistrarPowerLimits(dto);
         return ResponseEntity.ok(entity);

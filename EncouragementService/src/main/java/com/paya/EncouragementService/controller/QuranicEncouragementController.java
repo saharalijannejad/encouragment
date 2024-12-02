@@ -21,7 +21,7 @@ public class QuranicEncouragementController {
         return service.createQuranicEncouragement(dto);
     }
 
-    @PutMapping
+    @PatchMapping("/update")
     public QuranicEncouragement updateQuranicEncouragement(@Valid @RequestBody QuranicEncouragementDTO dto) {
         return service.updateQuranicEncouragement(dto);
     }

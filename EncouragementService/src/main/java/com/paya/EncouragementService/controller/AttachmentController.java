@@ -23,7 +23,7 @@ public class AttachmentController {
         return ResponseEntity.status(201).body(entity);
     }
 
-    @PutMapping("/update")
+    @PatchMapping("/update")
     public ResponseEntity<Attachment> updateAttachment(@RequestBody @Valid AttachmentDTO dto) {
         Attachment entity = service.updateAttachment(dto);
         return ResponseEntity.ok(entity);

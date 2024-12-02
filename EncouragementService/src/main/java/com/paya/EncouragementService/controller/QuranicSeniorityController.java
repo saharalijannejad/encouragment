@@ -25,7 +25,7 @@ public class QuranicSeniorityController {
     }
 
     // متد برای بروزرسانی مقدار حداکثر ارشدیت
-    @PutMapping("/max-seniority")
+    @PatchMapping("/max-seniority")
     public ResponseEntity<Void> updateMaxSeniority(@RequestParam int newMaxSeniority) {
         service.updateMaxSeniority(newMaxSeniority);
         return ResponseEntity.noContent().build();
@@ -38,7 +38,7 @@ public class QuranicSeniorityController {
         return ResponseEntity.status(201).body(entity);
     }
 
-    @PutMapping("/update")
+    @PatchMapping("/update")
     public ResponseEntity<QuranicSeniority> updateQuranicSeniority(@RequestBody @Valid QuranicSeniorityDTO dto) {
         QuranicSeniority entity = service.updateQuranicSeniority(dto);
         return ResponseEntity.ok(entity);
