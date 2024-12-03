@@ -1,6 +1,7 @@
 package com.paya.EncouragementService.service;
 
 import com.paya.EncouragementService.dto.EncouragementReasonTypeDTO;
+import com.paya.EncouragementService.dto.EncouragementReasonTypeGroupedDTO;
 import com.paya.EncouragementService.entity.EncouragementReasonType;
 import com.paya.EncouragementService.repository.EncouragementReasonTypeRepository;
 import com.paya.EncouragementService.Specification.EncouragementReasonTypeSpecification;
@@ -13,6 +14,7 @@ import org.springframework.stereotype.Service;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 @Service
 public class EncouragementReasonTypeService {
@@ -62,4 +64,30 @@ public class EncouragementReasonTypeService {
     public Optional<EncouragementReasonType> getEncouragementReasonTypeById(String id) {
         return repository.findById(id);
     }
+
+    public List<EncouragementReasonTypeGroupedDTO> getGroupedEncouragementReasonTypes(String reasonId, String typeId, Integer durationType) {
+        Specification<EncouragementReasonType> spec = Specification
+                .where(EncouragementReasonTypeSpecification.filterByEncouragementReasonId(reasonId))
+                .and(EncouragementReasonTypeSpecification.filterByEncouragementTypeId(typeId))
+                .and(EncouragementReasonTypeSpecification.filterByDurationType(durationType));
+
+        List<EncouragementReasonType> entities = repository.findAll(spec);
+
+        return entities.stream()
+                .collect(Collectors.groupingBy(EncouragementReasonType::getEncouragementReasonId))
+                .entrySet().stream()
+                .map(entry -> new EncouragementReasonTypeGroupedDTO(
+                        entry.getKey(),
+                        entry.getValue().stream().map(entity -> new EncouragementReasonTypeDTO(
+                                entity.getId(),
+                                entity.getEncouragementReasonId(),
+                                entity.getEncouragementTypeId(),
+                                entity.getMaxAmount(),
+                                entity.getMaxDuration(),
+                                entity.getDurationType()
+                        )).toList()
+                )).toList();
+    }
+
+
 }

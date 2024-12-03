@@ -1,6 +1,7 @@
 package com.paya.EncouragementService.controller;
 
 import com.paya.EncouragementService.dto.EncouragementReasonTypeDTO;
+import com.paya.EncouragementService.dto.EncouragementReasonTypeGroupedDTO;
 import com.paya.EncouragementService.dto.EncouragementReasonTypeListDTO;
 import com.paya.EncouragementService.entity.EncouragementReasonType;
 import com.paya.EncouragementService.service.EncouragementReasonTypeService;
@@ -27,6 +28,14 @@ public class EncouragementReasonTypeController {
     @PatchMapping("/update-list")
     public ResponseEntity<List<EncouragementReasonType>> updateList(@RequestBody @Valid EncouragementReasonTypeListDTO listDTO) {
         return ResponseEntity.ok(service.updateEncouragementReasonTypes(listDTO.getEncouragementReasonTypes()));
+    }
+
+    @GetMapping("/grouped")
+    public ResponseEntity<List<EncouragementReasonTypeGroupedDTO>> getGrouped(
+            @RequestParam(required = false) String reasonId,
+            @RequestParam(required = false) String typeId,
+            @RequestParam(required = false) Integer durationType) {
+        return ResponseEntity.ok(service.getGroupedEncouragementReasonTypes(reasonId, typeId, durationType));
     }
 
     @GetMapping("/{id}")
