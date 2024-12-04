@@ -1,22 +1,20 @@
-package com.paya.EncouragementService.dto;
+package com.paya.encouragementservice.dto;
 
+import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
-import lombok.*;
+import lombok.Data;
 
-@Getter
-@Setter
-@NoArgsConstructor
-@AllArgsConstructor
 @Data
 public class EncouragementTypeDTO {
-    private String encouragementTypeId; // nullable for new records
 
-    @NotNull(message = "Title is required")
+    private String encouragementTypeId; // Required only for update
+
+    @NotBlank(message = "عنوان نمی‌تواند خالی باشد.")
     private String encouragementTypeTitle;
 
-    @NotNull(message = "Active status is required")
+    @NotNull(message = "وضعیت فعال بودن باید مشخص شود.")
     private Boolean encouragementTypeIsActive;
 
-    @NotNull(message = "Nature type is required")
+    @NotNull(message = "نوع طبیعت باید مشخص شود.")
     private Integer encouragementTypeNatureType;
 }

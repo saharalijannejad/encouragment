@@ -1,19 +1,18 @@
-package com.paya.EncouragementService.entity;
+package com.paya.encouragementservice.entity;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
 import lombok.Data;
-import lombok.NoArgsConstructor;
 
 @Entity
-@Table(name = "tbl_encouragement_type")
 @Data
-@NoArgsConstructor
-@AllArgsConstructor
+@Table(
+        name = "tbl_encouragement_type",
+        uniqueConstraints = {@UniqueConstraint(columnNames = "encouragement_type_title")}
+)
 public class EncouragementType {
 
     @Id
-    @Column(name = "encouragement_type_id", nullable = false, length = 32)
+    @Column(name = "encouragement_type_id", length = 36)
     private String encouragementTypeId;
 
     @Column(name = "encouragement_type_title", nullable = false, length = 50)

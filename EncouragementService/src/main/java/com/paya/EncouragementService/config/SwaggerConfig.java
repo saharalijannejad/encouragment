@@ -1,6 +1,5 @@
 package com.paya.EncouragementService.config;
 
-
 import io.swagger.v3.oas.models.ExternalDocumentation;
 import io.swagger.v3.oas.models.OpenAPI;
 import io.swagger.v3.oas.models.info.Info;
@@ -15,9 +14,9 @@ public class SwaggerConfig {
     public OpenAPI customOpenAPI() {
         return new OpenAPI()
                 .info(new Info()
-                        .title("Encouragment API")
+                        .title("Encouragement API")
                         .version("1.0")
-                        .description("API documentation for managing Encouragment")
+                        .description("API documentation for managing Encouragement")
                         .license(new License().name("Apache 2.0").url("http://springdoc.org")))
                 .externalDocs(new ExternalDocumentation()
                         .description("SpringDoc Documentation")
