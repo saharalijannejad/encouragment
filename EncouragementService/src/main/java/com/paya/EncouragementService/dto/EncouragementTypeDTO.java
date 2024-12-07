@@ -1,20 +1,16 @@
-package com.paya.encouragementservice.dto;
+package com.paya.EncouragementService.dto;
 
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
 import lombok.Data;
+import java.util.UUID;
 
 @Data
 public class EncouragementTypeDTO {
 
-    private String encouragementTypeId; // Required only for update
+    private UUID id; // Mapped from encouragementTypeId
 
-    @NotBlank(message = "عنوان نمی‌تواند خالی باشد.")
-    private String encouragementTypeTitle;
+    private String title; // Mapped from encouragementTypeTitle
 
-    @NotNull(message = "وضعیت فعال بودن باید مشخص شود.")
-    private Boolean encouragementTypeIsActive;
+    private boolean active; // Mapped from encouragementTypeIsActive
 
-    @NotNull(message = "نوع طبیعت باید مشخص شود.")
-    private Integer encouragementTypeNatureType;
+    private int natureType; // Mapped from encouragementTypeNatureType
 }

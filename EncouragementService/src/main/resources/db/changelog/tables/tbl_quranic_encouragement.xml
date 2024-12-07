@@ -7,7 +7,7 @@
         http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd">
     <changeSet id="1" author="yourname">
         <createTable tableName="tbl_quranic_encouragement">
-            <column name="quranic_encouragement_id" type="varchar(32)">
+            <column name="quranic_encouragement_id" type="varchar(36)">
                 <constraints primaryKey="true" nullable="false"/>
             </column>
             <column name="quranic_encouragement_quranic_seniority_id" type="varchar(32)">

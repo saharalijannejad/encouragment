@@ -1,18 +1,19 @@
 package com.paya.EncouragementService.service;
 
-import com.paya.EncouragementService.dto.EncouragementReasonTypeDTO;
-import com.paya.EncouragementService.dto.EncouragementReasonTypeGroupedDTO;
+import com.paya.EncouragementService.dto.ReasonDTO;
+import com.paya.EncouragementService.dto.ResultDTO;
+import com.paya.EncouragementService.dto.TypeDTO;
+import com.paya.EncouragementService.entity.EncouragementReason;
 import com.paya.EncouragementService.entity.EncouragementReasonType;
+import com.paya.EncouragementService.entity.EncouragementType;
+import com.paya.EncouragementService.repository.EncouragementReasonRepository;
 import com.paya.EncouragementService.repository.EncouragementReasonTypeRepository;
-import com.paya.EncouragementService.Specification.EncouragementReasonTypeSpecification;
+import com.paya.EncouragementService.repository.EncouragementTypeRepository;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.Optional;
+import java.util.Map;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
@@ -20,73 +21,52 @@ import java.util.stream.Collectors;
 public class EncouragementReasonTypeService {
 
     @Autowired
-    private EncouragementReasonTypeRepository repository;
+    private EncouragementReasonTypeRepository reasonTypeRepository;
+    @Autowired
+    private EncouragementReasonRepository reasonrepository;
+    @Autowired
+    private EncouragementTypeRepository typerepository;
 
-    public List<EncouragementReasonType> createEncouragementReasonTypes(List<EncouragementReasonTypeDTO> dtos) {
-        return dtos.stream().map(dto -> {
-            EncouragementReasonType entity = new EncouragementReasonType();
-            entity.setId(UUID.randomUUID().toString().replace("-", ""));
-            entity.setEncouragementReasonId(dto.getEncouragementReasonId());
-            entity.setEncouragementTypeId(dto.getEncouragementTypeId());
-            entity.setMaxAmount(dto.getMaxAmount());
-            entity.setMaxDuration(dto.getMaxDuration());
-            entity.setDurationType(dto.getDurationType());
-            return repository.save(entity);
-        }).toList();
-    }
+    public List<ResultDTO> getResults() {
+        // دریافت تمام دلایل
+        List<EncouragementReason> reasons = reasonrepository.findAll();
 
-    public List<EncouragementReasonType> updateEncouragementReasonTypes(List<EncouragementReasonTypeDTO> dtos) {
-        return dtos.stream().map(dto -> {
-            EncouragementReasonType entity = repository.findById(dto.getId())
-                    .orElseThrow(() -> new IllegalArgumentException("Entity with ID " + dto.getId() + " not found"));
-            entity.setEncouragementReasonId(dto.getEncouragementReasonId());
-            entity.setEncouragementTypeId(dto.getEncouragementTypeId());
-            entity.setMaxAmount(dto.getMaxAmount());
-            entity.setMaxDuration(dto.getMaxDuration());
-            entity.setDurationType(dto.getDurationType());
-            return repository.save(entity);
-        }).toList();
-    }
+        // دریافت تمام دلایل-نوع‌ها
+        List<EncouragementReasonType> reasonTypes = reasonTypeRepository.findAll();
 
-    public Page<EncouragementReasonType> getEncouragementReasonTypes(String reasonId, String typeId, Integer durationType, int page, int size) {
-        Specification<EncouragementReasonType> spec = Specification
-                .where(EncouragementReasonTypeSpecification.filterByEncouragementReasonId(reasonId))
-                .and(EncouragementReasonTypeSpecification.filterByEncouragementTypeId(typeId))
-                .and(EncouragementReasonTypeSpecification.filterByDurationType(durationType));
+        // دریافت تمام نوع‌ها
+        Map<UUID, EncouragementType> typeMap = typerepository.findAll().stream()
+                .collect(Collectors.toMap(EncouragementType::getEncouragementTypeId, types -> types));
 
-        return repository.findAll(spec, PageRequest.of(page, size));
-    }
+        // ساخت خروجی نهایی
+        return reasons.stream().map(reason -> {
+            ResultDTO resultDTO = new ResultDTO();
 
-    public void deleteEncouragementReasonType(String id) {
-        repository.deleteById(id);
-    }
+            // تنظیم Reason
+            ReasonDTO reasonDTO = new ReasonDTO();
+            reasonDTO.setReasonId(reason.getEncouragementReasonId());
+            reasonDTO.setReasonTitle(reason.getEncouragementReasonTitle());
+            resultDTO.setReason(reasonDTO);
 
-    public Optional<EncouragementReasonType> getEncouragementReasonTypeById(String id) {
-        return repository.findById(id);
-    }
+            // تنظیم Type‌های مرتبط
+            List<TypeDTO> typeList = reasonTypes.stream()
+                    .filter(rt -> rt.getEncouragementReasonId().equals(reason.getEncouragementReasonId()))
+                    .map(rt -> {
+                        EncouragementType type = typeMap.get(rt.getEncouragementTypeId());
+                        TypeDTO typeDTO = new TypeDTO();
+                        typeDTO.setTypeId(type.getEncouragementTypeId());
+                        typeDTO.setTypeTitle(type.getEncouragementTypeTitle());
+                        typeDTO.setMaxAmount(rt.getMaxAmount());
+                        typeDTO.setMaxDuration(rt.getMaxDuration());
+                        typeDTO.setDurationType(rt.getDurationType());
+                        return typeDTO;
+                    })
+                    .collect(Collectors.toList());
 
-    public List<EncouragementReasonTypeGroupedDTO> getGroupedEncouragementReasonTypes(String reasonId, String typeId, Integer durationType) {
-        Specification<EncouragementReasonType> spec = Specification
-                .where(EncouragementReasonTypeSpecification.filterByEncouragementReasonId(reasonId))
-                .and(EncouragementReasonTypeSpecification.filterByEncouragementTypeId(typeId))
-                .and(EncouragementReasonTypeSpecification.filterByDurationType(durationType));
+            resultDTO.setTypes(typeList);
 
-        List<EncouragementReasonType> entities = repository.findAll(spec);
-
-        return entities.stream()
-                .collect(Collectors.groupingBy(EncouragementReasonType::getEncouragementReasonId))
-                .entrySet().stream()
-                .map(entry -> new EncouragementReasonTypeGroupedDTO(
-                        entry.getKey(),
-                        entry.getValue().stream().map(entity -> new EncouragementReasonTypeDTO(
-                                entity.getId(),
-                                entity.getEncouragementReasonId(),
-                                entity.getEncouragementTypeId(),
-                                entity.getMaxAmount(),
-                                entity.getMaxDuration(),
-                                entity.getDurationType()
-                        )).toList()
-                )).toList();
+            return resultDTO;
+        }).collect(Collectors.toList());
     }
 
 

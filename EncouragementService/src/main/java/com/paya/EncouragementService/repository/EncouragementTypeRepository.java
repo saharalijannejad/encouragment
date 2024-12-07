@@ -1,12 +1,15 @@
 package com.paya.EncouragementService.repository;
 
+import com.paya.EncouragementService.entity.EncouragementType;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
-import org.springframework.stereotype.Repository;
 
-@Repository
-public interface EncouragementTypeRepository extends JpaRepository<com.paya.encouragementservice.entity.EncouragementType, String>, JpaSpecificationExecutor<com.paya.encouragementservice.entity.EncouragementType> {
+import java.util.Optional;
+import java.util.UUID;
 
-    // Check if a title already exists
-    boolean existsByEncouragementTypeTitle(String encouragementTypeTitle);
+public interface EncouragementTypeRepository extends JpaRepository<EncouragementType, UUID>, JpaSpecificationExecutor<EncouragementType>
+
+{
+
+    Optional<EncouragementType> findByEncouragementTypeTitle(String title);
 }

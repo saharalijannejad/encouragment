@@ -1,22 +1,19 @@
-package com.paya.EncouragementService.Specification;
+package com.paya.EncouragementService.specification;
 
-import com.paya.encouragementservice.entity.EncouragementType;
+import com.paya.EncouragementService.entity.EncouragementType;
 import org.springframework.data.jpa.domain.Specification;
 
 public class EncouragementTypeSpecification {
 
     public static Specification<EncouragementType> hasTitle(String title) {
-        return (root, query, criteriaBuilder) ->
-                title == null ? null : criteriaBuilder.equal(root.get("encouragementTypeTitle"), title);
+        return (root, query, cb) -> title != null ? cb.like(cb.lower(root.get("encouragementTypeTitle")), "%" + title.toLowerCase() + "%") : null;
     }
 
-    public static Specification<EncouragementType> isActive(Boolean isActive) {
-        return (root, query, criteriaBuilder) ->
-                isActive == null ? null : criteriaBuilder.equal(root.get("encouragementTypeIsActive"), isActive);
+    public static Specification<EncouragementType> isActive(Boolean active) {
+        return (root, query, cb) -> active != null ? cb.equal(root.get("encouragementTypeIsActive"), active) : null;
     }
 
     public static Specification<EncouragementType> hasNatureType(Integer natureType) {
-        return (root, query, criteriaBuilder) ->
-                natureType == null ? null : criteriaBuilder.equal(root.get("encouragementTypeNatureType"), natureType);
+        return (root, query, cb) -> natureType != null ? cb.equal(root.get("encouragementTypeNatureType"), natureType) : null;
     }
 }

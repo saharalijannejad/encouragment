@@ -8,13 +8,13 @@
 
     <changeSet id="1" author="yourname">
         <createTable tableName="tbl_encouragement">
-            <column name="encouragement_id" type="varchar(32)">
+            <column name="encouragement_id" type="varchar(36)">
                 <constraints primaryKey="true" nullable="false"/>
             </column>
-            <column name="encouragement_related_personnel_id" type="varchar(32)">
+            <column name="encouragement_related_personnel_id" type="varchar(36)">
                 <constraints nullable="false"/>
             </column>
-            <column name="encouragement_registrar_personnel_id" type="varchar(32)">
+            <column name="encouragement_registrar_personnel_id" type="varchar(36)">
                 <constraints nullable="false"/>
             </column>
             <column name="encouragement_approver_personnel_id" type="varchar(32)">

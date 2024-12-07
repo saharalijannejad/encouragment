@@ -1,12 +1,18 @@
 package com.paya.EncouragementService.repository;
 
 import com.paya.EncouragementService.entity.EncouragementReason;
+import com.paya.EncouragementService.entity.EncouragementType;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
+import org.springframework.stereotype.Repository;
 
+import java.util.Optional;
 import java.util.UUID;
 
-public interface EncouragementReasonRepository extends JpaRepository<EncouragementReason, String>, JpaSpecificationExecutor<EncouragementReason> {
+@Repository
+public interface EncouragementReasonRepository extends JpaRepository<EncouragementReason, UUID>, JpaSpecificationExecutor<EncouragementReason> {
+    Optional<EncouragementReason> findByEncouragementReasonTitle(String reasonTitle);
+  
 
-    boolean existsByEncouragementReasonTitle(String title);
 }
+

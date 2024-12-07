@@ -1,26 +1,18 @@
 package com.paya.EncouragementService.dto;
 
-import jakarta.validation.constraints.NotNull;
-import lombok.*;
+import lombok.Data;
 
-@Getter
-@Setter
-@NoArgsConstructor
-@AllArgsConstructor
+import java.math.BigDecimal;
+import java.util.UUID;
+
 @Data
 public class EncouragementReasonTypeDTO {
 
-    private String id; // Nullable for new records
+    private UUID reasonTypeId;       // encouragement_reason_type_id
+    private UUID reasonId;           // encouragement_reason_type_encouragement_reason_id
+    private UUID typeId;             // encouragement_reason_type_encouragement_type_id
+    private BigDecimal maxAmount;    // encouragement_reason_type_max_amount
+    private Integer maxDuration;     // encouragement_reason_type_max_duration
+    private String durationType;     // encouragement_reason_type_duration_type
 
-    @NotNull(message = "Encouragement reason ID is required")
-    private String encouragementReasonId;
-
-    @NotNull(message = "Encouragement type ID is required")
-    private String encouragementTypeId;
-
-    private Double maxAmount;
-    private Integer maxDuration;
-
-    @NotNull(message = "Duration type is required")
-    private Integer durationType;
 }

@@ -1,59 +1,48 @@
 package com.paya.EncouragementService.controller;
 
+
 import com.paya.EncouragementService.dto.EncouragementReasonDTO;
+import com.paya.EncouragementService.dto.EncouragementTypeDTO;
 import com.paya.EncouragementService.entity.EncouragementReason;
+import com.paya.EncouragementService.entity.EncouragementType;
 import com.paya.EncouragementService.service.EncouragementReasonService;
-import jakarta.validation.Valid;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.data.domain.Page;
+
+import java.util.UUID;
 
 @RestController
-@RequestMapping("/api/encouragement-reason")
+@RequestMapping("/api/encouragement-reasons")
+@RequiredArgsConstructor
 public class EncouragementReasonController {
 
-    @Autowired
-    private EncouragementReasonService service;
+    private final EncouragementReasonService reasonService;
 
-    @PostMapping("/create")
-    public ResponseEntity<EncouragementReason> createEncouragementReason(@RequestBody @Valid EncouragementReasonDTO dto) {
-        EncouragementReason entity = service.createEncouragementReason(dto);
-        return ResponseEntity.status(201).body(entity);
+    @GetMapping
+    public Page<EncouragementReason> filter(
+            @RequestParam(required = false) String encouragementReasonTitle,
+            @RequestParam(required = false) Boolean active,
+            Pageable pageable) {
+        return reasonService.filter(encouragementReasonTitle, active, pageable);
     }
 
-    @PatchMapping("/update")
-    public ResponseEntity<EncouragementReason> updateEncouragementReason(@RequestBody @Valid EncouragementReasonDTO dto) {
-        EncouragementReason entity = service.updateEncouragementReason(dto);
-        return ResponseEntity.ok(entity);
+
+    @PostMapping
+    public ResponseEntity<EncouragementReason> create(@RequestBody EncouragementReasonDTO dto) {
+        return ResponseEntity.ok(reasonService.create(dto));
     }
 
-    @GetMapping("/{id}")
-    public ResponseEntity<EncouragementReason> getEncouragementReasonById(@PathVariable String id) {
-        return service.getEncouragementReasonById(id)
-                .map(ResponseEntity::ok)
-                .orElseGet(() -> ResponseEntity.notFound().build());
+    @PatchMapping("/{id}")
+    public ResponseEntity<EncouragementReason> update(@PathVariable UUID id, @RequestBody EncouragementReasonDTO dto) {
+        return ResponseEntity.ok(reasonService.update(id, dto));
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteEncouragementReason(@PathVariable String id) {
-        service.deleteEncouragementReason(id);
+    public ResponseEntity<Void> delete(@PathVariable UUID id) {
+        reasonService.delete(id);
         return ResponseEntity.noContent().build();
-    }
-
-    @GetMapping
-    public ResponseEntity<Page<EncouragementReason>> getEncouragementReasons(
-            @RequestParam(required = false) String title,
-            @RequestParam(required = false) Boolean isActive,
-            @RequestParam(defaultValue = "0") int page,
-            @RequestParam(defaultValue = "10") int size) {
-
-        Page<EncouragementReason> result = service.getEncouragementReasons(title, isActive, page, size);
-        return ResponseEntity.ok(result);
-    }
-
-    @ExceptionHandler(IllegalArgumentException.class)
-    public ResponseEntity<String> handleIllegalArgument(IllegalArgumentException ex) {
-        return ResponseEntity.status(409).body(ex.getMessage());
     }
 }

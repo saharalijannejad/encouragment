@@ -3,20 +3,28 @@ package com.paya.EncouragementService.Specification;
 import com.paya.EncouragementService.entity.EncouragementReasonType;
 import org.springframework.data.jpa.domain.Specification;
 
+import java.util.UUID;
+
 public class EncouragementReasonTypeSpecification {
 
-    public static Specification<EncouragementReasonType> filterByEncouragementReasonId(String reasonId) {
-        return (root, query, criteriaBuilder) ->
-                reasonId == null ? null : criteriaBuilder.equal(root.get("encouragementReasonId"), reasonId);
+    public static Specification<EncouragementReasonType> hasReasonId(UUID reasonId) {
+        return (root, query, cb) -> reasonId != null ? cb.equal(root.get("encouragementReasonId"), reasonId) : null;
     }
 
-    public static Specification<EncouragementReasonType> filterByEncouragementTypeId(String typeId) {
-        return (root, query, criteriaBuilder) ->
-                typeId == null ? null : criteriaBuilder.equal(root.get("encouragementTypeId"), typeId);
+    public static Specification<EncouragementReasonType> hasTypeId(UUID typeId) {
+        return (root, query, cb) -> typeId != null ? cb.equal(root.get("encouragementTypeId"), typeId) : null;
     }
 
-    public static Specification<EncouragementReasonType> filterByDurationType(Integer durationType) {
-        return (root, query, criteriaBuilder) ->
-                durationType == null ? null : criteriaBuilder.equal(root.get("durationType"), durationType);
+    public static Specification<EncouragementReasonType> hasTitle(String title) {
+        return (root, query, cb) -> title != null ? cb.like(cb.lower(root.get("durationType")), "%" + title.toLowerCase() + "%") : null;
     }
+
+    public static Specification<EncouragementReasonType> isTypeUnique(UUID reasonId, UUID typeId) {
+        return (root, query, cb) -> cb.and(
+                cb.equal(root.get("encouragementReasonId"), reasonId),
+                cb.equal(root.get("encouragementTypeId"), typeId)
+        );
+    }
+
+
 }
