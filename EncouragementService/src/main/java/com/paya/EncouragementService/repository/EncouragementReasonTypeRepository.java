@@ -15,7 +15,6 @@ import java.util.UUID;
 public interface EncouragementReasonTypeRepository
         extends JpaRepository<EncouragementReasonType, UUID>, JpaSpecificationExecutor<EncouragementReasonType> {
 
-  //  List<EncouragementReasonType> findByReasonTitle(String reasonTitle);
 
 }
 

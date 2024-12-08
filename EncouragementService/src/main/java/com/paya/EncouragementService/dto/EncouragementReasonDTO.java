@@ -13,7 +13,8 @@ import java.util.UUID;
 @Builder
 public class EncouragementReasonDTO {
 
-    private UUID reasonId;
-    private String reasonTitle;
-    private Boolean Active;
+    private UUID encouragementReasonId;
+
+    private String encouragementReasonTitle;
+    private Boolean encouragementReasonIsActive;
 }

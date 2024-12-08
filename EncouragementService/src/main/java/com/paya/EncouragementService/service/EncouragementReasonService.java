@@ -31,14 +31,14 @@ public class EncouragementReasonService {
     }
 
     public EncouragementReason create(EncouragementReasonDTO dto) {
-        reasonRepository.findByEncouragementReasonTitle(dto.getReasonTitle())
+        reasonRepository.findByEncouragementReasonTitle(dto.getEncouragementReasonTitle())
                 .ifPresent(e -> {
                     throw new IllegalArgumentException("عنوان باید تکراری نباشد!");
                 });
 
         EncouragementReason entity = EncouragementReason.builder()
-                .encouragementReasonTitle(dto.getReasonTitle())
-                .encouragementReasonIsActive(dto.getActive())
+                .encouragementReasonTitle(dto.getEncouragementReasonTitle())
+                .encouragementReasonIsActive(dto.getEncouragementReasonIsActive())
 
                 .build();
         return reasonRepository.save(entity);
@@ -48,15 +48,15 @@ public class EncouragementReasonService {
         EncouragementReason entity = reasonRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("EncouragementType not found with ID: " + id));
 
-        if (!entity.getEncouragementReasonTitle().equals(dto.getReasonTitle())) {
-            reasonRepository.findByEncouragementReasonTitle(dto.getReasonTitle())
+        if (!entity.getEncouragementReasonTitle().equals(dto.getEncouragementReasonTitle())) {
+            reasonRepository.findByEncouragementReasonTitle(dto.getEncouragementReasonTitle())
                     .ifPresent(e -> {
                         throw new IllegalArgumentException("Title must be unique!");
                     });
         }
 
-        entity.setEncouragementReasonTitle(dto.getReasonTitle());
-        entity.setEncouragementReasonIsActive(dto.getActive());
+        entity.setEncouragementReasonTitle(dto.getEncouragementReasonTitle());
+        entity.setEncouragementReasonIsActive(dto.getEncouragementReasonIsActive());
 
         return reasonRepository.save(entity);
     }

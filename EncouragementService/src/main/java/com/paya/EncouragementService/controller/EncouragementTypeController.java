@@ -9,6 +9,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
 import java.util.UUID;
 
 @RestController
@@ -19,12 +20,8 @@ public class EncouragementTypeController {
     private final EncouragementTypeService service;
 
     @GetMapping
-    public Page<EncouragementType> filter(
-            @RequestParam(required = false) String title,
-            @RequestParam(required = false) Boolean active,
-            @RequestParam(required = false) Integer natureType,
-            Pageable pageable) {
-        return service.filter(title, active, natureType, pageable);
+    public List<EncouragementTypeDTO> getAllEncouragementTypes() {
+        return service.getAllEncouragementTypes();
     }
 
     @PostMapping

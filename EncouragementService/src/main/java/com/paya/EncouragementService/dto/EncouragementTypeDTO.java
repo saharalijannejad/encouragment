@@ -1,16 +1,25 @@
 package com.paya.EncouragementService.dto;
 
+import jakarta.validation.constraints.Size;
 import lombok.Data;
 import java.util.UUID;
 
 @Data
 public class EncouragementTypeDTO {
 
-    private UUID id; // Mapped from encouragementTypeId
+    private UUID encouragementTypeId; // Mapped from encouragementTypeId
 
-    private String title; // Mapped from encouragementTypeTitle
+    private String encouragementTypeTitle; // Mapped from encouragementTypeTitle
 
-    private boolean active; // Mapped from encouragementTypeIsActive
+    private boolean encouragementTypeIsActive; // Mapped from encouragementTypeIsActive
 
-    private int natureType; // Mapped from encouragementTypeNatureType
+    private int encouragementTypeNatureType; // Mapped from encouragementTypeNatureType
+
+
+    public EncouragementTypeDTO(UUID encouragementTypeId, String encouragementTypeTitle, boolean encouragementTypeIsActive, int encouragementTypeNatureType) {
+        this.encouragementTypeId = encouragementTypeId;
+        this.encouragementTypeTitle = encouragementTypeTitle;
+        this.encouragementTypeIsActive = encouragementTypeIsActive;
+        this.encouragementTypeNatureType = encouragementTypeNatureType;
+    }
 }
