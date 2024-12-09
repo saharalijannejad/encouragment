@@ -15,6 +15,15 @@ import java.util.UUID;
 public interface EncouragementReasonTypeRepository
         extends JpaRepository<EncouragementReasonType, UUID>, JpaSpecificationExecutor<EncouragementReasonType> {
 
+    boolean existsByEncouragementReasonIdAndEncouragementTypeId(UUID reasonId, UUID typeId);
+
+    boolean existsByEncouragementReasonIdAndEncouragementTypeIdAndEncouragementReasonTypeIdNot(
+            UUID reasonId, UUID typeId, UUID reasonTypeId);
+    Optional<EncouragementReasonType> findByEncouragementReasonIdAndEncouragementTypeId(UUID reasonId, UUID typeId);
+
+    void deleteByEncouragementReasonIdAndEncouragementTypeId(UUID reasonId, UUID typeId);
+
+
 
 }
 

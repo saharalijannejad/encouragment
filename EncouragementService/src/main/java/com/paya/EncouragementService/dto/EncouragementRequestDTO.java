@@ -12,6 +12,4 @@ public class EncouragementRequestDTO {
     private UUID reasonId; // دلیل
     private List<EncouragementReasonTypeDTO> typesToAddOrUpdate;
     private List<UUID> deleteTheseTypes;
-
-
 }

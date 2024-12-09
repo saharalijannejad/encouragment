@@ -83,69 +83,136 @@ public class EncouragementReasonTypeService {
                 .collect(Collectors.toList());
     }
 
-
-    /////////////
-    // تبدیل DTO به Entity
-    public EncouragementReasonType toEntity(EncouragementReasonTypeDTO dto) {
-        EncouragementReasonType entity = new EncouragementReasonType();
-        if (dto.getReasonTypeId() == null) {
-            entity.setEncouragementReasonTypeId(UUID.randomUUID()); // اطمینان از ایجاد یک ID جدید برای رکوردهای جدید
-        } else {
-            entity.setEncouragementReasonTypeId(dto.getReasonTypeId()); // استفاده از ID موجود برای بروزرسانی
+    private void checkForDuplicateType(UUID reasonId, UUID typeId, UUID reasonTypeId) {
+        // چک کردن عدم وجود null برای شناسه‌ها
+        if (typeId == null || reasonId == null) {
+            throw new IllegalArgumentException("reasonId and typeId must not be null.");
         }
+
+        boolean exists;
+        if (reasonTypeId == null) {
+            exists = reasonTypeRepository.existsByEncouragementReasonIdAndEncouragementTypeId(reasonId, typeId);
+        } else {
+            exists = reasonTypeRepository.existsByEncouragementReasonIdAndEncouragementTypeIdAndEncouragementReasonTypeIdNot(reasonId, typeId, reasonTypeId);
+        }
+
+        if (exists) {
+            throw new IllegalArgumentException("Duplicate typeId: " + typeId + " for reasonId: " + reasonId);
+        }
+    }
+
+    private void updateEntityFields(EncouragementReasonType entity, EncouragementReasonTypeDTO dto) {
+        if (entity == null || dto == null) {
+            throw new IllegalArgumentException("Entity or DTO must not be null.");
+        }
+
         entity.setEncouragementReasonId(dto.getReasonId());
         entity.setEncouragementTypeId(dto.getTypeId());
-        entity.setMaxAmount(dto.getMaxAmount());
-        entity.setMaxDuration(dto.getMaxDuration());
-        entity.setDurationType(dto.getDurationType());
+        entity.setMaxAmount(dto.getMaxAmount() != null ? dto.getMaxAmount() : BigDecimal.ZERO);
+        entity.setMaxDuration(dto.getMaxDuration() != null ? dto.getMaxDuration() : 0);
+        entity.setDurationType(dto.getDurationType() != null ? dto.getDurationType().trim() : "");
+    }
+
+    public void deleteReasonType(UUID reasonId, UUID typeId) {
+        Optional<EncouragementReasonType> optionalReasonType =
+                reasonTypeRepository.findByEncouragementReasonIdAndEncouragementTypeId(reasonId, typeId);
+
+        if (optionalReasonType.isEmpty()) {
+            throw new IllegalArgumentException("Record not found for reasonId: " + reasonId + " and typeId: " + typeId);
+        }
+
+        reasonTypeRepository.delete(optionalReasonType.get());
+    }
+
+    public EncouragementReasonType toEntity(EncouragementReasonTypeDTO dto) {
+        checkForDuplicateType(dto.getReasonId(), dto.getTypeId(), dto.getReasonTypeId());
+
+        EncouragementReasonType entity;
+
+        if (dto.getReasonTypeId() == null) {
+            entity = new EncouragementReasonType();
+            entity.setEncouragementReasonTypeId(UUID.randomUUID());
+        } else {
+            entity = reasonTypeRepository.findById(dto.getReasonTypeId())
+                    .orElseThrow(() -> new IllegalArgumentException("Record not found for id: " + dto.getReasonTypeId()));
+        }
+
+        updateEntityFields(entity, dto);
         return entity;
     }
 
-
-    // سرویس برای پردازش درخواست
     public ResponseDTO processEncouragementRequest(EncouragementRequestDTO requestDTO) {
         ResponseDTO responseDTO = new ResponseDTO();
         responseDTO.setReasonId(requestDTO.getReasonId());
 
+        Set<String> addedTypes = new HashSet<>();
         List<EncouragementReasonTypeDTO> typesToAddOrUpdate = requestDTO.getTypesToAddOrUpdate().stream()
                 .map(type -> {
-                    EncouragementReasonTypeDTO dto = new EncouragementReasonTypeDTO();
-                    if (type.getReasonTypeId() == null) {
-                        dto.setReasonTypeId(UUID.randomUUID());  // برای حالت ایجاد
-                    } else {
-                        dto.setReasonTypeId(type.getReasonTypeId());  // برای بروز رسانی
+                    String reasonTypeKey = type.getReasonId() + "_" + type.getTypeId();
+                    if (addedTypes.contains(reasonTypeKey)) {
+                        throw new IllegalArgumentException("Duplicate typeId: " + type.getTypeId() + " for reasonId: " + type.getReasonId());
                     }
-                    dto.setReasonId(requestDTO.getReasonId());  // تنظیم reasonId از درخواست
-                    dto.setTypeId(type.getTypeId());
-                    dto.setMaxAmount(type.getMaxAmount());
-                    dto.setMaxDuration(type.getMaxDuration());
-                    dto.setDurationType(type.getDurationType());
+                    addedTypes.add(reasonTypeKey);
 
-                    // تبدیل DTO به Entity و ذخیره در پایگاه داده
-                    EncouragementReasonType entity = toEntity(dto);
-                    reasonTypeRepository.save(entity);  // ذخیره یا بروز رسانی داده‌ها
+                    // Check if the EncouragementReasonType already exists
+                    Optional<EncouragementReasonType> existingEntityOpt = reasonTypeRepository.findByEncouragementReasonIdAndEncouragementTypeId(type.getReasonId(), type.getTypeId());
+                    EncouragementReasonType entity;
 
-                    return dto;
+                    if (existingEntityOpt.isPresent()) {
+                        // If exists, check if fields have changed and update if necessary
+                        entity = existingEntityOpt.get();
+
+                        boolean isUpdated = false;
+
+                        if (type.getMaxAmount() != null && !type.getMaxAmount().equals(entity.getMaxAmount())) {
+                            entity.setMaxAmount(type.getMaxAmount()); // Change maxAmount if different
+                            isUpdated = true;
+                        }
+                        if (type.getMaxDuration() != null && !type.getMaxDuration().equals(entity.getMaxDuration())) {
+                            entity.setMaxDuration(type.getMaxDuration()); // Change maxDuration if different
+                            isUpdated = true;
+                        }
+                        if (type.getDurationType() != null && !type.getDurationType().equals(entity.getDurationType())) {
+                            entity.setDurationType(type.getDurationType()); // Change durationType if different
+                            isUpdated = true;
+                        }
+
+                        if (isUpdated) {
+                            reasonTypeRepository.save(entity);
+                        } else {
+                            throw new IllegalArgumentException("No changes detected for the existing typeId: " + type.getTypeId() + " for reasonId: " + type.getReasonId());
+                        }
+
+                    } else {
+                        // If it doesn't exist, create a new entity
+                        entity = toEntity(type);
+                        reasonTypeRepository.save(entity);
+                    }
+
+                    // Set the updated reasonTypeId in the DTO
+                    type.setReasonTypeId(entity.getEncouragementReasonTypeId());
+                    return type;
                 }).collect(Collectors.toList());
 
         responseDTO.setTypesToAddOrUpdate(typesToAddOrUpdate);
 
-        // حذف رکوردها (در صورت وجود)
+        // Handle deletions
         if (requestDTO.getDeleteTheseTypes() != null && !requestDTO.getDeleteTheseTypes().isEmpty()) {
-            // فقط اگر لیست معتبر باشد حذف انجام می‌شود
             requestDTO.getDeleteTheseTypes().forEach(typeId -> {
-                if (typeId != null) {  // اطمینان از اینکه شناسه معتبر است
-                    reasonTypeRepository.deleteById(typeId);  // حذف رکورد بر اساس ID
+                if (typeId != null) {
+                    Optional<EncouragementReasonType> reasonTypeOpt = reasonTypeRepository.findByEncouragementReasonIdAndEncouragementTypeId(requestDTO.getReasonId(), typeId);
+                    if (reasonTypeOpt.isPresent()) {
+                        reasonTypeRepository.delete(reasonTypeOpt.get());
+                    } else {
+                        throw new IllegalArgumentException("Record not found for deletion with typeId: " + typeId + " and reasonId: " + requestDTO.getReasonId());
+                    }
                 }
             });
         }
 
         responseDTO.setDeleteTheseTypes(requestDTO.getDeleteTheseTypes());
-
         return responseDTO;
     }
-
-    ///////////////
 
 
 }

@@ -11,7 +11,7 @@ public class SwaggerLauncher implements CommandLineRunner {
 
     @Override
     public void run(String... args) throws Exception {
-        String swaggerUrl = "http://localhost:8084/swagger-ui/index.html";  // URL Swagger UI
+        String swaggerUrl = "http://localhost:8088/swagger-ui/index.html";  // URL Swagger UI
         if (Desktop.isDesktopSupported()) {
             // اگر پشتیبانی از Desktop موجود باشد، آدرس Swagger را در مرورگر باز می‌کند
             Desktop.getDesktop().browse(new URI(swaggerUrl));
