@@ -20,9 +20,7 @@ import java.util.UUID;
 public class EncouragementType {
 
     @Id
-    @GeneratedValue
-    @UuidGenerator
-    @Column(name = "encouragement_type_id", columnDefinition = "CHAR(36)")
+    @GeneratedValue(strategy = GenerationType.AUTO)
     private UUID encouragementTypeId;
 
     @Column(name = "encouragement_type_title", length = 50, nullable = false, unique = true)

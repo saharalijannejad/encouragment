@@ -39,4 +39,14 @@ public class EncouragementTypeController {
         service.delete(id);
         return ResponseEntity.noContent().build();
     }
+
+    @GetMapping("/filter")
+    public ResponseEntity<List<EncouragementTypeDTO>> filterEncouragementTypes(
+            @RequestParam(required = false) String title,
+            @RequestParam(required = false) Boolean isActive,
+            @RequestParam(required = false) Integer natureType) {
+
+        List<EncouragementTypeDTO> filteredList = service.filter(title, isActive, natureType);
+        return ResponseEntity.ok(filteredList);
+    }
 }

@@ -20,7 +20,6 @@ public class EncouragementReason {
     @GeneratedValue(strategy = GenerationType.AUTO)
     private UUID encouragementReasonId;
 
-
     @Column(name = "encouragement_reason_title", nullable = false, unique = true)
     private String encouragementReasonTitle;
 

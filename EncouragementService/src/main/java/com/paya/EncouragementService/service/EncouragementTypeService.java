@@ -1,14 +1,11 @@
 package com.paya.EncouragementService.service;
 
+import com.paya.EncouragementService.Specification.EncouragementTypeSpecification;
 import com.paya.EncouragementService.dto.EncouragementTypeDTO;
 import com.paya.EncouragementService.entity.EncouragementType;
 import com.paya.EncouragementService.repository.EncouragementTypeRepository;
-import com.paya.EncouragementService.specification.EncouragementTypeSpecification;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 
@@ -29,25 +26,25 @@ public class EncouragementTypeService {
                 .collect(Collectors.toList());
     }
     public EncouragementType create(EncouragementTypeDTO dto) {
-        // بررسی اینکه عنوان نال نباشد
+        // title is not null
         if (dto.getEncouragementTypeTitle() == null || dto.getEncouragementTypeTitle().trim().isEmpty()) {
             throw new IllegalArgumentException("عنوان نباید خالی یا نال باشد!"); // پرتاب استثنا در صورت نال بودن
         }
 
-        // بررسی اینکه آیا عنوان تکراری وجود دارد
+        // title is duplicate
         repository.findByEncouragementTypeTitle(dto.getEncouragementTypeTitle())
                 .ifPresent(e -> {
                     throw new IllegalArgumentException("عنوان نباید تکراری باشد!"); // پرتاب استثنا در صورت وجود عنوان مشابه
                 });
 
-        // ساختن موجودیت (Entity) از DTO
+        // create entity from dto
         EncouragementType entity = EncouragementType.builder()
                 .encouragementTypeTitle(dto.getEncouragementTypeTitle())
                 .encouragementTypeIsActive(dto.isEncouragementTypeIsActive())
                 .encouragementTypeNatureType(dto.getEncouragementTypeNatureType())
                 .build();
 
-        // ذخیره و برگشت موجودیت
+       //save entity
         return repository.save(entity);
 
     }
@@ -75,4 +72,30 @@ public class EncouragementTypeService {
         }
         repository.deleteById(id);
     }
+
+    public List<EncouragementTypeDTO> filter(String title, Boolean isActive, Integer natureType) {
+        Specification<EncouragementType> spec = Specification.where(null);
+
+        if (title != null && !title.trim().isEmpty()) {
+            spec = spec.and(EncouragementTypeSpecification.hasTitle(title));
+        }
+        if (isActive != null) {
+            spec = spec.and(EncouragementTypeSpecification.isActive(isActive));
+        }
+        if (natureType != null) {
+            spec = spec.and(EncouragementTypeSpecification.hasNatureType(natureType));
+        }
+
+        return repository.findAll(spec).stream()
+                .map(type -> new EncouragementTypeDTO(
+                        type.getEncouragementTypeId(),
+                        type.getEncouragementTypeTitle(),
+                        type.isEncouragementTypeIsActive(),
+                        type.getEncouragementTypeNatureType()))
+                .collect(Collectors.toList());
+    }
+
+
+
+
 }

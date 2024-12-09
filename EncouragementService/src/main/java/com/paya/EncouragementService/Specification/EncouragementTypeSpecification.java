@@ -1,4 +1,4 @@
-package com.paya.EncouragementService.specification;
+package com.paya.EncouragementService.Specification;
 
 import com.paya.EncouragementService.entity.EncouragementType;
 import org.springframework.data.jpa.domain.Specification;
