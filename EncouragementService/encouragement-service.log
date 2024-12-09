@@ -8944,3 +8944,19 @@ Unconditional classes:
 2024-12-09T14:32:00.182+03:30 DEBUG 10896 --- [EncouragementService] [http-nio-8088-exec-8] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [[EncouragementTypeDTO(encouragementTypeId=2a2297da-49c3-4392-acc5-0805fa8ff5a0, encouragementTypeTit (truncated)...]
 2024-12-09T14:32:00.182+03:30 DEBUG 10896 --- [EncouragementService] [http-nio-8088-exec-8] o.j.s.OpenEntityManagerInViewInterceptor : Closing JPA EntityManager in OpenEntityManagerInViewInterceptor
 2024-12-09T14:32:00.182+03:30 DEBUG 10896 --- [EncouragementService] [http-nio-8088-exec-8] o.s.web.servlet.DispatcherServlet        : Completed 200 OK
+2024-12-09T14:34:47.510+03:30 DEBUG 10896 --- [EncouragementService] [SpringApplicationShutdownHook] o.s.b.a.ApplicationAvailabilityBean      : Application availability state ReadinessState changed from ACCEPTING_TRAFFIC to REFUSING_TRAFFIC
+2024-12-09T14:34:47.510+03:30 DEBUG 10896 --- [EncouragementService] [SpringApplicationShutdownHook] ConfigServletWebServerApplicationContext : Closing org.springframework.boot.web.servlet.context.AnnotationConfigServletWebServerApplicationContext@79351f41, started on Mon Dec 09 14:30:51 IRST 2024
+2024-12-09T14:34:47.511+03:30 DEBUG 10896 --- [EncouragementService] [SpringApplicationShutdownHook] o.s.c.support.DefaultLifecycleProcessor  : Stopping beans in phase 2147483647
+2024-12-09T14:34:47.511+03:30 DEBUG 10896 --- [EncouragementService] [SpringApplicationShutdownHook] o.s.c.support.DefaultLifecycleProcessor  : Bean 'applicationTaskExecutor' completed its stop procedure
+2024-12-09T14:34:47.511+03:30 DEBUG 10896 --- [EncouragementService] [SpringApplicationShutdownHook] o.s.c.support.DefaultLifecycleProcessor  : Stopping beans in phase 2147482623
+2024-12-09T14:34:47.511+03:30 DEBUG 10896 --- [EncouragementService] [SpringApplicationShutdownHook] o.s.c.support.DefaultLifecycleProcessor  : Bean 'webServerGracefulShutdown' completed its stop procedure
+2024-12-09T14:34:47.511+03:30 DEBUG 10896 --- [EncouragementService] [SpringApplicationShutdownHook] o.s.c.support.DefaultLifecycleProcessor  : Stopping beans in phase 2147481599
+2024-12-09T14:34:47.516+03:30 DEBUG 10896 --- [EncouragementService] [SpringApplicationShutdownHook] o.s.c.support.DefaultLifecycleProcessor  : Bean 'webServerStartStop' completed its stop procedure
+2024-12-09T14:34:47.516+03:30 DEBUG 10896 --- [EncouragementService] [SpringApplicationShutdownHook] o.s.c.support.DefaultLifecycleProcessor  : Stopping beans in phase -2147483647
+2024-12-09T14:34:47.516+03:30 DEBUG 10896 --- [EncouragementService] [SpringApplicationShutdownHook] o.s.c.support.DefaultLifecycleProcessor  : Bean 'springBootLoggingLifecycle' completed its stop procedure
+2024-12-09T14:34:47.517+03:30 DEBUG 10896 --- [EncouragementService] [SpringApplicationShutdownHook] o.s.j.e.a.AnnotationMBeanExporter        : Unregistering JMX-exposed beans on shutdown
+2024-12-09T14:34:47.517+03:30 DEBUG 10896 --- [EncouragementService] [SpringApplicationShutdownHook] o.s.j.e.a.AnnotationMBeanExporter        : Unregistering JMX-exposed beans
+2024-12-09T14:34:47.517+03:30 DEBUG 10896 --- [EncouragementService] [SpringApplicationShutdownHook] o.s.s.concurrent.ThreadPoolTaskExecutor  : Shutting down ExecutorService 'applicationTaskExecutor'
+2024-12-09T14:34:47.517+03:30  INFO 10896 --- [EncouragementService] [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2024-12-09T14:34:47.517+03:30  INFO 10896 --- [EncouragementService] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2024-12-09T14:34:47.522+03:30  INFO 10896 --- [EncouragementService] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
