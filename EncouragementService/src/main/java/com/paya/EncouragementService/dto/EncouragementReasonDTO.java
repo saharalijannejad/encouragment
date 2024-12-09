@@ -14,7 +14,6 @@ import java.util.UUID;
 public class EncouragementReasonDTO {
 
     private UUID encouragementReasonId;
-
     private String encouragementReasonTitle;
     private Boolean encouragementReasonIsActive;
 }

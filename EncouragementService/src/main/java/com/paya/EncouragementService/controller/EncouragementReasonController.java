@@ -12,6 +12,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
 import java.util.UUID;
 
 @RestController
@@ -21,7 +22,7 @@ public class EncouragementReasonController {
 
     private final EncouragementReasonService reasonService;
 
-    @GetMapping
+    @GetMapping("/filter")
     public Page<EncouragementReason> filter(
             @RequestParam(required = false) String encouragementReasonTitle,
             @RequestParam(required = false) Boolean active,

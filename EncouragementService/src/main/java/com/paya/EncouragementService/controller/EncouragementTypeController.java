@@ -49,4 +49,6 @@ public class EncouragementTypeController {
         List<EncouragementTypeDTO> filteredList = service.filter(title, isActive, natureType);
         return ResponseEntity.ok(filteredList);
     }
+
+
 }

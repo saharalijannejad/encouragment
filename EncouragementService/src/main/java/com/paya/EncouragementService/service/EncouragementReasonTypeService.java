@@ -164,15 +164,15 @@ public class EncouragementReasonTypeService {
 
                         boolean isUpdated = false;
 
-                        if (type.getMaxAmount() != null && !type.getMaxAmount().equals(entity.getMaxAmount())) {
+                        if (type.getMaxAmount() != null && !type.getMaxAmount().equals(0)) {
                             entity.setMaxAmount(type.getMaxAmount()); // Change maxAmount if different
                             isUpdated = true;
                         }
-                        if (type.getMaxDuration() != null && !type.getMaxDuration().equals(entity.getMaxDuration())) {
+                        if (type.getMaxDuration() != null && type.getMaxDuration() != 0) {
                             entity.setMaxDuration(type.getMaxDuration()); // Change maxDuration if different
                             isUpdated = true;
                         }
-                        if (type.getDurationType() != null && !type.getDurationType().equals(entity.getDurationType())) {
+                        if (type.getDurationType() != null && type.getDurationType() != "") {
                             entity.setDurationType(type.getDurationType()); // Change durationType if different
                             isUpdated = true;
                         }

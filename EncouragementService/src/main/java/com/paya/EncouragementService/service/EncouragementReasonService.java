@@ -4,9 +4,7 @@ import com.paya.EncouragementService.Specification.EncouragementReasonSpecificat
 import com.paya.EncouragementService.dto.EncouragementReasonDTO;
 import com.paya.EncouragementService.dto.EncouragementTypeDTO;
 import com.paya.EncouragementService.entity.EncouragementReason;
-import com.paya.EncouragementService.entity.EncouragementType;
 import com.paya.EncouragementService.repository.EncouragementReasonRepository;
-import com.paya.EncouragementService.specification.EncouragementTypeSpecification;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
@@ -14,7 +12,9 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
@@ -22,11 +22,12 @@ public class EncouragementReasonService {
 
     private final EncouragementReasonRepository reasonRepository;
 
+
     public Page<EncouragementReason> filter(String title, Boolean active, Pageable pageable) {
         Specification<EncouragementReason> spec = Specification.where(
-                        EncouragementReasonSpecification.hasTitle(title))
+                EncouragementReasonSpecification.hasTitle(title)
+        ).and(EncouragementReasonSpecification.isActive(active));
 
-                ;
         return reasonRepository.findAll(spec, pageable);
     }
 
@@ -67,4 +68,8 @@ public class EncouragementReasonService {
         }
         reasonRepository.deleteById(id);
     }
+
+
+
+
 }
