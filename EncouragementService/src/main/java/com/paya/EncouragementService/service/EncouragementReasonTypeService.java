@@ -1,5 +1,6 @@
 package com.paya.EncouragementService.service;
 
+import com.paya.EncouragementService.Specification.EncouragementReasonTypeSpecification;
 import com.paya.EncouragementService.dto.*;
 import com.paya.EncouragementService.entity.EncouragementReason;
 import com.paya.EncouragementService.entity.EncouragementReasonType;
@@ -10,6 +11,8 @@ import com.paya.EncouragementService.repository.EncouragementTypeRepository;
 import jakarta.persistence.EntityNotFoundException;
 import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
@@ -213,6 +216,27 @@ public class EncouragementReasonTypeService {
         responseDTO.setDeleteTheseTypes(requestDTO.getDeleteTheseTypes());
         return responseDTO;
     }
+
+//////////////
+
+    public List<EncouragementReasonTypeDTO> searchByReasonAndTypeTitles(String reasonTitle, String typeTitle) {
+        Specification<EncouragementReasonType> spec = EncouragementReasonTypeSpecification.searchByReasonAndTypeTitles(reasonTitle, typeTitle);
+        return reasonTypeRepository.findAll(spec).stream()
+                .map(this::convertToDTO)
+                .collect(Collectors.toList());
+    }
+
+    private EncouragementReasonTypeDTO convertToDTO(EncouragementReasonType entity) {
+        return EncouragementReasonTypeDTO.builder()
+                .reasonTypeId(entity.getEncouragementReasonTypeId())
+                .reasonId(entity.getEncouragementReasonId())
+                .typeId(entity.getEncouragementTypeId())
+                .maxAmount(entity.getMaxAmount())
+                .maxDuration(entity.getMaxDuration())
+                .durationType(entity.getDurationType())
+                .build();
+    }
+ //////////////////
 
 
 }

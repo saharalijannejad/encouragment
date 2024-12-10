@@ -1,11 +1,17 @@
 package com.paya.EncouragementService.dto;
 
+import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 import java.math.BigDecimal;
 import java.util.UUID;
 
 @Data
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
 public class EncouragementReasonTypeDTO {
     private UUID reasonTypeId;       // encouragement_reason_type_id
     private UUID reasonId;           // encouragement_reason_type_encouragement_reason_id
@@ -13,7 +19,6 @@ public class EncouragementReasonTypeDTO {
     private BigDecimal maxAmount;    // encouragement_reason_type_max_amount
     private Integer maxDuration;     // encouragement_reason_type_max_duration
     private String durationType;     // encouragement_reason_type_duration_type
-
 
 }
 
