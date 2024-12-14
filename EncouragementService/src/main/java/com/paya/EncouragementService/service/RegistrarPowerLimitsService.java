@@ -1,15 +1,15 @@
 package com.paya.EncouragementService.service;
 
-import com.paya.EncouragementService.dto.RegistrarPowerLimitsDTO;
+import com.paya.EncouragementService.dto.*;
 import com.paya.EncouragementService.entity.RegistrarPowerLimits;
 import com.paya.EncouragementService.repository.RegistrarPowerLimitsRepository;
-import com.paya.EncouragementService.Specification.RegistrarPowerLimitsSpecification;
+import jakarta.persistence.EntityNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 
+
+import java.math.BigDecimal;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
@@ -19,51 +19,94 @@ public class RegistrarPowerLimitsService {
     @Autowired
     private RegistrarPowerLimitsRepository repository;
 
-    public List<RegistrarPowerLimits> createRegistrarPowerLimits(List<RegistrarPowerLimitsDTO> dtos) {
-        return dtos.stream().map(dto -> {
-            RegistrarPowerLimits entity = new RegistrarPowerLimits();
-            entity.setId(UUID.randomUUID().toString().replace("-", ""));
-            entity.setEncouragementTypeId(dto.getEncouragementTypeId());
-            entity.setGradeId(dto.getGradeId());
-            entity.setJobPositionId(dto.getJobPositionId());
-            entity.setMaxAmount(dto.getMaxAmount());
-            entity.setMaxDuration(dto.getMaxDuration());
-            entity.setDurationType(dto.getDurationType());
-            return repository.save(entity);
-        }).toList();
+    /**
+     * دریافت اطلاعات power limits بر اساس gradeId و positionId
+     *
+     * @param gradeId      شناسه grade
+     * @param positionId   شناسه position
+     * @return PowerLimitsResultDTO که شامل اطلاعات grade، position و power types است
+     */
+    public PowerLimitsResultDTO getRegistrarPowerLimits(UUID gradeId, UUID positionId) {
+        // جستجو در دیتابیس بر اساس gradeId و positionId
+        List<RegistrarPowerLimits> registrarPowerLimitsList = repository.findByGradeIdAndJobPositionId(gradeId, positionId);
+
+        if (registrarPowerLimitsList.isEmpty()) {
+            throw new EntityNotFoundException("Data not found for the provided gradeId and positionId.");
+        }
+
+        // ساختن نتیجه خروجی
+        PowerLimitsResultDTO resultDTO = new PowerLimitsResultDTO();
+        resultDTO.setGrade(new GradeDTO(gradeId, "Grade Title"));  // Title باید از دیتابیس بیاد
+        resultDTO.setPosition(new PositionDTO(positionId, "Position Title"));  // Title باید از دیتابیس بیاد
+        resultDTO.setTypes(new ArrayList<>());
+
+        // اضافه کردن power types به نتیجه
+        for (RegistrarPowerLimits limit : registrarPowerLimitsList) {
+            PowerTypeDTO powerTypeDTO = new PowerTypeDTO();
+            powerTypeDTO.setTypeId(limit.getEncouragementTypeId());
+
+            // تبدیل Long به BigDecimal
+            powerTypeDTO.setMaxAmount(BigDecimal.valueOf(limit.getMaxAmount()));
+            powerTypeDTO.setMaxDuration(limit.getMaxDuration());
+            powerTypeDTO.setDurationType(String.valueOf(limit.getDurationType())); // تبدیل عدد به نوع رشته‌ای
+
+            resultDTO.getTypes().add(powerTypeDTO);
+        }
+
+        return resultDTO;
     }
 
-    public List<RegistrarPowerLimits> updateRegistrarPowerLimits(List<RegistrarPowerLimitsDTO> dtos) {
-        return dtos.stream().map(dto -> {
-            RegistrarPowerLimits entity = repository.findById(dto.getId())
-                    .orElseThrow(() -> new IllegalArgumentException("Entity with ID " + dto.getId() + " not found"));
-            entity.setEncouragementTypeId(dto.getEncouragementTypeId());
-            entity.setGradeId(dto.getGradeId());
-            entity.setJobPositionId(dto.getJobPositionId());
-            entity.setMaxAmount(dto.getMaxAmount());
-            entity.setMaxDuration(dto.getMaxDuration());
-            entity.setDurationType(dto.getDurationType());
-            return repository.save(entity);
-        }).toList();
-    }
+    /**
+     * به روز رسانی و حذف اطلاعات power types بر اساس ورودی از طرف کاربر
+     *
+     * @param requestDTO اطلاعات ورودی برای update و delete power types
+     * @return PowerLimitsResultDTO که شامل اطلاعات به روز رسانی شده است
+     */
+    public PowerLimitsResultDTO updateRegistrarPowerLimits(PowerLimitsRequestDTO requestDTO) {
+        UUID gradeId = requestDTO.getGradeId();
+        UUID positionId = requestDTO.getPositionId();
 
-    public Page<RegistrarPowerLimits> getRegistrarPowerLimits(String encouragementTypeId, String gradeId, String jobPositionId, Long maxAmount, Integer maxDuration, Integer durationType, int page, int size) {
-        Specification<RegistrarPowerLimits> spec = Specification
-                .where(RegistrarPowerLimitsSpecification.filterByEncouragementTypeId(encouragementTypeId))
-                .and(RegistrarPowerLimitsSpecification.filterByGradeId(gradeId))
-                .and(RegistrarPowerLimitsSpecification.filterByJobPositionId(jobPositionId))
-                .and(RegistrarPowerLimitsSpecification.filterByMaxAmount(maxAmount))
-                .and(RegistrarPowerLimitsSpecification.filterByMaxDuration(maxDuration))
-                .and(RegistrarPowerLimitsSpecification.filterByDurationType(durationType));
+        // ابتدا باید چک کنیم که آیا رکوردی با این شناسه‌ها داریم یا نه
+        List<RegistrarPowerLimits> registrarPowerLimitsList = repository.findByGradeIdAndJobPositionId(gradeId, positionId);
 
-        return repository.findAll(spec, PageRequest.of(page, size));
-    }
+        // اگر رکوردی پیدا نشد، خطا می‌دهیم
+        if (registrarPowerLimitsList.isEmpty()) {
+            throw new EntityNotFoundException("Data not found for the provided gradeId and positionId.");
+        }
 
-    public void deleteRegistrarPowerLimits(String id) {
-        repository.deleteById(id);
-    }
+        // حذف power types
+        for (UUID typeId : requestDTO.getDeleteTheseTypes()) {
+            repository.deleteByEncouragementTypeId(typeId);
+        }
 
-    public RegistrarPowerLimits getRegistrarPowerLimitsById(String id) {
-        return repository.findById(id).orElseThrow(() -> new IllegalArgumentException("Entity with ID " + id + " not found"));
+        // اضافه یا به روز رسانی power types
+        for (PowerTypeDTO typeDTO : requestDTO.getTypesToAddOrUpdate()) {
+            // جستجو برای پیدا کردن رکورد موجود
+            RegistrarPowerLimits existingRecord = registrarPowerLimitsList.stream()
+                    .filter(r -> r.getEncouragementTypeId().equals(typeDTO.getTypeId()))
+                    .findFirst()
+                    .orElse(null);
+
+            if (existingRecord != null) {
+                // اگر رکورد قبلاً وجود دارد، باید به روز رسانی شود
+                existingRecord.setMaxAmount(typeDTO.getMaxAmount().longValue());
+                existingRecord.setMaxDuration(typeDTO.getMaxDuration());
+                existingRecord.setDurationType(Integer.valueOf(typeDTO.getDurationType()));
+                repository.save(existingRecord);
+            } else {
+                // اگر رکورد وجود ندارد، یک رکورد جدید اضافه می‌شود
+                RegistrarPowerLimits newRecord = new RegistrarPowerLimits();
+                newRecord.setGradeId(gradeId);
+                newRecord.setJobPositionId(positionId);
+                newRecord.setEncouragementTypeId(typeDTO.getTypeId());
+                newRecord.setMaxAmount(typeDTO.getMaxAmount().longValue());
+                newRecord.setMaxDuration(typeDTO.getMaxDuration());
+                newRecord.setDurationType(Integer.valueOf(typeDTO.getDurationType()));
+                repository.save(newRecord);
+            }
+        }
+
+        // برگرداندن نتیجه به روز شده
+        return getRegistrarPowerLimits(gradeId, positionId);
     }
 }
