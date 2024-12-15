@@ -5,6 +5,8 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.util.UUID;
+
 @Entity
 @Table(name = "tbl_encouragement_review")
 @Data
@@ -13,20 +15,23 @@ import lombok.NoArgsConstructor;
 public class EncouragementReview {
 
     @Id
-    @Column(name = "encouragement_review_id", nullable = false, length = 32)
-    private String encouragementReviewId;
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "encouragement_review_id", nullable = false, columnDefinition = "uniqueidentifier")
+    private UUID encouragementReviewId;
 
-    @Column(name = "encouragement_review_encouragement_id", nullable = false, length = 32)
-    private String encouragementReviewEncouragementId;
 
-    @Column(name = "encouragement_review_registrar_personnel_id", nullable = false, length = 32)
-    private String encouragementReviewRegistrarPersonnelId;
+    @Column(name = "encouragement_review_encouragement_id", nullable = false, columnDefinition = "uniqueidentifier")
+    private UUID encouragementReviewEncouragementId;
 
-    @Column(name = "encouragement_review_paying_authority_id", nullable = false, length = 32)
-    private String encouragementReviewPayingAuthorityId;
+    @Column(name = "encouragement_review_registrar_personnel_id", nullable = false, columnDefinition = "uniqueidentifier")
+    private UUID encouragementReviewRegistrarPersonnelId;
 
-    @Column(name = "encouragement_review_encouragement_type_id", nullable = false, length = 32)
-    private String encouragementReviewEncouragementTypeId;
+
+    @Column(name = "encouragement_review_paying_authority_id", nullable = false, columnDefinition = "uniqueidentifier")
+    private UUID encouragementReviewPayingAuthorityId;
+
+    @Column(name = "encouragement_review_encouragement_type_id", nullable = false, columnDefinition = "uniqueidentifier")
+    private UUID encouragementReviewEncouragementTypeId;
 
     @Column(name = "encouragement_review_result", nullable = false)
     private Integer encouragementReviewResult;
@@ -56,6 +61,7 @@ public class EncouragementReview {
     @Column(name = "encouragement_review_approval_date")
     private java.sql.Date encouragementReviewApprovalDate;
 
-    @Column(name = "encouragement_review_organization_id", length = 32)
-    private String encouragementReviewOrganizationId;
+    @Column(name = "encouragement_review_organization_id", nullable = false, columnDefinition = "uniqueidentifier")
+    private UUID encouragementReviewOrganizationId;
+
 }

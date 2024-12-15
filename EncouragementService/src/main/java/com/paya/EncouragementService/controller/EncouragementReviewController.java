@@ -1,6 +1,6 @@
 package com.paya.EncouragementService.controller;
 
-import com.paya.EncouragementService.dto.EncouragementReviewDTO;
+
 import com.paya.EncouragementService.entity.EncouragementReview;
 import com.paya.EncouragementService.service.EncouragementReviewService;
 import jakarta.validation.Valid;
@@ -17,7 +17,7 @@ public class EncouragementReviewController {
     @Autowired
     private EncouragementReviewService service;
 
-    @PostMapping
+   /* @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public EncouragementReview createEncouragementReview(@Valid @RequestBody EncouragementReviewDTO dto) {
         return service.createEncouragementReview(dto);
@@ -28,7 +28,7 @@ public class EncouragementReviewController {
             @PathVariable String id, @Valid @RequestBody EncouragementReviewDTO dto) {
         dto.setEncouragementReviewId(id);
         return service.updateEncouragementReview(dto);
-    }
+    }*/
 
     @GetMapping("/{id}")
     public Optional<EncouragementReview> getEncouragementReview(@PathVariable String id) {

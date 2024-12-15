@@ -16,7 +16,7 @@ public class EncouragementReviewService {
     private EncouragementReviewRepository repository;
 
     // Create a new EncouragementReview
-    public EncouragementReview createEncouragementReview(EncouragementReviewDTO dto) {
+   /* public EncouragementReview createEncouragementReview(EncouragementReviewDTO dto) {
         EncouragementReview entity = new EncouragementReview();
         entity.setEncouragementReviewId(UUID.randomUUID().toString().replace("-", ""));
         entity.setEncouragementReviewEncouragementId(dto.getEncouragementReviewEncouragementId());
@@ -56,7 +56,7 @@ public class EncouragementReviewService {
         entity.setEncouragementReviewOrganizationId(dto.getEncouragementReviewOrganizationId());
         return repository.save(entity);
     }
-
+*/
     // Get a specific EncouragementReview by ID
     public Optional<EncouragementReview> getEncouragementReviewById(String id) {
         return repository.findById(id);

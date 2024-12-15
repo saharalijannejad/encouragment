@@ -19,29 +19,38 @@ public class GradeEncouragementService {
     @Autowired
     private GradeEncouragementRepository repository;
 
-    // Create a new GradeEncouragement
+
     public GradeEncouragement createGradeEncouragement(GradeEncouragementDTO dto) {
         GradeEncouragement entity = new GradeEncouragement();
-        entity.setGradeEncouragementId(UUID.randomUUID().toString().replace("-", ""));
+
+        // فقط فیلدهای غیر خودکار (شناسه خودکار با @GeneratedValue ایجاد می‌شود)
         entity.setGradeEncouragementNewGrade(dto.getGradeEncouragementNewGrade());
         entity.setGradeEncouragementRegistrarPersonnelId(dto.getGradeEncouragementRegistrarPersonnelId());
         entity.setGradeEncouragementRelatedPersonnelId(dto.getGradeEncouragementRelatedPersonnelId());
         entity.setGradeEncouragementCreatedAt(dto.getGradeEncouragementCreatedAt());
         entity.setGradeEncouragementUpdatedAt(dto.getGradeEncouragementUpdatedAt());
+
+        // ذخیره موجودیت و برگشت
         return repository.save(entity);
     }
 
-    // Update an existing GradeEncouragement
     public GradeEncouragement updateGradeEncouragement(GradeEncouragementDTO dto) {
+        // شناسه را به عنوان UUID می‌گیریم
         GradeEncouragement entity = repository.findById(dto.getGradeEncouragementId())
                 .orElseThrow(() -> new IllegalArgumentException("Entity with ID not found"));
+
+        // فیلدهای دیگر را از DTO به موجودیت اختصاص می‌دهیم
         entity.setGradeEncouragementNewGrade(dto.getGradeEncouragementNewGrade());
         entity.setGradeEncouragementRegistrarPersonnelId(dto.getGradeEncouragementRegistrarPersonnelId());
         entity.setGradeEncouragementRelatedPersonnelId(dto.getGradeEncouragementRelatedPersonnelId());
         entity.setGradeEncouragementCreatedAt(dto.getGradeEncouragementCreatedAt());
         entity.setGradeEncouragementUpdatedAt(dto.getGradeEncouragementUpdatedAt());
+
+        // موجودیت بروزرسانی شده را ذخیره می‌کنیم
         return repository.save(entity);
     }
+
+
 
     // Pagination with Filtering
     public Page<GradeEncouragement> getGradeEncouragements(Integer newGrade, String registrarPersonnelId, String relatedPersonnelId, java.sql.Date createdAt, java.sql.Date updatedAt, int page, int size) {
@@ -56,11 +65,11 @@ public class GradeEncouragementService {
     }
 
     // Delete a GradeEncouragement
-    public void deleteGradeEncouragement(String id) {
+    public void deleteGradeEncouragement(UUID id) {
         repository.deleteById(id);
     }
 
-    public Optional<GradeEncouragement> getGradeEncouragementById(String id) {
+    public Optional<GradeEncouragement> getGradeEncouragementById(UUID id) {
         return repository.findById(id);
     }
 }

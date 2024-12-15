@@ -3,6 +3,8 @@ package com.paya.EncouragementService.entity;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.util.UUID;
+
 @Entity
 @Table(name = "tbl_quranic_seniority")
 @Data
@@ -10,9 +12,11 @@ import lombok.*;
 @AllArgsConstructor
 public class QuranicSeniority {
 
+
     @Id
-    @Column(name = "quranic_seniority_id", nullable = false, length = 32)
-    private String quranicSeniorityId;
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "quranic_seniority_id", nullable = false, columnDefinition = "uniqueidentifier")
+    private UUID quranicSeniorityId;
 
     @Column(name = "quranic_seniority_type", nullable = false, length = 50)
     private String quranicSeniorityType;

@@ -116,17 +116,6 @@ public class EncouragementReasonTypeService {
         entity.setDurationType(dto.getDurationType() != null ? dto.getDurationType().trim() : "");
     }
 
-    public void deleteReasonType(UUID reasonId, UUID typeId) {
-        Optional<EncouragementReasonType> optionalReasonType =
-                reasonTypeRepository.findByEncouragementReasonIdAndEncouragementTypeId(reasonId, typeId);
-
-        if (optionalReasonType.isEmpty()) {
-            throw new IllegalArgumentException("Record not found for reasonId: " + reasonId + " and typeId: " + typeId);
-        }
-
-        reasonTypeRepository.delete(optionalReasonType.get());
-    }
-
     public EncouragementReasonType toEntity(EncouragementReasonTypeDTO dto) {
         checkForDuplicateType(dto.getReasonId(), dto.getTypeId(), dto.getReasonTypeId());
 
@@ -217,7 +206,6 @@ public class EncouragementReasonTypeService {
         return responseDTO;
     }
 
-//////////////
 
     public List<EncouragementReasonTypeDTO> searchByReasonAndTypeTitles(String reasonTitle, String typeTitle) {
         Specification<EncouragementReasonType> spec = EncouragementReasonTypeSpecification.searchByReasonAndTypeTitles(reasonTitle, typeTitle);
@@ -236,7 +224,7 @@ public class EncouragementReasonTypeService {
                 .durationType(entity.getDurationType())
                 .build();
     }
- //////////////////
+
 
 
 }

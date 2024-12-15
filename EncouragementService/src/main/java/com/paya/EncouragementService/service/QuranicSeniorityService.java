@@ -32,24 +32,30 @@ public class QuranicSeniorityService {
         MAX_SENIORITY = newMaxSeniority;
     }
 
+
+
     public QuranicSeniority createQuranicSeniority(QuranicSeniorityDTO dto) {
         QuranicSeniority entity = new QuranicSeniority();
-        entity.setQuranicSeniorityId(UUID.randomUUID().toString().replace("-", ""));
+        // شناسه به صورت خودکار توسط پایگاه داده ایجاد می‌شود، نیازی به تنظیم دستی آن نیست
         entity.setQuranicSeniorityType(dto.getQuranicSeniorityType());
         entity.setQuranicSeniorityAmount(dto.getQuranicSeniorityAmount());
         entity.setQuranicSeniorityMaxAmount(dto.getQuranicSeniorityMaxAmount());
-        entity.setQuranicSeniorityIsActive(dto.getQuranicSeniorityIsActive());
+        entity.setQuranicSeniorityIsActive(dto.getQuranicSeniorityIsActive() != null ? dto.getQuranicSeniorityIsActive() : true); // مقدار پیش‌فرض true اگر مقدار null باشد
         return repository.save(entity);
     }
 
     public QuranicSeniority updateQuranicSeniority(QuranicSeniorityDTO dto) {
         QuranicSeniority entity = repository.findById(dto.getQuranicSeniorityId())
                 .orElseThrow(() -> new IllegalArgumentException("Entity with ID not found"));
+
+        // بروزرسانی فیلدها
         entity.setQuranicSeniorityType(dto.getQuranicSeniorityType());
         entity.setQuranicSeniorityAmount(dto.getQuranicSeniorityAmount());
         entity.setQuranicSeniorityMaxAmount(dto.getQuranicSeniorityMaxAmount());
-        entity.setQuranicSeniorityIsActive(dto.getQuranicSeniorityIsActive());
-        return repository.save(entity);
+        // فقط در صورتی که مقدار فعال بودن مشخص باشد، بروزرسانی می‌شود.
+        entity.setQuranicSeniorityIsActive(dto.getQuranicSeniorityIsActive() != null ? dto.getQuranicSeniorityIsActive() : entity.getQuranicSeniorityIsActive());
+
+        return repository.save(entity); // ذخیره تغییرات
     }
 
     public Page<QuranicSeniority> getQuranicSeniorities(String type, String amount, Integer maxAmount, Boolean isActive, int page, int size) {
@@ -62,11 +68,11 @@ public class QuranicSeniorityService {
         return repository.findAll(spec, PageRequest.of(page, size));
     }
 
-    public void deleteQuranicSeniority(String id) {
+    public void deleteQuranicSeniority(UUID id) {
         repository.deleteById(id);
     }
 
-    public Optional<QuranicSeniority> getQuranicSeniorityById(String id) {
+    public Optional<QuranicSeniority> getQuranicSeniorityById(UUID id) {
         return repository.findById(id);
     }
 }

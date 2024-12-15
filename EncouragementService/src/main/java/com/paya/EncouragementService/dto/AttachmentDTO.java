@@ -3,6 +3,8 @@ package com.paya.EncouragementService.dto;
 import jakarta.validation.constraints.NotNull;
 import lombok.*;
 
+import java.util.UUID;
+
 @Getter
 @Setter
 @NoArgsConstructor
@@ -10,12 +12,8 @@ import lombok.*;
 @Data
 public class AttachmentDTO {
 
-    private String attachmentId; // Nullable for new records
-
-    @NotNull(message = "File is required")
+    private UUID attachmentId; // Nullable for new records
     private String attachmentFile;
-
-    private String attachmentQuranicEncouragementId;
-
-    private String attachmentGradeEncouragementId;
+    private UUID attachmentQuranicEncouragementId;
+    private UUID attachmentGradeEncouragementId;
 }

@@ -3,6 +3,8 @@ package com.paya.EncouragementService.dto;
 import jakarta.validation.constraints.NotNull;
 import lombok.*;
 
+import java.util.UUID;
+
 @Getter
 @Setter
 @NoArgsConstructor
@@ -10,19 +12,19 @@ import lombok.*;
 @Data
 public class EncouragementReviewDTO {
 
-    private String encouragementReviewId; // nullable for new records
+    private UUID encouragementReviewId; // nullable for new records
 
     @NotNull(message = "Encouragement ID is required")
-    private String encouragementReviewEncouragementId;
+    private UUID encouragementReviewEncouragementId;
 
     @NotNull(message = "Registrar Personnel ID is required")
-    private String encouragementReviewRegistrarPersonnelId;
+    private UUID encouragementReviewRegistrarPersonnelId;
 
     @NotNull(message = "Paying Authority ID is required")
-    private String encouragementReviewPayingAuthorityId;
+    private UUID encouragementReviewPayingAuthorityId;
 
     @NotNull(message = "Encouragement Type ID is required")
-    private String encouragementReviewEncouragementTypeId;
+    private UUID encouragementReviewEncouragementTypeId;
 
     @NotNull(message = "Review Result is required")
     private Integer encouragementReviewResult;

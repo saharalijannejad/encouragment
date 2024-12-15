@@ -2,7 +2,6 @@ package com.paya.EncouragementService.service;
 
 import com.paya.EncouragementService.Specification.EncouragementReasonSpecification;
 import com.paya.EncouragementService.dto.EncouragementReasonDTO;
-import com.paya.EncouragementService.dto.EncouragementTypeDTO;
 import com.paya.EncouragementService.entity.EncouragementReason;
 import com.paya.EncouragementService.repository.EncouragementReasonRepository;
 import jakarta.persistence.EntityNotFoundException;
@@ -12,9 +11,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 
-import java.util.List;
 import java.util.UUID;
-import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor

@@ -18,31 +18,39 @@ public class QuranicEncouragementService {
     @Autowired
     private QuranicEncouragementRepository repository;
 
-    // Create a new QuranicEncouragement
+
     public QuranicEncouragement createQuranicEncouragement(QuranicEncouragementDTO dto) {
         QuranicEncouragement entity = new QuranicEncouragement();
-        entity.setQuranicEncouragementId(UUID.randomUUID().toString().replace("-", ""));
+
+        // فیلدهای دیگر از DTO به موجودیت منتقل می‌شوند
         entity.setQuranicSeniorityId(dto.getQuranicSeniorityId());
         entity.setRegistrarPersonnelId(dto.getRegistrarPersonnelId());
         entity.setRelatedPersonnelId(dto.getRelatedPersonnelId());
         entity.setCreatedAt(dto.getCreatedAt());
         entity.setAmount(dto.getAmount());
         entity.setUpdatedAt(dto.getUpdatedAt());
+
+        // ذخیره موجودیت و برگشت آن
         return repository.save(entity);
     }
 
-    // Update an existing QuranicEncouragement
     public QuranicEncouragement updateQuranicEncouragement(QuranicEncouragementDTO dto) {
+        // یافتن موجودیت با شناسه داده شده
         QuranicEncouragement entity = repository.findById(dto.getQuranicEncouragementId())
                 .orElseThrow(() -> new IllegalArgumentException("Entity with ID not found"));
+
+        // فیلدهای جدید را از DTO به موجودیت اختصاص می‌دهیم
         entity.setQuranicSeniorityId(dto.getQuranicSeniorityId());
         entity.setRegistrarPersonnelId(dto.getRegistrarPersonnelId());
         entity.setRelatedPersonnelId(dto.getRelatedPersonnelId());
-        entity.setCreatedAt(dto.getCreatedAt());
+        entity.setCreatedAt(dto.getCreatedAt());  // توجه: معمولاً این تاریخ ثابت نیست و به روزرسانی نمی‌شود
         entity.setAmount(dto.getAmount());
-        entity.setUpdatedAt(dto.getUpdatedAt());
+        entity.setUpdatedAt(dto.getUpdatedAt());  // به روزرسانی تاریخ آپدیت
+
+        // ذخیره موجودیت بروزرسانی شده و برگشت آن
         return repository.save(entity);
     }
+
 
     // Pagination with Filtering
     public Page<QuranicEncouragement> getQuranicEncouragements(String seniorityId, String registrarId, String relatedPersonnelId, Integer amount, java.sql.Date createdAt, int page, int size) {
@@ -57,11 +65,11 @@ public class QuranicEncouragementService {
     }
 
     // Delete a QuranicEncouragement
-    public void deleteQuranicEncouragement(String id) {
+    public void deleteQuranicEncouragement(UUID id) {
         repository.deleteById(id);
     }
 
-    public Optional<QuranicEncouragement> getQuranicEncouragementById(String id) {
+    public Optional<QuranicEncouragement> getQuranicEncouragementById(UUID id) {
         return repository.findById(id);
     }
 }

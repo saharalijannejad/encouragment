@@ -5,6 +5,8 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.util.UUID;
+
 @Entity
 @Table(name = "tbl_educational_level_grade")
 @Data
@@ -12,15 +14,18 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 public class EducationalLevelGrade {
 
+
     @Id
-    @Column(name = "educational_level_grade_id", nullable = false, length = 32)
-    private String educationalLevelGradeId;
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "educational_level_grade_id", nullable = false, columnDefinition = "uniqueidentifier")
+    private UUID educationalLevelGradeId;
 
     @Column(name = "educational_level_grade_degree", nullable = false)
     private Integer educationalLevelGradeDegree;
 
-    @Column(name = "educational_level_grade_grade", nullable = false, length = 32)
-    private String educationalLevelGradeGrade;
+    @Column(name = "educational_level_grade_grade_id", nullable = false, columnDefinition = "uniqueidentifier")
+    private UUID educationalLevelGradeGradeId;
+
 
     @Column(name = "educational_level_grade_is_active", nullable = false)
     private Boolean educationalLevelGradeIsActive;

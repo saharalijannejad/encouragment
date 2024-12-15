@@ -21,7 +21,8 @@ public class UpgradeDegreeSeniorityService {
 
     public UpgradeDegreeSeniority createUpgradeDegreeSeniority(UpgradeDegreeSeniorityDTO dto) {
         UpgradeDegreeSeniority entity = new UpgradeDegreeSeniority();
-        entity.setUpgradeDegreeSeniorityId(UUID.randomUUID().toString().replace("-", ""));
+        // Use UUID directly instead of converting to String
+        entity.setUpgradeDegreeSeniorityId(UUID.randomUUID());
         entity.setUpgradeDegreeSeniorityFromDegree(dto.getUpgradeDegreeSeniorityFromDegree());
         entity.setUpgradeDegreeSeniorityToDegree(dto.getUpgradeDegreeSeniorityToDegree());
         entity.setUpgradeDegreeSeniorityIsActive(dto.getUpgradeDegreeSeniorityIsActive());
@@ -30,12 +31,23 @@ public class UpgradeDegreeSeniorityService {
     }
 
     public UpgradeDegreeSeniority updateUpgradeDegreeSeniority(UpgradeDegreeSeniorityDTO dto) {
+        // Validate that the ID is provided
+        if (dto.getUpgradeDegreeSeniorityId() == null) {
+            throw new IllegalArgumentException("UpgradeDegreeSeniority ID must not be null");
+        }
+
+        // Fetch the entity by ID or throw an exception if not found
         UpgradeDegreeSeniority entity = repository.findById(dto.getUpgradeDegreeSeniorityId())
-                .orElseThrow(() -> new IllegalArgumentException("Entity with ID not found"));
+                .orElseThrow(() -> new IllegalArgumentException(
+                        "Entity with ID " + dto.getUpgradeDegreeSeniorityId() + " not found"));
+
+        // Update the fields from the DTO
         entity.setUpgradeDegreeSeniorityFromDegree(dto.getUpgradeDegreeSeniorityFromDegree());
         entity.setUpgradeDegreeSeniorityToDegree(dto.getUpgradeDegreeSeniorityToDegree());
         entity.setUpgradeDegreeSeniorityIsActive(dto.getUpgradeDegreeSeniorityIsActive());
         entity.setUpgradeDegreeSeniorityMaxAmount(dto.getUpgradeDegreeSeniorityMaxAmount());
+
+        // Save and return the updated entity
         return repository.save(entity);
     }
 
@@ -49,11 +61,11 @@ public class UpgradeDegreeSeniorityService {
         return repository.findAll(spec, PageRequest.of(page, size));
     }
 
-    public void deleteUpgradeDegreeSeniority(String id) {
+    public void deleteUpgradeDegreeSeniority(UUID id) {
         repository.deleteById(id);
     }
 
-    public Optional<UpgradeDegreeSeniority> getUpgradeDegreeSeniorityById(String id) {
+    public Optional<UpgradeDegreeSeniority> getUpgradeDegreeSeniorityById(UUID id) {
         return repository.findById(id);
     }
 }

@@ -4,6 +4,8 @@ package com.paya.EncouragementService.dto;
 import jakarta.validation.constraints.NotNull;
 import lombok.*;
 
+import java.util.UUID;
+
 @Getter
 @Setter
 @NoArgsConstructor
@@ -11,14 +13,8 @@ import lombok.*;
 @Data
 public class EducationalLevelGradeDTO {
 
-    private String educationalLevelGradeId; // nullable for new records
-
-    @NotNull(message = "Degree is required")
+    private UUID educationalLevelGradeId; // nullable for new records
     private Integer educationalLevelGradeDegree;
-
-    @NotNull(message = "Grade is required")
-    private String educationalLevelGradeGrade;
-
-    @NotNull(message = "Active status is required")
+    private UUID educationalLevelGradeGradeId;
     private Boolean educationalLevelGradeIsActive;
 }

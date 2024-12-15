@@ -1,80 +1,72 @@
 package com.paya.EncouragementService.service;
 
-import com.paya.EncouragementService.Specification.EncouragementSpecification;
-import com.paya.EncouragementService.dto.EncouragementDTO;
+import com.paya.EncouragementService.dto.EncouragementCreateRequestSpecial;
+import com.paya.EncouragementService.dto.EncouragementSpecialDTO;
 import com.paya.EncouragementService.entity.Encouragement;
 import com.paya.EncouragementService.repository.EncouragementRepository;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.data.jpa.domain.Specification;
+import jakarta.persistence.EntityNotFoundException;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
 import java.util.List;
-import java.util.Optional;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 @Service
+@RequiredArgsConstructor
 public class EncouragementService {
 
-    @Autowired
-    private EncouragementRepository repository;
+    private final EncouragementRepository encouragementRepository;
 
-    // Create a new Encouragement
-    public Encouragement createEncouragement(EncouragementDTO dto) {
-        Encouragement entity = new Encouragement();
-        entity.setEncouragementId(UUID.randomUUID().toString().replace("-", ""));
-        entity.setEncouragementRelatedPersonnelIds(dto.getEncouragementRelatedPersonnelIds());
-        entity.setEncouragementRegistrarPersonnelId(dto.getEncouragementRegistrarPersonnelId());
-        entity.setEncouragementApproverPersonnelId(dto.getEncouragementApproverPersonnelId());
-        entity.setEncouragementReasonTypeId(dto.getEncouragementReasonTypeId());
-        entity.setEncouragementNumber(dto.getEncouragementNumber());
-        entity.setEncouragementCreatedAt(dto.getEncouragementCreatedAt());
-        entity.setEncouragementAmount(dto.getEncouragementAmount());
-        entity.setEncouragementAmountType(dto.getEncouragementAmountType());
-        entity.setEncouragementDescription(dto.getEncouragementDescription());
-        entity.setEncouragementStatus(dto.getEncouragementStatus());
-        entity.setEncouragementApprovedAt(dto.getEncouragementApprovedAt());
-        return repository.save(entity);
+    // GET Method: Fetch All Encouragements
+    public List<EncouragementSpecialDTO> getAllEncouragements() {
+        return encouragementRepository.findAll().stream().map(enc -> {
+            // Convert entity to DTO
+            EncouragementSpecialDTO dto = new EncouragementSpecialDTO();
+            dto.setId(enc.getEncouragementId());
+            dto.setPerson(null); // Map person info here
+            dto.setType(null);   // Map type info here
+            dto.setEncouragementCreatedAt(enc.getEncouragementCreatedAt());
+            dto.setEncouragementStatus(enc.getEncouragementStatus());
+            dto.setDescription(enc.getEncouragementDescription());
+            return dto;
+        }).collect(Collectors.toList());
     }
 
-    // Update an existing Encouragement
-    public Encouragement updateEncouragement(String encouragementId, EncouragementDTO dto) {
-        Optional<Encouragement> existingEncouragement = repository.findById(encouragementId);
-        if (existingEncouragement.isPresent()) {
-            Encouragement entity = existingEncouragement.get();
-            entity.setEncouragementRelatedPersonnelIds(dto.getEncouragementRelatedPersonnelIds());
-            entity.setEncouragementRegistrarPersonnelId(dto.getEncouragementRegistrarPersonnelId());
-            entity.setEncouragementApproverPersonnelId(dto.getEncouragementApproverPersonnelId());
-            entity.setEncouragementReasonTypeId(dto.getEncouragementReasonTypeId());
-            entity.setEncouragementNumber(dto.getEncouragementNumber());
-            entity.setEncouragementCreatedAt(dto.getEncouragementCreatedAt());
-            entity.setEncouragementAmount(dto.getEncouragementAmount());
-            entity.setEncouragementAmountType(dto.getEncouragementAmountType());
-            entity.setEncouragementDescription(dto.getEncouragementDescription());
-            entity.setEncouragementStatus(dto.getEncouragementStatus());
-            entity.setEncouragementApprovedAt(dto.getEncouragementApprovedAt());
-            return repository.save(entity);
+    // POST Method: Create New Encouragement
+    public Encouragement createEncouragement(EncouragementCreateRequestSpecial request) {
+        Encouragement encouragement = new Encouragement();
+        encouragement.setEncouragementId(UUID.randomUUID());
+        encouragement.setEncouragementRelatedPersonnelIds(request.getPersonnels());
+        encouragement.setEncouragementReasonTypeId(request.getReasonId());
+        encouragement.setEncouragementDescription(request.getDescription());
+        encouragement.setEncouragementAmount(request.getType().getMaxAmount());
+        encouragement.setEncouragementAmountType(1); // Default value
+        encouragement.setEncouragementStatus(0);    // Default status
+        encouragement.setEncouragementCreatedAt(LocalDate.now());
+        return encouragementRepository.save(encouragement);
+    }
+
+    // PUT Method: Update Existing Encouragement
+    public Encouragement updateEncouragement(UUID id, EncouragementCreateRequestSpecial request) {
+        Encouragement encouragement = encouragementRepository.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException("Encouragement not found"));
+
+        encouragement.setEncouragementRelatedPersonnelIds(request.getPersonnels());
+        encouragement.setEncouragementReasonTypeId(request.getReasonId());
+        encouragement.setEncouragementDescription(request.getDescription());
+        encouragement.setEncouragementAmount(request.getType().getMaxAmount());
+        encouragement.setEncouragementAmountType(1); // Default value
+        encouragement.setEncouragementStatus(1);    // Example: Updated status
+        return encouragementRepository.save(encouragement);
+    }
+
+    // DELETE Method: Remove Encouragement by ID
+    public void deleteEncouragement(UUID id) {
+        if (!encouragementRepository.existsById(id)) {
+            throw new EntityNotFoundException("Encouragement not found");
         }
-        return null;
-    }
-
-    // Get all Encouragements with filters and pagination
-    public Page<Encouragement> getAllEncouragements(List<String> relatedPersonnelIds, Integer status, String registrarPersonnelId, int page, int size) {
-        Specification<Encouragement> spec = Specification.where(EncouragementSpecification.filterByRelatedPersonnelIds(relatedPersonnelIds))
-                .and(EncouragementSpecification.filterByStatus(status))
-                .and(EncouragementSpecification.filterByRegistrarId(registrarPersonnelId));
-
-        return repository.findAll(spec, PageRequest.of(page, size));
-    }
-
-    // Get a single Encouragement by ID
-    public Optional<Encouragement> getEncouragementById(String encouragementId) {
-        return repository.findById(encouragementId);
-    }
-
-    // Delete an Encouragement by ID
-    public void deleteEncouragement(String encouragementId) {
-        repository.deleteById(encouragementId);
+        encouragementRepository.deleteById(id);
     }
 }

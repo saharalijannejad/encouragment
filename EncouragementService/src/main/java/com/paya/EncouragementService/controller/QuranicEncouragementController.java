@@ -9,12 +9,15 @@ import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.UUID;
+
 @RestController
 @RequestMapping("/api/quranic-encouragement")
 public class QuranicEncouragementController {
 
     @Autowired
     private QuranicEncouragementService service;
+
 
     @PostMapping
     public QuranicEncouragement createQuranicEncouragement(@Valid @RequestBody QuranicEncouragementDTO dto) {
@@ -27,13 +30,14 @@ public class QuranicEncouragementController {
     }
 
     @GetMapping("/{id}")
-    public QuranicEncouragement getQuranicEncouragementById(@PathVariable String id) {
+    public QuranicEncouragement getQuranicEncouragementById(@PathVariable UUID id) {
         return service.getQuranicEncouragementById(id)
                 .orElseThrow(() -> new IllegalArgumentException("Quranic Encouragement not found"));
     }
 
+
     @DeleteMapping("/{id}")
-    public void deleteQuranicEncouragement(@PathVariable String id) {
+    public void deleteQuranicEncouragement(@PathVariable UUID id) {
         service.deleteQuranicEncouragement(id);
     }
 

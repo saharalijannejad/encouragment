@@ -5,5 +5,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 import org.springframework.stereotype.Repository;
 
-public interface UpgradeDegreeSeniorityRepository extends JpaRepository<UpgradeDegreeSeniority, String>, JpaSpecificationExecutor<UpgradeDegreeSeniority> {
+import java.util.UUID;
+
+public interface UpgradeDegreeSeniorityRepository extends JpaRepository<UpgradeDegreeSeniority, UUID>, JpaSpecificationExecutor<UpgradeDegreeSeniority> {
 }

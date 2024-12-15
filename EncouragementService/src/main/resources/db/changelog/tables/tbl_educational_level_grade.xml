@@ -8,13 +8,13 @@
 
     <changeSet id="1" author="yourname">
         <createTable tableName="tbl_educational_level_grade">
-            <column name="educational_level_grade_id" type="varchar(36)">
+            <column name="educational_level_grade_id" type="UNIQUEIDENTIFIER">
                 <constraints primaryKey="true" nullable="false"/>
             </column>
             <column name="educational_level_grade_degree" type="tinyint">
                 <constraints nullable="false"/>
             </column>
-            <column name="educational_level_grade_grade" type="varchar(32)">
+            <column name="educational_level_grade_grade_id" type="UNIQUEIDENTIFIER">
                 <constraints nullable="false"/>
             </column>
             <column name="educational_level_grade_is_active" type="boolean">

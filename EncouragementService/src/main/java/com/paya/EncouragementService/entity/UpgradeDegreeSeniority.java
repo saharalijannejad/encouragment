@@ -5,6 +5,8 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.util.UUID;
+
 @Entity
 @Table(name = "tbl_upgrade_degree_seniority")
 @Data
@@ -13,8 +15,9 @@ import lombok.NoArgsConstructor;
 public class UpgradeDegreeSeniority {
 
     @Id
-    @Column(name = "upgrade_degree_seniority_id", nullable = false, length = 32)
-    private String upgradeDegreeSeniorityId;
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "upgrade_degree_seniority_id", nullable = false, columnDefinition = "uniqueidentifier")
+    private UUID upgradeDegreeSeniorityId;
 
     @Column(name = "upgrade_degree_seniority_from_degree", nullable = false)
     private Integer upgradeDegreeSeniorityFromDegree;

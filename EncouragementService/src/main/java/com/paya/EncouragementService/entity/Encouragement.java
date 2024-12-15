@@ -7,6 +7,7 @@ import lombok.NoArgsConstructor;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.UUID;
 
 @Entity
 @Table(name = "tbl_encouragement")
@@ -15,22 +16,28 @@ import java.util.List;
 @AllArgsConstructor
 public class Encouragement {
 
+
     @Id
-    @Column(name = "encouragement_id", nullable = false, length = 32)
-    private String encouragementId;
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    private UUID encouragementId;
 
+
+    // تغییر به لیست UUID ها
     @ElementCollection
-    @Column(name = "encouragement_related_personnel_id")
-    private List<String> encouragementRelatedPersonnelIds; // لیست شناسه های تشویق شونده
+    @CollectionTable(name = "encouragement_related_personnel_ids", joinColumns = @JoinColumn(name = "encouragement_id"))
+    @Column(name = "personnel_id", columnDefinition = "uniqueidentifier")
+    private List<UUID> encouragementRelatedPersonnelIds;  // تغییر به List<UUID>
 
-    @Column(name = "encouragement_registrar_personnel_id", nullable = false, length = 32)
-    private String encouragementRegistrarPersonnelId;
 
-    @Column(name = "encouragement_approver_personnel_id", nullable = false, length = 32)
-    private String encouragementApproverPersonnelId;
 
-    @Column(name = "encouragement_reason_type_id", nullable = false, length = 32)
-    private String encouragementReasonTypeId;
+    @Column(name = "encouragement_registrar_personnel_id", nullable = false, columnDefinition = "uniqueidentifier")
+    private UUID encouragementRegistrarPersonnelId;
+
+    @Column(name = "encouragement_approver_personnel_id", nullable = false, columnDefinition = "uniqueidentifier")
+    private UUID encouragementApproverPersonnelId;
+
+    @Column(name = "encouragement_reason_type_id", nullable = false, columnDefinition = "uniqueidentifier")
+    private UUID encouragementReasonTypeId;
 
     @Column(name = "encouragement_number", nullable = false, length = 15)
     private String encouragementNumber;

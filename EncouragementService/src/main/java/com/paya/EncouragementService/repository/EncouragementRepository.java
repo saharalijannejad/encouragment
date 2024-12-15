@@ -5,9 +5,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 
 import java.util.List;
+import java.util.UUID;
 
-public interface EncouragementRepository extends JpaRepository<Encouragement, String>, JpaSpecificationExecutor<Encouragement> {
-
-    // متد برای پیدا کردن تشویق‌ها بر اساس شناسه‌های تشویق شونده
-    List<Encouragement> findByEncouragementRelatedPersonnelIdsIn(List<String> relatedPersonnelIds);
+public interface EncouragementRepository extends JpaRepository<Encouragement, UUID> {
 }
