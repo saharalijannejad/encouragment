@@ -5,7 +5,11 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 import org.springframework.stereotype.Repository;
 
+import java.util.Optional;
 import java.util.UUID;
 
 public interface QuranicSeniorityRepository extends JpaRepository<QuranicSeniority, UUID>, JpaSpecificationExecutor<QuranicSeniority> {
+
+    Optional<QuranicSeniority> findByQuranicSeniorityType(String quranicSeniorityType);
+    boolean existsByQuranicSeniorityType(String quranicSeniorityType);
 }

@@ -1,56 +1,81 @@
 package com.paya.EncouragementService.exception;
 
 import com.paya.EncouragementService.controller.ErrorResponse;
+import jakarta.validation.ConstraintViolationException;
 import jakarta.validation.ValidationException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.context.MessageSource;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+
+import java.util.Locale;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
     private static final Logger logger = LoggerFactory.getLogger(GlobalExceptionHandler.class);
+    private final MessageSource messageSource;
 
-    // مدیریت استثناءهای غیرمجاز (مثل ورودی‌های اشتباه)
+    public GlobalExceptionHandler(MessageSource messageSource) {
+        this.messageSource = messageSource;
+    }
+
+    private ResponseEntity<ErrorResponse> buildErrorResponse(HttpStatus status, String code, String message) {
+        return ResponseEntity.status(status).body(new ErrorResponse(code, message));
+    }
+
+    // مدیریت IllegalArgumentException
     @ExceptionHandler(IllegalArgumentException.class)
     public ResponseEntity<ErrorResponse> handleIllegalArgumentException(IllegalArgumentException ex) {
         logger.error("IllegalArgumentException occurred: {}", ex.getMessage());
-        return ResponseEntity.badRequest().body(new ErrorResponse(
-                "INVALID_ARGUMENT",
-                ex.getMessage()
-        ));
+        return buildErrorResponse(HttpStatus.BAD_REQUEST, "INVALID_ARGUMENT", ex.getMessage());
     }
 
-    // مدیریت استثناءهای عمومی و سرور
-    @ExceptionHandler(Exception.class)
-    public ResponseEntity<ErrorResponse> handleGenericException(Exception ex) {
-        logger.error("Generic exception occurred: {}", ex.getMessage(), ex);
-        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(new ErrorResponse(
-                "INTERNAL_SERVER_ERROR",
-                "خطای سرور رخ داده است."
-        ));
-    }
-
-    // مدیریت استثناء برای زمانی که دلیل با شرح خاص پیدا نمی‌شود
-    @ExceptionHandler(ReasonNotFoundException.class)
-    public ResponseEntity<ErrorResponse> handleReasonNotFoundException(ReasonNotFoundException ex) {
-        logger.warn("ReasonNotFoundException: Description '{}' not found.", ex.getDescription());
-        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(new ErrorResponse(
-                "REASON_NOT_FOUND",
-                "دلیل با شرح '" + ex.getDescription() + "' پیدا نشد."
-        ));
-    }
-
-    // مدیریت استثناء‌های Validation
+    // مدیریت ValidationException
     @ExceptionHandler(ValidationException.class)
     public ResponseEntity<ErrorResponse> handleValidationException(ValidationException ex) {
         logger.warn("ValidationException occurred: {}", ex.getMessage());
-        return ResponseEntity.status(HttpStatus.UNPROCESSABLE_ENTITY).body(new ErrorResponse(
-                "VALIDATION_ERROR",
-                ex.getMessage()
-        ));
+        return buildErrorResponse(HttpStatus.UNPROCESSABLE_ENTITY, "VALIDATION_ERROR", ex.getMessage());
+    }
+
+    // مدیریت ConstraintViolationException
+    @ExceptionHandler(ConstraintViolationException.class)
+    public ResponseEntity<ErrorResponse> handleConstraintViolationException(ConstraintViolationException ex) {
+        logger.warn("ConstraintViolationException: {}", ex.getMessage());
+        String message = ex.getConstraintViolations().stream()
+                .map(violation -> violation.getPropertyPath() + " " + violation.getMessage())
+                .reduce((msg1, msg2) -> msg1 + "; " + msg2)
+                .orElse("Validation error");
+        return buildErrorResponse(HttpStatus.BAD_REQUEST, "CONSTRAINT_VIOLATION", message);
+    }
+
+    // مدیریت MethodArgumentNotValidException
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    public ResponseEntity<ErrorResponse> handleMethodArgumentNotValidException(MethodArgumentNotValidException ex) {
+        logger.warn("MethodArgumentNotValidException: {}", ex.getMessage());
+        String message = ex.getBindingResult().getFieldErrors().stream()
+                .map(fieldError -> fieldError.getField() + ": " + fieldError.getDefaultMessage())
+                .reduce((msg1, msg2) -> msg1 + "; " + msg2)
+                .orElse("Validation error");
+        return buildErrorResponse(HttpStatus.BAD_REQUEST, "INVALID_INPUT", message);
+    }
+
+    // مدیریت ReasonNotFoundException
+    @ExceptionHandler(ReasonNotFoundException.class)
+    public ResponseEntity<ErrorResponse> handleReasonNotFoundException(ReasonNotFoundException ex) {
+        logger.warn("ReasonNotFoundException: Description '{}' not found.", ex.getDescription());
+        String message = messageSource.getMessage("reason.not.found", new Object[]{ex.getDescription()}, Locale.getDefault());
+        return buildErrorResponse(HttpStatus.NOT_FOUND, "REASON_NOT_FOUND", message);
+    }
+
+    // مدیریت استثناء عمومی
+    @ExceptionHandler(Exception.class)
+    public ResponseEntity<ErrorResponse> handleGenericException(Exception ex) {
+        logger.error("Generic exception occurred: {}", ex.getMessage(), ex);
+        return buildErrorResponse(HttpStatus.INTERNAL_SERVER_ERROR, "INTERNAL_SERVER_ERROR", "خطای سرور رخ داده است.");
     }
 }
