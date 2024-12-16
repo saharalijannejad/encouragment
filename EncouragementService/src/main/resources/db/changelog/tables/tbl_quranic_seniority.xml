@@ -10,7 +10,7 @@
             <column name="quranic_seniority_id" type="UNIQUEIDENTIFIER">
                 <constraints primaryKey="true" nullable="false"/>
             </column>
-            <column name="quranic_seniority_type" type="varchar(50)">
+            <column name="quranic_seniority_type" type="NVARCHAR(50)">
                 <constraints nullable="false"/>
             </column>
             <column name="quranic_seniority_amount" type="varchar(50)">
