@@ -25,46 +25,58 @@ public class EncouragementTypeService {
                         type.isEncouragementTypeIsActive(), type.getEncouragementTypeNatureType()))
                 .collect(Collectors.toList());
     }
+
     public EncouragementType create(EncouragementTypeDTO dto) {
-        // title is not null
         if (dto.getEncouragementTypeTitle() == null || dto.getEncouragementTypeTitle().trim().isEmpty()) {
-            throw new IllegalArgumentException("عنوان نباید خالی یا نال باشد!"); // پرتاب استثنا در صورت نال بودن
+            throw new IllegalArgumentException("عنوان نباید خالی یا نال باشد!");
         }
 
-        // title is duplicate
         repository.findByEncouragementTypeTitle(dto.getEncouragementTypeTitle())
                 .ifPresent(e -> {
-                    throw new IllegalArgumentException("عنوان نباید تکراری باشد!"); // پرتاب استثنا در صورت وجود عنوان مشابه
+                    throw new IllegalArgumentException("عنوان نباید تکراری باشد!");
                 });
 
-        // create entity from dto
         EncouragementType entity = EncouragementType.builder()
                 .encouragementTypeTitle(dto.getEncouragementTypeTitle())
                 .encouragementTypeIsActive(dto.isEncouragementTypeIsActive())
                 .encouragementTypeNatureType(dto.getEncouragementTypeNatureType())
                 .build();
 
-       //save entity
         return repository.save(entity);
-
     }
 
     public EncouragementType update(UUID id, EncouragementTypeDTO dto) {
+        // Find the existing entity by ID
         EncouragementType entity = repository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("EncouragementType not found with ID: " + id));
 
-        if (!entity.getEncouragementTypeTitle().equals(dto.getEncouragementTypeTitle())) {
-            repository.findByEncouragementTypeTitle(dto.getEncouragementTypeTitle())
-                    .ifPresent(e -> {
-                        throw new IllegalArgumentException("عنوان نباید تکراری باشد!");
-                    });
-        }
+        // Check if the title is already in use
+        repository.findByEncouragementTypeTitle(dto.getEncouragementTypeTitle())
+                .ifPresent(existingEntity -> {
+                    // If the title matches the current entity's title and there are no changes to isActive or natureType
+                    if (existingEntity.getEncouragementTypeId().equals(id)) {
+                        boolean isActiveChanged = existingEntity.isEncouragementTypeIsActive() != dto.isEncouragementTypeIsActive();
+                        boolean natureTypeChanged = existingEntity.getEncouragementTypeNatureType() != dto.getEncouragementTypeNatureType();
 
+                        // If neither field has changed, throw an exception for a duplicate title
+                        if (!isActiveChanged && !natureTypeChanged) {
+                            throw new IllegalArgumentException("شرح تکراری نمی‌تواند باشد و تغییرات دیگری ثبت نشده است!");
+                        }
+                    } else {
+                        // If the title is different, it means another entity is using that title, and we should treat it as a duplicate
+                        throw new IllegalArgumentException("عنوان وارد شده قبلا استفاده شده است!");
+                    }
+                });
+
+        // Update the entity values
         entity.setEncouragementTypeTitle(dto.getEncouragementTypeTitle());
         entity.setEncouragementTypeIsActive(dto.isEncouragementTypeIsActive());
         entity.setEncouragementTypeNatureType(dto.getEncouragementTypeNatureType());
+
+        // Save the updated entity
         return repository.save(entity);
     }
+
 
     public void delete(UUID id) {
         if (!repository.existsById(id)) {

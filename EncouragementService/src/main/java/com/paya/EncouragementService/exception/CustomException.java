@@ -2,15 +2,14 @@ package com.paya.EncouragementService.exception;
 
 
 public class CustomException extends RuntimeException {
+    private final String errorCode;
 
-    private final String code;
-
-    public CustomException(String code, String message) {
+    public CustomException(String errorCode, String message) {
         super(message);
-        this.code = code;
+        this.errorCode = errorCode;
     }
 
-    public String getCode() {
-        return code;
+    public String getErrorCode() {
+        return errorCode;
     }
 }
