@@ -7,7 +7,6 @@ import jakarta.persistence.EntityNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
@@ -19,25 +18,21 @@ public class RegistrarPowerLimitsService {
     @Autowired
     private RegistrarPowerLimitsRepository repository;
 
-    /**
-     * دریافت اطلاعات power limits بر اساس gradeId و positionId
-     *
-     * @param gradeId      شناسه grade
-     * @param positionId   شناسه position
-     * @return PowerLimitsResultDTO که شامل اطلاعات grade، position و power types است
-     */
     public PowerLimitsResultDTO getRegistrarPowerLimits(UUID gradeId, UUID positionId) {
         // جستجو در دیتابیس بر اساس gradeId و positionId
         List<RegistrarPowerLimits> registrarPowerLimitsList = repository.findByGradeIdAndJobPositionId(gradeId, positionId);
 
         if (registrarPowerLimitsList.isEmpty()) {
-            throw new EntityNotFoundException("Data not found for the provided gradeId and positionId.");
+            // اگر رکوردی پیدا نشد، یک لیست خالی باز می‌گردانیم به جای پرتاب استثنا
+            return new PowerLimitsResultDTO();
         }
 
         // ساختن نتیجه خروجی
         PowerLimitsResultDTO resultDTO = new PowerLimitsResultDTO();
-        resultDTO.setGrade(new GradeDTO(gradeId, "Grade Title"));  // Title باید از دیتابیس بیاد
-        resultDTO.setPosition(new PositionDTO(positionId, "Position Title"));  // Title باید از دیتابیس بیاد
+
+        // پر کردن عنوان‌های grade و position از ورودی‌ها (اگر این اطلاعات از سیستم دیگری باید بیاید، باید آن‌ها را از API یا سیستم‌های دیگر بگیرید)
+        resultDTO.setGrade(new GradeDTO(gradeId, "Grade Title Placeholder"));  // جایگزین کردن با عنوان واقعی از منابع خارجی
+        resultDTO.setPosition(new PositionDTO(positionId, "Position Title Placeholder"));  // جایگزین کردن با عنوان واقعی از منابع خارجی
         resultDTO.setTypes(new ArrayList<>());
 
         // اضافه کردن power types به نتیجه
@@ -56,12 +51,7 @@ public class RegistrarPowerLimitsService {
         return resultDTO;
     }
 
-    /**
-     * به روز رسانی و حذف اطلاعات power types بر اساس ورودی از طرف کاربر
-     *
-     * @param requestDTO اطلاعات ورودی برای update و delete power types
-     * @return PowerLimitsResultDTO که شامل اطلاعات به روز رسانی شده است
-     */
+
     public PowerLimitsResultDTO updateRegistrarPowerLimits(PowerLimitsRequestDTO requestDTO) {
         UUID gradeId = requestDTO.getGradeId();
         UUID positionId = requestDTO.getPositionId();
@@ -69,9 +59,9 @@ public class RegistrarPowerLimitsService {
         // ابتدا باید چک کنیم که آیا رکوردی با این شناسه‌ها داریم یا نه
         List<RegistrarPowerLimits> registrarPowerLimitsList = repository.findByGradeIdAndJobPositionId(gradeId, positionId);
 
-        // اگر رکوردی پیدا نشد، خطا می‌دهیم
+        // اگر رکوردی پیدا نشد، یک رکورد جدید با مقادیر gradeId و positionId ایجاد می‌کنیم
         if (registrarPowerLimitsList.isEmpty()) {
-            throw new EntityNotFoundException("Data not found for the provided gradeId and positionId.");
+            registrarPowerLimitsList = new ArrayList<>();
         }
 
         // حذف power types
@@ -96,8 +86,8 @@ public class RegistrarPowerLimitsService {
             } else {
                 // اگر رکورد وجود ندارد، یک رکورد جدید اضافه می‌شود
                 RegistrarPowerLimits newRecord = new RegistrarPowerLimits();
-                newRecord.setGradeId(gradeId);
-                newRecord.setJobPositionId(positionId);
+                newRecord.setGradeId(gradeId);  // دریافت شده از فرانت‌اند
+                newRecord.setJobPositionId(positionId);  // دریافت شده از فرانت‌اند
                 newRecord.setEncouragementTypeId(typeDTO.getTypeId());
                 newRecord.setMaxAmount(typeDTO.getMaxAmount().longValue());
                 newRecord.setMaxDuration(typeDTO.getMaxDuration());
@@ -109,4 +99,5 @@ public class RegistrarPowerLimitsService {
         // برگرداندن نتیجه به روز شده
         return getRegistrarPowerLimits(gradeId, positionId);
     }
+
 }

@@ -12,7 +12,6 @@ import java.util.UUID;
 @Repository
 public interface RegistrarPowerLimitsRepository extends JpaRepository<RegistrarPowerLimits, UUID> {
     List<RegistrarPowerLimits> findByGradeIdAndJobPositionId(UUID gradeId, UUID jobPositionId);
-
-    // متد برای حذف رکوردها بر اساس encouragementTypeId
     void deleteByEncouragementTypeId(UUID encouragementTypeId);
+
 }

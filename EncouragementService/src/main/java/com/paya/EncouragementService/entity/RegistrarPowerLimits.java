@@ -17,7 +17,6 @@ public class RegistrarPowerLimits {
     @Column(name = "registrar_power_limits_id", nullable = false, columnDefinition = "uniqueidentifier")
     private UUID id;
 
-
     @Column(name = "registrar_power_limits_encouragement_type_id", nullable = false,columnDefinition = "uniqueidentifier")
     private UUID encouragementTypeId;
 
