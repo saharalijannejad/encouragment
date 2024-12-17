@@ -17,6 +17,8 @@
     <include file="tables/tbl_attachment.xml" relativeToChangelogFile="true" />
     <include file="tables/tbl_encouragement.xml" relativeToChangelogFile="true" />
     <include file="tables/tbl_encouragement_review.xml" relativeToChangelogFile="true" />
+    <include file="tables/rank_level_data.xml" relativeToChangelogFile="true" />
+
 
 
 
