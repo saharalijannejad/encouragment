@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+    http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd">
+
+    <!-- ایجاد جدول rank_level_data -->
+    <changeSet id="create-rank-level-data-table" author="yourName">
+        <createTable tableName="rank_level_data">
+            <column name="id" type="UNIQUEIDENTIFIER">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="degree" type="NVARCHAR(50)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="field_number" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="job_level" type="NVARCHAR(50)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="rank" type="NVARCHAR(50)">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+
+</databaseChangeLog>
