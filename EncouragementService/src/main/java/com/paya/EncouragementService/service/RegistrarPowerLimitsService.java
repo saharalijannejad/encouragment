@@ -30,9 +30,9 @@ public class RegistrarPowerLimitsService {
         // ساختن نتیجه خروجی
         PowerLimitsResultDTO resultDTO = new PowerLimitsResultDTO();
 
-        // پر کردن عنوان‌های grade و position از ورودی‌ها (اگر این اطلاعات از سیستم دیگری باید بیاید، باید آن‌ها را از API یا سیستم‌های دیگر بگیرید)
-        resultDTO.setGrade(new GradeDTO(gradeId, "Grade Title Placeholder"));  // جایگزین کردن با عنوان واقعی از منابع خارجی
-        resultDTO.setPosition(new PositionDTO(positionId, "Position Title Placeholder"));  // جایگزین کردن با عنوان واقعی از منابع خارجی
+        // پر کردن عنوان‌های grade و position (در اینجا از مقدار پیش‌فرض استفاده شده)
+        resultDTO.setGrade(new GradeDTO(gradeId, "Default Grade Title")); // عنوان پیش‌فرض یا دریافت از منابع خارجی
+        resultDTO.setPosition(new PositionDTO(positionId, "Default Position Title")); // عنوان پیش‌فرض یا دریافت از منابع خارجی
         resultDTO.setTypes(new ArrayList<>());
 
         // اضافه کردن power types به نتیجه
@@ -50,6 +50,7 @@ public class RegistrarPowerLimitsService {
 
         return resultDTO;
     }
+
 
 
     public PowerLimitsResultDTO updateRegistrarPowerLimits(PowerLimitsRequestDTO requestDTO) {

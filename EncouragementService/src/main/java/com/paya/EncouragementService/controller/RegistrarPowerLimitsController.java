@@ -22,18 +22,13 @@ public class RegistrarPowerLimitsController {
         this.registrarPowerLimitsService = registrarPowerLimitsService;
     }
 
-    /**
-     * متد GET برای دریافت power limits بر اساس gradeId و positionId
-     * @param gradeId شناسه grade
-     * @param positionId شناسه position
-     * @return داده‌ها به صورت PowerLimitsResultDTO
-     */
-    @GetMapping("/get/{gradeId}/{positionId}")
-    public ResponseEntity<PowerLimitsResultDTO> getRegistrarPowerLimits(
-            @PathVariable UUID gradeId,
-            @PathVariable UUID positionId) {
+    @GetMapping("/get")
+    public ResponseEntity<PowerLimitsResultDTO> getRegistrarPowerLimits() {
+        // مقدار پیش‌فرض برای gradeId و positionId (در اینجا از UUID ثابت استفاده می‌کنیم)
+        UUID defaultGradeId = UUID.randomUUID(); // مقدار ثابت یا شناسه واقعی جایگزین کنید
+        UUID defaultPositionId = UUID.randomUUID(); // مقدار ثابت یا شناسه واقعی جایگزین کنید
 
-        PowerLimitsResultDTO result = registrarPowerLimitsService.getRegistrarPowerLimits(gradeId, positionId);
+        PowerLimitsResultDTO result = registrarPowerLimitsService.getRegistrarPowerLimits(defaultGradeId, defaultPositionId);
         return ResponseEntity.ok(result);
     }
 
