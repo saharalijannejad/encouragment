@@ -53,8 +53,5 @@ public class QuranicEncouragementController {
         return service.getQuranicEncouragements(seniorityId, registrarId, relatedPersonnelId, amount, createdAt, page, size);
     }
 
-    @ExceptionHandler(IllegalArgumentException.class)
-    public ResponseEntity<String> handleIllegalArgument(IllegalArgumentException ex) {
-        return ResponseEntity.status(409).body(ex.getMessage());
-    }
+
 }

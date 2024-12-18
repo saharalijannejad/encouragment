@@ -18,35 +18,34 @@ public class QuranicSeniorityController {
     @Autowired
     private QuranicSeniorityService service;
 
-    // متد برای دریافت مقدار حداکثر ارشدیت
+
     @GetMapping("/max-seniority")
     public ResponseEntity<Integer> getMaxSeniority() {
         int maxSeniority = service.getMaxSeniority();
         return ResponseEntity.ok(maxSeniority);
     }
 
-    // متد برای بروزرسانی مقدار حداکثر ارشدیت
+
     @PatchMapping("/max-seniority")
     public ResponseEntity<Void> updateMaxSeniority(@RequestParam int newMaxSeniority) {
         service.updateMaxSeniority(newMaxSeniority);
         return ResponseEntity.noContent().build();
     }
 
-    // متد برای ایجاد یک ارشدیت جدید
+
     @PostMapping("/create")
-    public ResponseEntity<QuranicSeniority> createQuranicSeniority(@RequestBody @Valid QuranicSeniorityDTO dto) {
-        QuranicSeniority entity = service.createQuranicSeniority(dto);
-        return ResponseEntity.status(201).body(entity);
+    public ResponseEntity<QuranicSeniority> createQuranicSeniority(@RequestBody QuranicSeniorityDTO dto) {
+        return ResponseEntity.ok(service.createQuranicSeniority(dto));
     }
 
-    // متد برای بروزرسانی ارشدیت موجود
+
     @PatchMapping("/update")
     public ResponseEntity<QuranicSeniority> updateQuranicSeniority(@RequestBody @Valid QuranicSeniorityDTO dto) {
         QuranicSeniority entity = service.updateQuranicSeniority(dto);
         return ResponseEntity.ok(entity);
     }
 
-    // متد برای دریافت ارشدیت براساس شناسه
+
     @GetMapping("/{id}")
     public ResponseEntity<QuranicSeniority> getQuranicSeniorityById(@PathVariable String id) {
         try {
@@ -59,20 +58,20 @@ public class QuranicSeniorityController {
         }
     }
 
-    // متد برای حذف ارشدیت براساس شناسه
+
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteQuranicSeniority(@PathVariable String id) {
         try {
-            UUID quranicSeniorityId = UUID.fromString(id); // تبدیل شناسه به UUID
+            UUID quranicSeniorityId = UUID.fromString(id);
             service.deleteQuranicSeniority(quranicSeniorityId);
             return ResponseEntity.noContent().build();
         } catch (IllegalArgumentException e) {
-            return ResponseEntity.badRequest().build(); // در صورت نادرست بودن فرمت UUID
+            return ResponseEntity.badRequest().build();
         }
     }
 
-    // متد برای دریافت لیست ارشدیت‌ها با فیلترها و صفحه‌بندی
+
     @GetMapping
     public ResponseEntity<Page<QuranicSeniority>> getQuranicSeniorities(
             @RequestParam(required = false) String type,
@@ -86,9 +85,5 @@ public class QuranicSeniorityController {
         return ResponseEntity.ok(result);
     }
 
-    // هندل کردن خطاها برای IllegalArgumentException
-    @ExceptionHandler(IllegalArgumentException.class)
-    public ResponseEntity<String> handleIllegalArgument(IllegalArgumentException ex) {
-        return ResponseEntity.status(409).body(ex.getMessage());
-    }
+
 }

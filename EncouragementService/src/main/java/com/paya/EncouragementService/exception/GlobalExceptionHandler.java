@@ -25,7 +25,10 @@ public class GlobalExceptionHandler {
     }
 
     private ResponseEntity<ErrorResponse> buildErrorResponse(HttpStatus status, String code, String message) {
-        return ResponseEntity.status(status).body(new ErrorResponse(code, message));
+        // ارسال پاسخ به فرمت JSON با هدر Content-Type مشخص
+        return ResponseEntity.status(status)
+                .header("Content-Type", "application/json")  // تنظیم هدر Content-Type به JSON
+                .body(new ErrorResponse(code, message));    // ارسال خطا به صورت JSON
     }
 
     // مدیریت IllegalArgumentException

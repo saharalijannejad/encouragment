@@ -10,6 +10,7 @@ import java.util.UUID;
 @NoArgsConstructor
 @AllArgsConstructor
 @Data
+@Builder
 public class QuranicSeniorityDTO {
     private UUID quranicSeniorityId; // nullable for new records
     private String quranicSeniorityType;

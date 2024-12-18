@@ -22,11 +22,11 @@ public class EducationalLevelGradeController {
     @PostMapping("/create")
     public ResponseEntity<EducationalLevelGrade> createEducationalLevelGrade(@RequestBody @Valid EducationalLevelGradeDTO dto) {
         try {
-            // متد ایجاد از سرویس فراخوانی می‌شود که مسئولیت ایجاد شناسه و ذخیره را دارد
+
             EducationalLevelGrade entity = service.createEducationalLevelGrade(dto);
-            return ResponseEntity.status(201).body(entity); // بازگشت با کد 201 برای ایجاد موفق
+            return ResponseEntity.status(201).body(entity);
         } catch (IllegalArgumentException e) {
-            return ResponseEntity.status(409).body(null); // در صورتی که خطا در هنگام ایجاد رخ دهد، کد 409 بازگشت داده می‌شود
+            return ResponseEntity.status(409).body(null);
         }
     }
 
@@ -34,11 +34,11 @@ public class EducationalLevelGradeController {
     @PatchMapping("/update")
     public ResponseEntity<EducationalLevelGrade> updateEducationalLevelGrade(@RequestBody @Valid EducationalLevelGradeDTO dto) {
         try {
-            // فراخوانی متد آپدیت از سرویس
+
             EducationalLevelGrade entity = service.updateEducationalLevelGrade(dto);
-            return ResponseEntity.ok(entity); // بازگشت رکورد به‌روز شده با کد 200
+            return ResponseEntity.ok(entity);
         } catch (IllegalArgumentException e) {
-            return ResponseEntity.status(409).body(null); // در صورتی که خطا در آپدیت رخ دهد، کد 409 بازگشت داده می‌شود
+            return ResponseEntity.status(409).body(null);
         }
     }
 
@@ -53,13 +53,13 @@ public class EducationalLevelGradeController {
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteEducationalLevelGrade(@PathVariable String id) {
-        // تبدیل شناسه از نوع String به UUID
+
         UUID uuid = UUID.fromString(id);
 
-        // فراخوانی متد حذف از سرویس
+
         service.deleteEducationalLevelGrade(uuid);
 
-        return ResponseEntity.noContent().build(); // بازگشت پاسخ 204 (بدون محتوا) به‌صورت موفق
+        return ResponseEntity.noContent().build();
     }
 
     @GetMapping
@@ -74,8 +74,5 @@ public class EducationalLevelGradeController {
         return ResponseEntity.ok(result);
     }
 
-    @ExceptionHandler(IllegalArgumentException.class)
-    public ResponseEntity<String> handleIllegalArgument(IllegalArgumentException ex) {
-        return ResponseEntity.status(409).body(ex.getMessage());
-    }
+
 }

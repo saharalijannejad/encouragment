@@ -61,8 +61,5 @@ public class UpgradeDegreeSeniorityController {
         return ResponseEntity.ok(result);
     }
 
-    @ExceptionHandler(IllegalArgumentException.class)
-    public ResponseEntity<String> handleIllegalArgumentException(IllegalArgumentException ex) {
-        return ResponseEntity.status(409).body(ex.getMessage());
-    }
+
 }

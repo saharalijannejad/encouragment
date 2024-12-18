@@ -22,8 +22,7 @@ public class EducationalLevelGradeService {
 
 
 
-    // Create Method
-    // ایجاد رکورد جدید
+
     public EducationalLevelGrade createEducationalLevelGrade(EducationalLevelGradeDTO dto) {
         // بررسی تکراری بودن درجه
         Optional<EducationalLevelGrade> existing = repository.findByEducationalLevelGradeDegree(dto.getEducationalLevelGradeDegree());
@@ -38,8 +37,7 @@ public class EducationalLevelGradeService {
         return repository.save(entity); // شناسه به طور خودکار در اینجا تولید می‌شود
     }
 
-    // Update Method
-    // بروزرسانی رکورد
+
     public EducationalLevelGrade updateEducationalLevelGrade(EducationalLevelGradeDTO dto) {
         // بررسی اینکه رکوردی با شناسه وارد شده وجود دارد
         EducationalLevelGrade entity = repository.findById(dto.getEducationalLevelGradeId())

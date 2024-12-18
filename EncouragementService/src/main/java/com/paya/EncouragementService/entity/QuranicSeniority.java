@@ -6,10 +6,14 @@ import lombok.*;
 import java.util.UUID;
 
 @Entity
-@Table(name = "tbl_quranic_seniority")
+@Table(name = "tbl_quranic_seniority", uniqueConstraints = {
+        @UniqueConstraint(columnNames = "quranic_seniority_type")
+})
+
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
+@Builder
 public class QuranicSeniority {
 
 
@@ -18,7 +22,7 @@ public class QuranicSeniority {
     @Column(name = "quranic_seniority_id", nullable = false, columnDefinition = "uniqueidentifier")
     private UUID quranicSeniorityId;
 
-    @Column(name = "quranic_seniority_type", nullable = false, length = 50)
+    @Column(name = "quranic_seniority_type", nullable = false, length = 50 ,unique = true)
     private String quranicSeniorityType;
 
     @Column(name = "quranic_seniority_amount", nullable = false, length = 50)

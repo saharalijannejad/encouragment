@@ -20,13 +20,27 @@ public class UpgradeDegreeSeniorityService {
     private UpgradeDegreeSeniorityRepository repository;
 
     public UpgradeDegreeSeniority createUpgradeDegreeSeniority(UpgradeDegreeSeniorityDTO dto) {
-        UpgradeDegreeSeniority entity = new UpgradeDegreeSeniority();
-        // Use UUID directly instead of converting to String
-        entity.setUpgradeDegreeSeniorityId(UUID.randomUUID());
-        entity.setUpgradeDegreeSeniorityFromDegree(dto.getUpgradeDegreeSeniorityFromDegree());
-        entity.setUpgradeDegreeSeniorityToDegree(dto.getUpgradeDegreeSeniorityToDegree());
-        entity.setUpgradeDegreeSeniorityIsActive(dto.getUpgradeDegreeSeniorityIsActive());
-        entity.setUpgradeDegreeSeniorityMaxAmount(dto.getUpgradeDegreeSeniorityMaxAmount());
+        // بررسی خالی یا نال بودن فیلدهای کلیدی
+        if (dto.getUpgradeDegreeSeniorityFromDegree() == null) {
+            throw new IllegalArgumentException("FromDegree must not be null.");
+        }
+
+        // بررسی تکراری بودن UpgradeDegreeSeniorityFromDegree
+        repository.findByUpgradeDegreeSeniorityFromDegree(dto.getUpgradeDegreeSeniorityFromDegree())
+                .ifPresent(e -> {
+                    throw new IllegalArgumentException("FromDegree must be unique.");
+                });
+
+        // ایجاد موجودیت
+        UpgradeDegreeSeniority entity = UpgradeDegreeSeniority.builder()
+                .upgradeDegreeSeniorityId(UUID.randomUUID())
+                .upgradeDegreeSeniorityFromDegree(dto.getUpgradeDegreeSeniorityFromDegree())
+                .upgradeDegreeSeniorityToDegree(dto.getUpgradeDegreeSeniorityToDegree())
+                .upgradeDegreeSeniorityIsActive(dto.getUpgradeDegreeSeniorityIsActive())
+                .upgradeDegreeSeniorityMaxAmount(dto.getUpgradeDegreeSeniorityMaxAmount())
+                .build();
+
+        // ذخیره موجودیت
         return repository.save(entity);
     }
 

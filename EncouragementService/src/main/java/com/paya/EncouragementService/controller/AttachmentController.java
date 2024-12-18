@@ -19,17 +19,17 @@ public class AttachmentController {
 
     @PostMapping("/create")
     public ResponseEntity<Attachment> createAttachment(@RequestBody @Valid AttachmentDTO dto) {
-        // ایجاد رکورد جدید و بازگشت آن
+
         Attachment entity = service.createAttachment(dto);
         return ResponseEntity.status(201).body(entity);
     }
 
-    // متد بروزرسانی رکورد موجود
+
     @PatchMapping("/update")
     public ResponseEntity<Attachment> updateAttachment(@RequestBody @Valid AttachmentDTO dto) {
         // بررسی اینکه شناسه ارسال شده باشد
         if (dto.getAttachmentId() == null) {
-            return ResponseEntity.badRequest().build(); // اگر شناسه ارسال نشده باشد
+            return ResponseEntity.badRequest().build();
         }
 
         // بروزرسانی رکورد و بازگشت آن
@@ -61,8 +61,5 @@ public class AttachmentController {
         return ResponseEntity.ok(result);
     }
 
-    @ExceptionHandler(IllegalArgumentException.class)
-    public ResponseEntity<String> handleIllegalArgument(IllegalArgumentException ex) {
-        return ResponseEntity.status(409).body(ex.getMessage());
-    }
+
 }

@@ -57,9 +57,6 @@ public class GradeEncouragementController {
         service.deleteGradeEncouragement(id);
     }
 
-    // مدیریت خطاهای IllegalArgumentException
-    @ExceptionHandler(IllegalArgumentException.class)
-    public ResponseEntity<String> handleIllegalArgument(IllegalArgumentException ex) {
-        return ResponseEntity.status(409).body(ex.getMessage());
-    }
+
+
 }

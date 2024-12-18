@@ -11,6 +11,7 @@ import java.util.UUID;
 @NoArgsConstructor
 @AllArgsConstructor
 @Data
+@Builder
 public class EducationalLevelGradeDTO {
 
     private UUID educationalLevelGradeId; // nullable for new records

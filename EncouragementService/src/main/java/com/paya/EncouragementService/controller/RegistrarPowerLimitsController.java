@@ -24,19 +24,15 @@ public class RegistrarPowerLimitsController {
 
     @GetMapping("/get")
     public ResponseEntity<PowerLimitsResultDTO> getRegistrarPowerLimits() {
-        // مقدار پیش‌فرض برای gradeId و positionId (در اینجا از UUID ثابت استفاده می‌کنیم)
-        UUID defaultGradeId = UUID.randomUUID(); // مقدار ثابت یا شناسه واقعی جایگزین کنید
-        UUID defaultPositionId = UUID.randomUUID(); // مقدار ثابت یا شناسه واقعی جایگزین کنید
+
+        UUID defaultGradeId = UUID.randomUUID();
+        UUID defaultPositionId = UUID.randomUUID();
 
         PowerLimitsResultDTO result = registrarPowerLimitsService.getRegistrarPowerLimits(defaultGradeId, defaultPositionId);
         return ResponseEntity.ok(result);
     }
 
-    /**
-     * متد POST برای به روز رسانی یا اضافه کردن power types
-     * @param requestDTO اطلاعات ورودی برای update و delete
-     * @return نتیجه به روز رسانی شده به صورت PowerLimitsResultDTO
-     */
+
     @PostMapping("/update")
     public ResponseEntity<PowerLimitsResultDTO> updateRegistrarPowerLimits(@RequestBody PowerLimitsRequestDTO requestDTO) {
 

@@ -18,7 +18,7 @@ public class WebConfig implements WebMvcConfigurer {
     @Override
     public void addCorsMappings(CorsRegistry registry) {
         registry.addMapping("/**")
-                .allowedOrigins("http://10.16.113.31:5174") // آدرس مورد نظر شما برای CORS
+                .allowedOrigins("http://10.16.113.31:5174","http://10.16.113.28:5175") // آدرس مورد نظر شما برای CORS
                 .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS", "PATCH")
                 .allowedHeaders("*")
                 .allowCredentials(true);

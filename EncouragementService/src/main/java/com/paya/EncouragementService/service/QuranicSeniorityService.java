@@ -1,7 +1,9 @@
 package com.paya.EncouragementService.service;
 
 import com.paya.EncouragementService.controller.ErrorResponse;
+import com.paya.EncouragementService.dto.EncouragementTypeDTO;
 import com.paya.EncouragementService.dto.QuranicSeniorityDTO;
+import com.paya.EncouragementService.entity.EncouragementType;
 import com.paya.EncouragementService.entity.QuranicSeniority;
 import com.paya.EncouragementService.repository.QuranicSeniorityRepository;
 import com.paya.EncouragementService.Specification.QuranicSenioritySpecification;
@@ -25,32 +27,37 @@ public class QuranicSeniorityService {
     // متغیر global برای حداکثر میزان ارشدیت
     private static int MAX_SENIORITY = 48;
 
-    // متد برای دریافت مقدار ارشدیت حداکثر
+
     public int getMaxSeniority() {
         return MAX_SENIORITY;
     }
 
-    // متد برای بروزرسانی مقدار ارشدیت حداکثر
+
     public void updateMaxSeniority(int newMaxSeniority) {
         MAX_SENIORITY = newMaxSeniority;
     }
 
+
     public QuranicSeniority createQuranicSeniority(QuranicSeniorityDTO dto) {
-        // بررسی وجود رکوردی با نوع مشابه
-        boolean exists = repository.existsByQuranicSeniorityType(dto.getQuranicSeniorityType());
-        if (exists) {
-            throw new ResponseStatusException(HttpStatus.CONFLICT, new ErrorResponse("409", "The type already exists").toString());
+        if (dto.getQuranicSeniorityType() == null || dto.getQuranicSeniorityType().trim().isEmpty()) {
+            throw new IllegalArgumentException("نوع نباید خالی یا نال باشد!");
         }
 
-        QuranicSeniority entity = new QuranicSeniority();
-        // شناسه به صورت خودکار توسط پایگاه داده ایجاد می‌شود، نیازی به تنظیم دستی آن نیست
-        entity.setQuranicSeniorityType(dto.getQuranicSeniorityType());
-        entity.setQuranicSeniorityAmount(dto.getQuranicSeniorityAmount());
-        entity.setQuranicSeniorityMaxAmount(dto.getQuranicSeniorityMaxAmount());
-        entity.setQuranicSeniorityIsActive(dto.getQuranicSeniorityIsActive() != null ? dto.getQuranicSeniorityIsActive() : true); // مقدار پیش‌فرض true اگر مقدار null باشد
+        repository.findByQuranicSeniorityType(dto.getQuranicSeniorityType())
+                .ifPresent(e -> {
+                    throw new IllegalArgumentException("نوع نباید تکراری باشد!");
+                });
+
+        QuranicSeniority entity = QuranicSeniority.builder()
+                .quranicSeniorityType(dto.getQuranicSeniorityType())
+                .quranicSeniorityAmount(dto.getQuranicSeniorityAmount())
+                .quranicSeniorityMaxAmount(dto.getQuranicSeniorityMaxAmount())
+                .quranicSeniorityIsActive(dto.getQuranicSeniorityIsActive() != null ? dto.getQuranicSeniorityIsActive() : true)
+                .build();
 
         return repository.save(entity);
     }
+
 
     public QuranicSeniority updateQuranicSeniority(QuranicSeniorityDTO dto) {
         QuranicSeniority entity = repository.findById(dto.getQuranicSeniorityId())
