@@ -1,9 +1,9 @@
 package com.paya.EncouragementService.service;
 
+import com.paya.EncouragementService.Specification.AttachmentSpecification;
 import com.paya.EncouragementService.dto.AttachmentDTO;
 import com.paya.EncouragementService.entity.Attachment;
 import com.paya.EncouragementService.repository.AttachmentRepository;
-import com.paya.EncouragementService.specification.AttachmentSpecification;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
