@@ -25,27 +25,27 @@ public class GlobalExceptionHandler {
     }
 
     private ResponseEntity<ErrorResponse> buildErrorResponse(HttpStatus status, String code, String message) {
-        // ارسال پاسخ به فرمت JSON با هدر Content-Type مشخص
+
         return ResponseEntity.status(status)
-                .header("Content-Type", "application/json")  // تنظیم هدر Content-Type به JSON
-                .body(new ErrorResponse(code, message));    // ارسال خطا به صورت JSON
+                .header("Content-Type", "application/json")
+                .body(new ErrorResponse(code, message));
     }
 
-    // مدیریت IllegalArgumentException
+
     @ExceptionHandler(IllegalArgumentException.class)
     public ResponseEntity<ErrorResponse> handleIllegalArgumentException(IllegalArgumentException ex) {
         logger.error("IllegalArgumentException occurred: {}", ex.getMessage());
         return buildErrorResponse(HttpStatus.BAD_REQUEST, "INVALID_ARGUMENT", ex.getMessage());
     }
 
-    // مدیریت ValidationException
+
     @ExceptionHandler(ValidationException.class)
     public ResponseEntity<ErrorResponse> handleValidationException(ValidationException ex) {
         logger.warn("ValidationException occurred: {}", ex.getMessage());
         return buildErrorResponse(HttpStatus.UNPROCESSABLE_ENTITY, "VALIDATION_ERROR", ex.getMessage());
     }
 
-    // مدیریت ConstraintViolationException
+
     @ExceptionHandler(ConstraintViolationException.class)
     public ResponseEntity<ErrorResponse> handleConstraintViolationException(ConstraintViolationException ex) {
         logger.warn("ConstraintViolationException: {}", ex.getMessage());
@@ -56,7 +56,7 @@ public class GlobalExceptionHandler {
         return buildErrorResponse(HttpStatus.BAD_REQUEST, "CONSTRAINT_VIOLATION", message);
     }
 
-    // مدیریت MethodArgumentNotValidException
+
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<ErrorResponse> handleMethodArgumentNotValidException(MethodArgumentNotValidException ex) {
         logger.warn("MethodArgumentNotValidException: {}", ex.getMessage());
@@ -67,7 +67,7 @@ public class GlobalExceptionHandler {
         return buildErrorResponse(HttpStatus.BAD_REQUEST, "INVALID_INPUT", message);
     }
 
-    // مدیریت ReasonNotFoundException
+
     @ExceptionHandler(ReasonNotFoundException.class)
     public ResponseEntity<ErrorResponse> handleReasonNotFoundException(ReasonNotFoundException ex) {
         logger.warn("ReasonNotFoundException: Description '{}' not found.", ex.getDescription());
@@ -75,7 +75,7 @@ public class GlobalExceptionHandler {
         return buildErrorResponse(HttpStatus.NOT_FOUND, "REASON_NOT_FOUND", message);
     }
 
-    // مدیریت استثناء عمومی
+
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ErrorResponse> handleGenericException(Exception ex) {
         logger.error("Generic exception occurred: {}", ex.getMessage(), ex);

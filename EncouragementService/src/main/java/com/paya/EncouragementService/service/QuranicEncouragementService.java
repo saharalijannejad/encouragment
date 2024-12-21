@@ -22,7 +22,7 @@ public class QuranicEncouragementService {
     public QuranicEncouragement createQuranicEncouragement(QuranicEncouragementDTO dto) {
         QuranicEncouragement entity = new QuranicEncouragement();
 
-        // فیلدهای دیگر از DTO به موجودیت منتقل می‌شوند
+
         entity.setQuranicSeniorityId(dto.getQuranicSeniorityId());
         entity.setRegistrarPersonnelId(dto.getRegistrarPersonnelId());
         entity.setRelatedPersonnelId(dto.getRelatedPersonnelId());
@@ -30,24 +30,24 @@ public class QuranicEncouragementService {
         entity.setAmount(dto.getAmount());
         entity.setUpdatedAt(dto.getUpdatedAt());
 
-        // ذخیره موجودیت و برگشت آن
+
         return repository.save(entity);
     }
 
     public QuranicEncouragement updateQuranicEncouragement(QuranicEncouragementDTO dto) {
-        // یافتن موجودیت با شناسه داده شده
+
         QuranicEncouragement entity = repository.findById(dto.getQuranicEncouragementId())
                 .orElseThrow(() -> new IllegalArgumentException("Entity with ID not found"));
 
-        // فیلدهای جدید را از DTO به موجودیت اختصاص می‌دهیم
+
         entity.setQuranicSeniorityId(dto.getQuranicSeniorityId());
         entity.setRegistrarPersonnelId(dto.getRegistrarPersonnelId());
         entity.setRelatedPersonnelId(dto.getRelatedPersonnelId());
-        entity.setCreatedAt(dto.getCreatedAt());  // توجه: معمولاً این تاریخ ثابت نیست و به روزرسانی نمی‌شود
+        entity.setCreatedAt(dto.getCreatedAt());
         entity.setAmount(dto.getAmount());
-        entity.setUpdatedAt(dto.getUpdatedAt());  // به روزرسانی تاریخ آپدیت
+        entity.setUpdatedAt(dto.getUpdatedAt());
 
-        // ذخیره موجودیت بروزرسانی شده و برگشت آن
+
         return repository.save(entity);
     }
 

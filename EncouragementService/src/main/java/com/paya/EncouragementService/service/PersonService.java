@@ -9,9 +9,9 @@ import java.util.List;
 @Service
 public class PersonService {
 
-    // متد برای گرفتن افراد با آیدی‌های مختلف
+
     public List<PersonSpecialDTO> getPersonsByIds(List<String> ids) {
-        // منطق بازیابی داده‌ها از پایگاه داده یا منابع دیگر
+
         return new ArrayList<>();
     }
 }

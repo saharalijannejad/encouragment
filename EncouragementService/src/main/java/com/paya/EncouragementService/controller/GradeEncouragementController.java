@@ -19,26 +19,26 @@ public class GradeEncouragementController {
     @Autowired
     private GradeEncouragementService service;
 
-    // ایجاد GradeEncouragement جدید
+
     @PostMapping
     public GradeEncouragement createGradeEncouragement(@RequestBody @Valid GradeEncouragementDTO dto) {
         return service.createGradeEncouragement(dto);
     }
 
-    // به‌روزرسانی GradeEncouragement موجود
+
     @PatchMapping
     public GradeEncouragement updateGradeEncouragement(@RequestBody @Valid GradeEncouragementDTO dto) {
         return service.updateGradeEncouragement(dto);
     }
 
-    // دریافت GradeEncouragement با شناسه مشخص
+
     @GetMapping("/{id}")
     public GradeEncouragement getGradeEncouragement(@PathVariable UUID id) {
         return service.getGradeEncouragementById(id)
                 .orElseThrow(() -> new IllegalArgumentException("GradeEncouragement not found"));
     }
 
-    // دریافت لیستی از GradeEncouragementها با فیلتر و صفحه‌بندی
+
     @GetMapping
     public Page<GradeEncouragement> getGradeEncouragements(
             @RequestParam(value = "newGrade", required = false) Integer newGrade,
@@ -51,7 +51,7 @@ public class GradeEncouragementController {
         return service.getGradeEncouragements(newGrade, registrarPersonnelId, relatedPersonnelId, createdAt, updatedAt, page, size);
     }
 
-    // حذف GradeEncouragement با شناسه مشخص
+
     @DeleteMapping("/{id}")
     public void deleteGradeEncouragement(@PathVariable UUID id) {
         service.deleteGradeEncouragement(id);

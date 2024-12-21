@@ -9,7 +9,7 @@ import java.util.UUID;
 
 @Data
 public class EncouragementRequestDTO {
-    private UUID reasonId; // دلیل
+    private UUID reasonId;
     private List<EncouragementReasonTypeDTO> typesToAddOrUpdate;
     private List<UUID> deleteTheseTypes;
 }

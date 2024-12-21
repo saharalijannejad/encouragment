@@ -7,7 +7,7 @@ import java.util.UUID;
 
 @Data
 public class SearchDTO {
-    private UUID reasonId;       // از جمله شناسه دلیل
-    private String reasonTitle;  // عنوان دلیل
-    private List<EncouragementReasonTypeDTO> types;  // لیستی از انواع (EncouragementReasonTypeDTO)
+    private UUID reasonId;
+    private String reasonTitle;
+    private List<EncouragementReasonTypeDTO> types;
 }

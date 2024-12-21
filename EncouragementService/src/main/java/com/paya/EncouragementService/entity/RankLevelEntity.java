@@ -23,16 +23,15 @@ public class RankLevelEntity {
 
 
     @Column(name = "rank", nullable = false)
-    private Integer rank; // رتبه
+    private Integer rank;
 
     @Column(name = "degree", nullable = false)
-    private Integer degree; // درجه
-
+    private Integer degree;
     @Column(name = "job_level", nullable = false, length = 50)
-    private String jobLevel; // سطح شغلی
+    private String jobLevel;
 
     @Column(name = "field_number", nullable = false)
-    private Integer fieldNumber; // رشته
+    private Integer fieldNumber;
 
     // سازنده بدون ID
     public RankLevelEntity(Integer rank, Integer degree, String jobLevel, Integer fieldNumber) {

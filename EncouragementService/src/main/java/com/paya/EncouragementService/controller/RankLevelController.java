@@ -17,7 +17,7 @@ public class RankLevelController {
     @Autowired
     private RankLevelService service;
 
-    // GET API برای نمایش اطلاعات
+
     @GetMapping
     public List<RankLevelEntity> getAllRankLevels() {
         return service.getAllRankLevels();

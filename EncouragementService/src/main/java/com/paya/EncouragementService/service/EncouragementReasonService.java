@@ -43,20 +43,20 @@ public class EncouragementReasonService {
     }
 
     public EncouragementReason update(UUID id, EncouragementReasonDTO dto) {
-        // یافتن رکورد بر اساس ID
+
         EncouragementReason entity = reasonRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("EncouragementReason not found with ID: " + id));
 
-        // بررسی اینکه آیا عنوان تغییر کرده است
+
         boolean isTitleSameAsBefore = entity.getEncouragementReasonTitle().equals(dto.getEncouragementReasonTitle());
         boolean isIsActiveSameAsBefore = entity.getEncouragementReasonIsActive().equals(dto.getEncouragementReasonIsActive());
 
-        // اگر عنوان تغییری نکرده باشد و مقدار `isActive` نیز تغییر نکرده باشد، خطای تکراری بودن را نشان می‌دهیم
+
         if (isTitleSameAsBefore && isIsActiveSameAsBefore) {
             throw new IllegalArgumentException("Title is duplicate and no significant change detected!");
         }
 
-        // اگر عنوان تغییر کرده باشد، بررسی یکتا بودن آن
+
         if (!isTitleSameAsBefore) {
             reasonRepository.findByEncouragementReasonTitle(dto.getEncouragementReasonTitle())
                     .ifPresent(e -> {
@@ -66,11 +66,11 @@ public class EncouragementReasonService {
                     });
         }
 
-        // به‌روزرسانی مقادیر در رکورد
+
         entity.setEncouragementReasonTitle(dto.getEncouragementReasonTitle());
         entity.setEncouragementReasonIsActive(dto.getEncouragementReasonIsActive());
 
-        // ذخیره تغییرات
+
         return reasonRepository.save(entity);
     }
 

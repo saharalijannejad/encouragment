@@ -22,7 +22,7 @@ public class Encouragement {
     private UUID encouragementId;
 
 
-    // تغییر به لیست UUID ها
+
     @ElementCollection
     @CollectionTable(name = "encouragement_related_personnel_ids", joinColumns = @JoinColumn(name = "encouragement_id"))
     @Column(name = "personnel_id", columnDefinition = "uniqueidentifier")
@@ -58,5 +58,5 @@ public class Encouragement {
     private Integer encouragementStatus;
 
     @Column(name = "encouragement_approved_at")
-    private String encouragementApprovedAt;  // باقی می‌ماند String
+    private String encouragementApprovedAt;
 }

@@ -12,8 +12,8 @@ import java.util.UUID;
 @AllArgsConstructor
 public class EncouragementCreateRequestSpecial {
 
-    private List<UUID> personnels;  // لیستی از UUID پرسنل‌ها
-    private UUID reasonId;  // دلیل تشویق
-    private String description;  // توضیحات
-    private EncouragementTypeRequestSpecial type;  // نوع تشویق
+    private List<UUID> personnels;
+    private UUID reasonId;
+    private String description;
+    private EncouragementTypeRequestSpecial type;
 }

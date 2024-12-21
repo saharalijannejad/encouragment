@@ -24,7 +24,7 @@ public class EducationalLevelGradeService {
 
 
     public EducationalLevelGrade createEducationalLevelGrade(EducationalLevelGradeDTO dto) {
-        // بررسی تکراری بودن درجه
+
         Optional<EducationalLevelGrade> existing = repository.findByEducationalLevelGradeDegree(dto.getEducationalLevelGradeDegree());
         if (existing.isPresent()) {
             throw new IllegalArgumentException("Degree must be unique.");
@@ -34,16 +34,16 @@ public class EducationalLevelGradeService {
         entity.setEducationalLevelGradeDegree(dto.getEducationalLevelGradeDegree());
         entity.setEducationalLevelGradeGradeId(dto.getEducationalLevelGradeGradeId());
         entity.setEducationalLevelGradeIsActive(dto.getEducationalLevelGradeIsActive());
-        return repository.save(entity); // شناسه به طور خودکار در اینجا تولید می‌شود
+        return repository.save(entity);
     }
 
 
     public EducationalLevelGrade updateEducationalLevelGrade(EducationalLevelGradeDTO dto) {
-        // بررسی اینکه رکوردی با شناسه وارد شده وجود دارد
+
         EducationalLevelGrade entity = repository.findById(dto.getEducationalLevelGradeId())
                 .orElseThrow(() -> new IllegalArgumentException("Entity with ID not found"));
 
-        // بررسی تکراری بودن درجه (به جز رکورد فعلی)
+
         Optional<EducationalLevelGrade> existingDegree = repository.findByEducationalLevelGradeDegree(dto.getEducationalLevelGradeDegree());
         existingDegree.ifPresent(existing -> {
             if (!existing.getEducationalLevelGradeId().equals(dto.getEducationalLevelGradeId())) {
@@ -51,12 +51,12 @@ public class EducationalLevelGradeService {
             }
         });
 
-        // بروزرسانی رکورد
+
         entity.setEducationalLevelGradeDegree(dto.getEducationalLevelGradeDegree());
         entity.setEducationalLevelGradeGradeId(dto.getEducationalLevelGradeGradeId());
         entity.setEducationalLevelGradeIsActive(dto.getEducationalLevelGradeIsActive());
 
-        return repository.save(entity); // شناسه قبلی حفظ می‌شود و فقط مقادیر دیگر بروزرسانی می‌شود
+        return repository.save(entity);
     }
 
 

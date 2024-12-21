@@ -24,7 +24,7 @@ public class QuranicSeniorityService {
     @Autowired
     private QuranicSeniorityRepository repository;
 
-    // متغیر global برای حداکثر میزان ارشدیت
+
     private static int MAX_SENIORITY = 48;
 
 
@@ -63,7 +63,7 @@ public class QuranicSeniorityService {
         QuranicSeniority entity = repository.findById(dto.getQuranicSeniorityId())
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, new ErrorResponse("404", "Entity with ID not found").toString()));
 
-        // بررسی اگر مقدار getQuranicSeniorityType تغییر نکرده باشد
+
         boolean isTypeSame = entity.getQuranicSeniorityType().equals(dto.getQuranicSeniorityType());
         boolean isActiveSame =
                 (dto.getQuranicSeniorityIsActive() == null && entity.getQuranicSeniorityIsActive() == null) ||
@@ -75,18 +75,18 @@ public class QuranicSeniorityService {
                 (dto.getQuranicSeniorityMaxAmount() == null && entity.getQuranicSeniorityMaxAmount() == null) ||
                         (dto.getQuranicSeniorityMaxAmount() != null && dto.getQuranicSeniorityMaxAmount().equals(entity.getQuranicSeniorityMaxAmount()));
 
-        // اگر هیچ فیلدی تغییر نکرده باشد، خطا برگردانده شود
+
         if (isTypeSame && isActiveSame && isAmountSame && isMaxAmountSame) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, new ErrorResponse("409", "No changes detected").toString());
         }
 
-        // بروزرسانی فیلدها
+
         entity.setQuranicSeniorityType(dto.getQuranicSeniorityType());
         entity.setQuranicSeniorityAmount(dto.getQuranicSeniorityAmount());
         entity.setQuranicSeniorityMaxAmount(dto.getQuranicSeniorityMaxAmount());
         entity.setQuranicSeniorityIsActive(dto.getQuranicSeniorityIsActive() != null ? dto.getQuranicSeniorityIsActive() : entity.getQuranicSeniorityIsActive());
 
-        return repository.save(entity); // ذخیره تغییرات
+        return repository.save(entity);
     }
 
     public Page<QuranicSeniority> getQuranicSeniorities(String type, String amount, Integer maxAmount, Boolean isActive, int page, int size) {

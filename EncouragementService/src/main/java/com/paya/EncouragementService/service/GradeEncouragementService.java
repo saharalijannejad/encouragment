@@ -23,30 +23,30 @@ public class GradeEncouragementService {
     public GradeEncouragement createGradeEncouragement(GradeEncouragementDTO dto) {
         GradeEncouragement entity = new GradeEncouragement();
 
-        // فقط فیلدهای غیر خودکار (شناسه خودکار با @GeneratedValue ایجاد می‌شود)
+
         entity.setGradeEncouragementNewGrade(dto.getGradeEncouragementNewGrade());
         entity.setGradeEncouragementRegistrarPersonnelId(dto.getGradeEncouragementRegistrarPersonnelId());
         entity.setGradeEncouragementRelatedPersonnelId(dto.getGradeEncouragementRelatedPersonnelId());
         entity.setGradeEncouragementCreatedAt(dto.getGradeEncouragementCreatedAt());
         entity.setGradeEncouragementUpdatedAt(dto.getGradeEncouragementUpdatedAt());
 
-        // ذخیره موجودیت و برگشت
+
         return repository.save(entity);
     }
 
     public GradeEncouragement updateGradeEncouragement(GradeEncouragementDTO dto) {
-        // شناسه را به عنوان UUID می‌گیریم
+
         GradeEncouragement entity = repository.findById(dto.getGradeEncouragementId())
                 .orElseThrow(() -> new IllegalArgumentException("Entity with ID not found"));
 
-        // فیلدهای دیگر را از DTO به موجودیت اختصاص می‌دهیم
+
         entity.setGradeEncouragementNewGrade(dto.getGradeEncouragementNewGrade());
         entity.setGradeEncouragementRegistrarPersonnelId(dto.getGradeEncouragementRegistrarPersonnelId());
         entity.setGradeEncouragementRelatedPersonnelId(dto.getGradeEncouragementRelatedPersonnelId());
         entity.setGradeEncouragementCreatedAt(dto.getGradeEncouragementCreatedAt());
         entity.setGradeEncouragementUpdatedAt(dto.getGradeEncouragementUpdatedAt());
 
-        // موجودیت بروزرسانی شده را ذخیره می‌کنیم
+
         return repository.save(entity);
     }
 

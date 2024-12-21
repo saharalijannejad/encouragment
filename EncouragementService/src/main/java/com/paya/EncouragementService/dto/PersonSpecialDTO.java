@@ -10,7 +10,7 @@ import java.util.UUID;
 @NoArgsConstructor
 @AllArgsConstructor
 public class PersonSpecialDTO {
-    private UUID personId; // شناسه فرد
-    private String fullName; // نام کامل
-    private String position; // موقعیت شغلی
+    private UUID personId;
+    private String fullName;
+    private String position;
 }

@@ -7,11 +7,11 @@ import java.util.UUID;
 
 @Data
 public class ResponseDTO {
-    private UUID reasonId; // دلیل
-    private List<EncouragementReasonTypeDTO> typesToAddOrUpdate; // لیستی از انواع برای اضافه یا به روز رسانی
-    private List<UUID> deleteTheseTypes; // لیستی از انواع برای حذف
-    // اضافه کردن فیلد reasonTypeId به پاسخ
-    private UUID reasonTypeId;  // برای ذخیره شناسه مربوط به نوع تشویق
+    private UUID reasonId;
+    private List<EncouragementReasonTypeDTO> typesToAddOrUpdate;
+    private List<UUID> deleteTheseTypes;
 
-    // یا می‌توانید در لیست typesToAddOrUpdate این فیلد را برای هر رکورد برگشت دهید
+    private UUID reasonTypeId;
+
+
 }

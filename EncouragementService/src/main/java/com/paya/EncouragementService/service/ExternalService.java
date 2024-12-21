@@ -16,13 +16,13 @@ public class ExternalService {
         this.restTemplate = restTemplate;
     }
 
-    // متد برای دریافت عنوان گرید
+
     public String getGradeTitle(UUID gradeId) {
         String url = "http://api.example.com/grades/" + gradeId;
         return restTemplate.getForObject(url, String.class);
     }
 
-    // متد برای دریافت عنوان پوزیشن
+
     public String getPositionTitle(UUID positionId) {
         String url = "http://api.example.com/positions/" + positionId;
         return restTemplate.getForObject(url, String.class);

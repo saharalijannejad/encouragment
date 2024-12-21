@@ -14,15 +14,15 @@ import java.util.UUID;
 public class EncouragementSpecialDTO {
 
     private UUID id;
-    private List<PersonSpecialDTO> personnels; // اضافه کردن لیست پرسونل‌ها
+    private List<PersonSpecialDTO> personnels;
     private EncouragementTypeSpecialDTO type;
     private LocalDate encouragementCreatedAt;
     private Integer encouragementStatus;
     private String description;
     private EncouragementReasonSpecialDTO reason;
-    private PersonSpecialDTO person; // فیلد person برای نگهداری اطلاعات شخص
+    private PersonSpecialDTO person;
 
-    // متد setter برای person به صورت دستی
+
     public void setPerson(PersonSpecialDTO person) {
         this.person = person;
     }

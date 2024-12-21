@@ -5,10 +5,10 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.client.RestTemplate;
 
-@Configuration // این کلاس پیکربندی است
+@Configuration
 public class ExternalServiceConfig {
 
-    // تعریف Bean برای RestTemplate
+
     @Bean
     public RestTemplate restTemplate(RestTemplateBuilder builder) {
         return builder.build();

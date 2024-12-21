@@ -12,12 +12,12 @@ public class MessageService {
     @Autowired
     private MessageSource messageSource;
 
-    // دریافت پیغام بر اساس key و زبان
+
     public String getMessage(String key, Locale locale) {
         return messageSource.getMessage(key, null, locale);
     }
 
-    // دریافت پیغام‌های خطا به صورت key-value
+
     public String getErrorMessage(String errorKey, Locale locale) {
         return getMessage(errorKey, locale);
     }

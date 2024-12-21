@@ -30,35 +30,35 @@ public class EncouragementReasonTypeService {
     private EncouragementTypeRepository typerepository;
 
     public List<ResultDTO> getResults() {
-        // دریافت تمام دلایل
+
         List<EncouragementReason> reasons = reasonrepository.findAll();
 
-        // دریافت تمام دلایل-نوع‌ها
+
         List<EncouragementReasonType> reasonTypes = reasonTypeRepository.findAll();
 
-        // دریافت تمام نوع‌ها
+
         Map<UUID, EncouragementType> typeMap = typerepository.findAll().stream()
                 .collect(Collectors.toMap(EncouragementType::getEncouragementTypeId, types -> types));
 
-        // ساخت خروجی نهایی
+
         return reasons.stream()
                 .map(reason -> {
                     ResultDTO resultDTO = new ResultDTO();
 
-                    // تنظیم Reason
+
                     ReasonDTO reasonDTO = new ReasonDTO();
                     reasonDTO.setReasonId(reason.getEncouragementReasonId());
                     reasonDTO.setReasonTitle(reason.getEncouragementReasonTitle());
                     resultDTO.setReason(reasonDTO);
 
-                    // دریافت تمام Type‌های مرتبط با این Reason
+
                     List<TypeDTO> typeList = reasonTypes.stream()
                             .filter(rt -> rt.getEncouragementReasonId() != null && rt.getEncouragementReasonId().equals(reason.getEncouragementReasonId()))
                             .map(rt -> {
-                                // بررسی null بودن typeMap.get(rt.getEncouragementTypeId())
+
                                 EncouragementType type = typeMap.get(rt.getEncouragementTypeId());
 
-                                // اگر نوع مرتبط پیدا نشد، این بخش را نادیده می‌گیریم
+
                                 if (type == null) {
                                     return null;
                                 }
@@ -74,7 +74,7 @@ public class EncouragementReasonTypeService {
                             .filter(Objects::nonNull) // حذف مقدار null از لیست
                             .collect(Collectors.toList());
 
-                    // اگر هیچ Type‌ای برای این Reason وجود نداشت، آن را نادیده می‌گیریم
+
                     if (typeList.isEmpty()) {
                         return null;
                     }
@@ -82,12 +82,12 @@ public class EncouragementReasonTypeService {
                     resultDTO.setTypes(typeList);
                     return resultDTO;
                 })
-                .filter(Objects::nonNull) // حذف رکوردهایی که هیچ Type‌ای ندارند
+                .filter(Objects::nonNull)
                 .collect(Collectors.toList());
     }
 
     private void checkForDuplicateType(UUID reasonId, UUID typeId, UUID reasonTypeId) {
-        // چک کردن عدم وجود null برای شناسه‌ها
+
         if (typeId == null || reasonId == null) {
             throw new IllegalArgumentException("reasonId and typeId must not be null.");
         }

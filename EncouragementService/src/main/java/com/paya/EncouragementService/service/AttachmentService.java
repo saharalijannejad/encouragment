@@ -20,42 +20,42 @@ public class AttachmentService {
     private AttachmentRepository repository;
 
     public Attachment createAttachment(AttachmentDTO dto) {
-        // ایجاد شناسه جدید برای رکورد جدید
+
         if (dto.getAttachmentId() == null) {
-            dto.setAttachmentId(UUID.randomUUID()); // ایجاد شناسه به صورت خودکار
+            dto.setAttachmentId(UUID.randomUUID());
         }
 
-        // ساخت Entity جدید از DTO
+
         Attachment entity = new Attachment();
-        entity.setAttachmentId(dto.getAttachmentId()); // شناسه جدید
+        entity.setAttachmentId(dto.getAttachmentId());
         entity.setAttachmentFile(dto.getAttachmentFile());
         entity.setAttachmentQuranicEncouragementId(dto.getAttachmentQuranicEncouragementId());
         entity.setAttachmentGradeEncouragementId(dto.getAttachmentGradeEncouragementId());
 
-        // ذخیره رکورد جدید در پایگاه داده
+
         return repository.save(entity);
     }
 
 
     public Attachment updateAttachment(AttachmentDTO dto) {
-        // بررسی اینکه آیا شناسه ارسال شده است یا خیر
+
         if (dto.getAttachmentId() == null) {
             throw new IllegalArgumentException("Attachment ID must not be null for update");
         }
 
-        // تبدیل UUID به String برای جستجو در پایگاه داده (اگر شناسه‌ها به صورت String ذخیره شده‌اند)
+
         String attachmentIdAsString = dto.getAttachmentId().toString();
 
-        // جستجو برای پیدا کردن entity بر اساس attachmentId
+
         Attachment entity = repository.findById(attachmentIdAsString)
                 .orElseThrow(() -> new IllegalArgumentException("Entity with ID not found"));
 
-        // بروزرسانی فیلدهای موجود در entity با مقادیر جدید از dto
+
         entity.setAttachmentFile(dto.getAttachmentFile());
         entity.setAttachmentQuranicEncouragementId(dto.getAttachmentQuranicEncouragementId());
         entity.setAttachmentGradeEncouragementId(dto.getAttachmentGradeEncouragementId());
 
-        // ذخیره رکورد بروزرسانی شده در پایگاه داده
+
         return repository.save(entity);
     }
 
