@@ -55,9 +55,11 @@ public class UpgradeDegreeSeniorityController {
             @RequestParam(required = false) Integer toDegree,
             @RequestParam(required = false) Boolean isActive,
             @RequestParam(required = false) Integer maxAmount,
+            @RequestParam(required = false) Integer fromAmount,
+            @RequestParam(required = false) Integer toAmount,
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "10") int size) {
-        Page<UpgradeDegreeSeniority> result = service.getUpgradeDegreeSeniorities(fromDegree, toDegree, isActive, maxAmount, page, size);
+        Page<UpgradeDegreeSeniority> result = service.getUpgradeDegreeSeniorities(fromDegree, toDegree, isActive,fromAmount, toAmount, maxAmount, page, size);
         return ResponseEntity.ok(result);
     }
 

@@ -65,12 +65,13 @@ public class UpgradeDegreeSeniorityService {
         return repository.save(entity);
     }
 
-    public Page<UpgradeDegreeSeniority> getUpgradeDegreeSeniorities(Integer fromDegree, Integer toDegree, Boolean isActive, Integer maxAmount, int page, int size) {
+    public Page<UpgradeDegreeSeniority> getUpgradeDegreeSeniorities(Integer fromDegree, Integer toDegree, Boolean isActive,Integer fromAmount, Integer toAmount, Integer maxAmount, int page, int size) {
         Specification<UpgradeDegreeSeniority> spec = Specification
                 .where(UpgradeDegreeSenioritySpecification.filterByFromDegree(fromDegree))
                 .and(UpgradeDegreeSenioritySpecification.filterByToDegree(toDegree))
                 .and(UpgradeDegreeSenioritySpecification.filterByStatus(isActive))
-                .and(UpgradeDegreeSenioritySpecification.filterByMaxAmount(maxAmount));
+                .and(UpgradeDegreeSenioritySpecification.filterByMaxAmount(maxAmount))
+                .and(UpgradeDegreeSenioritySpecification.filterByAmountRange(fromAmount, toAmount));
 
         return repository.findAll(spec, PageRequest.of(page, size));
     }

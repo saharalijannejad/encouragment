@@ -11,9 +11,23 @@ public class QuranicSenioritySpecification {
                 type == null ? null : criteriaBuilder.like(root.get("quranicSeniorityType"), "%" + type + "%");
     }
 
-    public static Specification<QuranicSeniority> filterByAmount(String amount) {
+    public static Specification<QuranicSeniority> filterByAmount(Integer amount) {
         return (root, query, criteriaBuilder) ->
                 amount == null ? null : criteriaBuilder.like(root.get("quranicSeniorityAmount"), "%" + amount + "%");
+    }
+
+    public static Specification<QuranicSeniority> filterByAmountRange(Integer fromAmount, Integer toAmount) {
+        return (root, query, criteriaBuilder) -> {
+            if (fromAmount == null && toAmount == null) {
+                return null;
+            } else if (fromAmount != null && toAmount != null) {
+                return criteriaBuilder.between(root.get("quranicSeniorityAmount"), fromAmount, toAmount);
+            } else if (fromAmount != null) {
+                return criteriaBuilder.greaterThanOrEqualTo(root.get("quranicSeniorityAmount"), fromAmount);
+            } else {
+                return criteriaBuilder.lessThanOrEqualTo(root.get("quranicSeniorityAmount"), toAmount);
+            }
+        };
     }
 
     public static Specification<QuranicSeniority> filterByMaxAmount(Integer maxAmount) {

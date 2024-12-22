@@ -24,4 +24,21 @@ public class UpgradeDegreeSenioritySpecification {
         return (root, query, criteriaBuilder) ->
                 maxAmount == null ? null : criteriaBuilder.equal(root.get("upgradeDegreeSeniorityMaxAmount"), maxAmount);
     }
+
+
+    public static Specification<UpgradeDegreeSeniority> filterByAmountRange(Integer fromAmount, Integer toAmount) {
+        return (root, query, criteriaBuilder) -> {
+            if (fromAmount == null && toAmount == null) {
+                return null;
+            }
+            if (fromAmount != null && toAmount != null) {
+                return criteriaBuilder.between(root.get("upgradeDegreeSeniorityMaxAmount"), fromAmount, toAmount);
+            }
+            if (fromAmount != null) {
+                return criteriaBuilder.greaterThanOrEqualTo(root.get("upgradeDegreeSeniorityMaxAmount"), fromAmount);
+            }
+            return criteriaBuilder.lessThanOrEqualTo(root.get("upgradeDegreeSeniorityMaxAmount"), toAmount);
+        };
+    }
+
 }

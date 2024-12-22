@@ -13,7 +13,7 @@
             <column name="quranic_seniority_type" type="NVARCHAR(50)">
                 <constraints nullable="false"/>
             </column>
-            <column name="quranic_seniority_amount" type="varchar(50)">
+            <column name="quranic_seniority_amount" type="int">
                 <constraints nullable="false"/>
             </column>
             <column name="quranic_seniority_max_amount" type="int">

@@ -89,10 +89,11 @@ public class QuranicSeniorityService {
         return repository.save(entity);
     }
 
-    public Page<QuranicSeniority> getQuranicSeniorities(String type, String amount, Integer maxAmount, Boolean isActive, int page, int size) {
+    public Page<QuranicSeniority> getQuranicSeniorities(String type, Integer amount, Integer maxAmount, Boolean isActive,Integer fromAmount, Integer toAmount, int page, int size) {
         Specification<QuranicSeniority> spec = Specification
                 .where(QuranicSenioritySpecification.filterByType(type))
                 .and(QuranicSenioritySpecification.filterByAmount(amount))
+                .and(QuranicSenioritySpecification.filterByAmountRange(fromAmount, toAmount))
                 .and(QuranicSenioritySpecification.filterByMaxAmount(maxAmount))
                 .and(QuranicSenioritySpecification.filterByStatus(isActive));
 

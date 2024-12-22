@@ -26,7 +26,7 @@ public class QuranicSeniority {
     private String quranicSeniorityType;
 
     @Column(name = "quranic_seniority_amount", nullable = false, length = 50)
-    private String quranicSeniorityAmount;
+    private Integer quranicSeniorityAmount;
 
     @Column(name = "quranic_seniority_max_amount", nullable = false)
     private Integer quranicSeniorityMaxAmount;

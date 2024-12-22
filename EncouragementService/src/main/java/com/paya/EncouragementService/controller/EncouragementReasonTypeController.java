@@ -51,7 +51,7 @@ public class EncouragementReasonTypeController {
     }
 
 
-    @GetMapping("/search")
+
     public ResponseEntity<List<EncouragementReasonTypeDTO>> searchByReasonAndTypeTitles(
             @RequestParam(required = false) String reasonTitle,
             @RequestParam(required = false) String typeTitle) {

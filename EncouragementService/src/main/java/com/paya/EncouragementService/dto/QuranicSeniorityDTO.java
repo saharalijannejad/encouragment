@@ -14,7 +14,7 @@ import java.util.UUID;
 public class QuranicSeniorityDTO {
     private UUID quranicSeniorityId; // nullable for new records
     private String quranicSeniorityType;
-    private String quranicSeniorityAmount;
+    private Integer quranicSeniorityAmount;
     private Integer quranicSeniorityMaxAmount;
     private Boolean quranicSeniorityIsActive;
 

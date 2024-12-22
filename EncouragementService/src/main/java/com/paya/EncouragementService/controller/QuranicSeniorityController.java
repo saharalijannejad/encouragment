@@ -75,13 +75,15 @@ public class QuranicSeniorityController {
     @GetMapping
     public ResponseEntity<Page<QuranicSeniority>> getQuranicSeniorities(
             @RequestParam(required = false) String type,
-            @RequestParam(required = false) String amount,
+            @RequestParam(required = false) Integer amount,
             @RequestParam(required = false) Integer maxAmount,
             @RequestParam(required = false) Boolean isActive,
+            @RequestParam(required = false) Integer fromAmount,
+            @RequestParam(required = false) Integer toAmount,
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "10") int size) {
 
-        Page<QuranicSeniority> result = service.getQuranicSeniorities(type, amount, maxAmount, isActive, page, size);
+        Page<QuranicSeniority> result = service.getQuranicSeniorities(type, amount, maxAmount, isActive, fromAmount, toAmount, page, size);
         return ResponseEntity.ok(result);
     }
 
