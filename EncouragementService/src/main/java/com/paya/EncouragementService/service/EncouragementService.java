@@ -112,7 +112,7 @@ public class EncouragementService {
         return encouragementRepository.saveAll(encouragements);
     }
 
-   
+
     private UUID findReasonTypeId(UUID reasonId, UUID typeId) {
         // جستجو در جدول tbl_encouragement_reason_type برای یافتن نوع و دلیل
         Optional<EncouragementReasonType> reasonType = encouragementReasonTypeRepository.findByEncouragementReasonIdAndEncouragementTypeId(reasonId, typeId);
