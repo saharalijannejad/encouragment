@@ -8,4 +8,14 @@ import java.util.List;
 import java.util.UUID;
 
 public interface EncouragementRepository extends JpaRepository<Encouragement, UUID> {
+
+
+    List<Encouragement> findByEncouragementRelatedPersonnelIdIn(List<UUID> relatedPersonnelIds);
+
+
+    List<Encouragement> findByEncouragementRegistrarPersonnelId(UUID registrarPersonnelId);
+
+
+    List<Encouragement> findByEncouragementRelatedPersonnelIdInAndEncouragementRegistrarPersonnelId(
+            List<UUID> relatedPersonnelIds, UUID registrarPersonnelId);
 }

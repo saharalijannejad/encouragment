@@ -26,6 +26,13 @@ public interface EncouragementReasonTypeRepository
     void deleteByEncouragementReasonIdAndEncouragementTypeId(UUID reasonId, UUID typeId);
 
 
+    default UUID findEncouragementReasonTypeIdByReasonAndType(UUID reasonId, UUID typeId) {
+        return findByEncouragementReasonIdAndEncouragementTypeId(reasonId, typeId)
+                .map(EncouragementReasonType::getEncouragementReasonTypeId)
+                .orElse(null);
+    }
+
+
 
 
 }

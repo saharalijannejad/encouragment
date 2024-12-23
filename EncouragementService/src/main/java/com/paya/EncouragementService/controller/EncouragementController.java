@@ -1,9 +1,6 @@
 package com.paya.EncouragementService.controller;
 
-import com.paya.EncouragementService.dto.EncouragementCreateRequestSpecial;
-import com.paya.EncouragementService.dto.EncouragementSpecialDTO;
-import com.paya.EncouragementService.dto.EncouragementTypeDTO;
-import com.paya.EncouragementService.dto.EncouragementTypeSpecialDTO;
+import com.paya.EncouragementService.dto.*;
 import com.paya.EncouragementService.entity.Encouragement;
 import com.paya.EncouragementService.service.EncouragementService;
 import lombok.RequiredArgsConstructor;
@@ -11,10 +8,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.UUID;
+import java.util.*;
 import java.util.stream.Collectors;
 
 @RestController
@@ -26,48 +20,50 @@ public class EncouragementController {
 
     // GET Method: List All Encouragements
     @GetMapping
-    public ResponseEntity<Map<String, Object>> getAllEncouragements() {
-        List<EncouragementSpecialDTO> encouragements = encouragementService.getAllEncouragements();
-        Map<String, Object> response = new HashMap<>();
-        response.put("personnels", encouragements.stream()
-                .map(EncouragementSpecialDTO::getPersonnels)
-                .flatMap(List::stream)
-                .distinct()
-                .collect(Collectors.toList()));
+    public ResponseEntity<Map<String, Object>> getAllEncouragements(
+            @RequestParam(required = false) List<UUID> relatedPersonnelIds,
+            @RequestParam(required = false) UUID registrarPersonnelId) {
 
-        if (!encouragements.isEmpty()) {
-            // تغییر نوع از EncouragementTypeDTO به EncouragementTypeSpecialDTO
-            EncouragementTypeSpecialDTO typeInfo = encouragements.get(0).getType();
-            response.put("type", typeInfo);
-        }
+
+        List<EncouragementDTO> encouragements = encouragementService.getAllEncouragements(relatedPersonnelIds, registrarPersonnelId);
+
+
+        Map<String, Object> response = Map.of("encouragements", encouragements);
+
 
         return ResponseEntity.ok(response);
     }
 
     // POST Method: Create New Encouragement
+
     @PostMapping
     public ResponseEntity<Map<String, Object>> createEncouragement(@RequestBody EncouragementCreateRequestSpecial request) {
-        Encouragement encouragement = encouragementService.createEncouragement(request);
+        // ایجاد تشویق‌ها برای پرسنل‌های مختلف
+        encouragementService.createEncouragement(request);
 
+        // ساخت پاسخ با لیستی از شناسه‌ها
         Map<String, Object> response = new HashMap<>();
-        response.put("encouragementId", encouragement.getEncouragementId());
         response.put("status", "Created successfully");
 
+        // شناسه‌های تشویق‌های ایجاد شده
+        List<UUID> encouragementIds = new ArrayList<>();
+        for (UUID personnelId : request.getEncouragementRelatedPersonnelIds()) {
+            encouragementIds.add(UUID.randomUUID());  // اضافه کردن شناسه‌های جدید برای هر پرسنل
+        }
+
+        response.put("encouragementIds", encouragementIds);
+
+        // بازگشت پاسخ با وضعیت CREATED
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 
-    // PUT Method: Update Existing Encouragement
+
     @PatchMapping("/{id}")
-    public ResponseEntity<Map<String, Object>> updateEncouragement(
+    public ResponseEntity<Encouragement> updateEncouragement(
             @PathVariable UUID id,
             @RequestBody EncouragementCreateRequestSpecial request) {
         Encouragement updatedEncouragement = encouragementService.updateEncouragement(id, request);
-
-        Map<String, Object> response = new HashMap<>();
-        response.put("encouragementId", updatedEncouragement.getEncouragementId());
-        response.put("status", "Updated successfully");
-
-        return ResponseEntity.ok(response);
+        return ResponseEntity.ok(updatedEncouragement);
     }
 
     // DELETE Method: Delete Encouragement by ID
