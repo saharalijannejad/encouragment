@@ -2,6 +2,7 @@ package com.paya.EncouragementService.service;
 
 import com.paya.EncouragementService.dto.EncouragementCreateRequestSpecial;
 import com.paya.EncouragementService.dto.EncouragementDTO;
+import com.paya.EncouragementService.dto.EncouragementReasonTypeDetailDTO;
 import com.paya.EncouragementService.dto.EncouragementSpecialDTO;
 import com.paya.EncouragementService.entity.Encouragement;
 import com.paya.EncouragementService.entity.EncouragementReasonType;
@@ -27,38 +28,31 @@ public class EncouragementService {
     private final EncouragementReasonTypeRepository encouragementReasonTypeRepository;
 
     // GET Method: Fetch All Encouragements
-    ///////////////
-    public List<EncouragementDTO> getAllEncouragements(List<UUID> relatedPersonnelIds, UUID registrarPersonnelId) {
-        List<Encouragement> encouragements;
 
+ /////////////
+ public List<EncouragementDTO> getAllEncouragements(List<UUID> relatedPersonnelIds, UUID registrarPersonnelId) {
+     List<Encouragement> encouragements;
 
-        if (relatedPersonnelIds != null && registrarPersonnelId != null) {
-            encouragements = encouragementRepository.findByEncouragementRelatedPersonnelIdInAndEncouragementRegistrarPersonnelId(
-                    relatedPersonnelIds, registrarPersonnelId);
-        }
+     if (relatedPersonnelIds != null && registrarPersonnelId != null) {
+         encouragements = encouragementRepository.findByEncouragementRelatedPersonnelIdInAndEncouragementRegistrarPersonnelId(
+                 relatedPersonnelIds, registrarPersonnelId);
+     } else if (relatedPersonnelIds != null) {
+         encouragements = encouragementRepository.findByEncouragementRelatedPersonnelIdIn(relatedPersonnelIds);
+     } else if (registrarPersonnelId != null) {
+         encouragements = encouragementRepository.findByEncouragementRegistrarPersonnelId(registrarPersonnelId);
+     } else {
+         encouragements = encouragementRepository.findAll();
+     }
 
-        else if (relatedPersonnelIds != null) {
-            encouragements = encouragementRepository.findByEncouragementRelatedPersonnelIdIn(relatedPersonnelIds);
-        }
-
-        else if (registrarPersonnelId != null) {
-            encouragements = encouragementRepository.findByEncouragementRegistrarPersonnelId(registrarPersonnelId);
-        }
-
-        else {
-            encouragements = encouragementRepository.findAll();
-        }
-
-        // تبدیل به DTO
-        return encouragements.stream()
-                .map(this::convertToEncouragementDTO)
-                .collect(Collectors.toList());
-    }
+     // تبدیل به DTO
+     return encouragements.stream()
+             .map(this::convertToEncouragementDTO)
+             .collect(Collectors.toList());
+ }
 
     private EncouragementDTO convertToEncouragementDTO(Encouragement encouragement) {
         EncouragementDTO dto = new EncouragementDTO();
         dto.setEncouragementId(encouragement.getEncouragementId());
-        // توجه کنید که ما فقط یک UUID را به لیست تبدیل می‌کنیم
         dto.setEncouragementRelatedPersonnelIds(List.of(encouragement.getEncouragementRelatedPersonnelId()));
         dto.setEncouragementRegistrarPersonnelId(encouragement.getEncouragementRegistrarPersonnelId());
         dto.setEncouragementApproverPersonnelId(encouragement.getEncouragementApproverPersonnelId());
@@ -70,10 +64,30 @@ public class EncouragementService {
         dto.setEncouragementStatus(encouragement.getEncouragementStatus());
         dto.setEncouragementApprovedAt(encouragement.getEncouragementApprovedAt());
         dto.setEncouragementCreatedAt(encouragement.getEncouragementCreatedAt());
+
+        // دریافت جزئیات از فیلد reasonTypeId
+        EncouragementReasonTypeDetailDTO reasonTypeDetails = fetchReasonTypeDetails(encouragement.getEncouragementReasonTypeId());
+
+        // اضافه کردن جزئیات به DTO
+        dto.setEncouragementReasonId(reasonTypeDetails.getEncouragementReasonId());  // reasonId
+        dto.setEncouragementTypeId(reasonTypeDetails.getEncouragementTypeId());      // typeId
+        dto.setEncouragementReasonTitle(reasonTypeDetails.getEncouragementReasonTitle());
+        dto.setEncouragementTypeTitle(reasonTypeDetails.getEncouragementTypeTitle());
+        dto.setMaxAmount(reasonTypeDetails.getMaxAmount());
+        dto.setMaxDuration(reasonTypeDetails.getMaxDuration());
+        dto.setDurationType(reasonTypeDetails.getDurationType());
+
         return dto;
     }
 
-    //////////////////
+    // متد برای دریافت جزئیات reasonType از دیتابیس
+    private EncouragementReasonTypeDetailDTO fetchReasonTypeDetails(UUID reasonTypeId) {
+        return encouragementReasonTypeRepository.findReasonTypeDetailsById(reasonTypeId)
+                .orElseThrow(() -> new EntityNotFoundException("Details not found for reasonTypeId: " + reasonTypeId));
+    }
+
+    /////////
+
 
     public List<Encouragement> createEncouragement(EncouragementCreateRequestSpecial request) {
         List<Encouragement> encouragements = new ArrayList<>();

@@ -24,15 +24,16 @@ public class EncouragementController {
             @RequestParam(required = false) List<UUID> relatedPersonnelIds,
             @RequestParam(required = false) UUID registrarPersonnelId) {
 
-
+        // دریافت تمام تشویق‌ها از سرویس
         List<EncouragementDTO> encouragements = encouragementService.getAllEncouragements(relatedPersonnelIds, registrarPersonnelId);
 
-
+        // ساختن پاسخ برای ارسال
         Map<String, Object> response = Map.of("encouragements", encouragements);
 
-
+        // ارسال پاسخ به همراه وضعیت 200 (OK)
         return ResponseEntity.ok(response);
     }
+
 
     // POST Method: Create New Encouragement
 
