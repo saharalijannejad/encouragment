@@ -13,6 +13,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.math.BigDecimal;
 import java.util.*;
 
 @RestController
@@ -26,8 +27,15 @@ public class EncouragementReasonTypeController {
     }
 
     @GetMapping("/results")
-    public ResponseEntity<List<ResultDTO>> getResults() {
-        return ResponseEntity.ok(encouragementReasonTypeService.getResults());
+    public ResponseEntity<List<ResultDTO>> getResults(
+            @RequestParam(required = false) String reasonTitle,
+            @RequestParam(required = false) String typeTitle,
+            @RequestParam(required = false) BigDecimal maxAmount,
+            @RequestParam(required = false) Integer maxDuration,
+            @RequestParam(required = false) String durationType
+    ) {
+        List<ResultDTO> results = encouragementReasonTypeService.getResults(reasonTitle, typeTitle, maxAmount, maxDuration, durationType);
+        return ResponseEntity.ok(results);
     }
 
 

@@ -29,39 +29,39 @@ public class EncouragementReasonTypeService {
     @Autowired
     private EncouragementTypeRepository typerepository;
 
-    public List<ResultDTO> getResults() {
+    public List<ResultDTO> getResults(String reasonTitle, String typeTitle, BigDecimal maxAmount, Integer maxDuration, String durationType) {
+        // ساخت Specification برای فیلتر کردن
+        Specification<EncouragementReasonType> specification = EncouragementReasonTypeSpecification.searchByFilters(
+                reasonTitle, typeTitle, maxAmount, maxDuration, durationType
+        );
 
-        List<EncouragementReason> reasons = reasonrepository.findAll();
-
-
-        List<EncouragementReasonType> reasonTypes = reasonTypeRepository.findAll();
-
+        // دریافت داده‌های فیلتر شده
+        List<EncouragementReasonType> reasonTypes = reasonTypeRepository.findAll(specification);
 
         Map<UUID, EncouragementType> typeMap = typerepository.findAll().stream()
                 .collect(Collectors.toMap(EncouragementType::getEncouragementTypeId, types -> types));
 
+        return reasonTypes.stream()
+                .collect(Collectors.groupingBy(EncouragementReasonType::getEncouragementReasonId))
+                .entrySet()
+                .stream()
+                .map(entry -> {
+                    UUID reasonId = entry.getKey();
+                    List<EncouragementReasonType> filteredReasonTypes = entry.getValue();
 
-        return reasons.stream()
-                .map(reason -> {
+                    EncouragementReason reason = reasonrepository.findById(reasonId).orElse(null);
+                    if (reason == null) return null;
+
                     ResultDTO resultDTO = new ResultDTO();
-
-
                     ReasonDTO reasonDTO = new ReasonDTO();
                     reasonDTO.setReasonId(reason.getEncouragementReasonId());
                     reasonDTO.setReasonTitle(reason.getEncouragementReasonTitle());
                     resultDTO.setReason(reasonDTO);
 
-
-                    List<TypeDTO> typeList = reasonTypes.stream()
-                            .filter(rt -> rt.getEncouragementReasonId() != null && rt.getEncouragementReasonId().equals(reason.getEncouragementReasonId()))
+                    List<TypeDTO> typeList = filteredReasonTypes.stream()
                             .map(rt -> {
-
                                 EncouragementType type = typeMap.get(rt.getEncouragementTypeId());
-
-
-                                if (type == null) {
-                                    return null;
-                                }
+                                if (type == null) return null;
 
                                 TypeDTO typeDTO = new TypeDTO();
                                 typeDTO.setTypeId(type.getEncouragementTypeId());
@@ -71,13 +71,10 @@ public class EncouragementReasonTypeService {
                                 typeDTO.setDurationType(rt.getDurationType());
                                 return typeDTO;
                             })
-                            .filter(Objects::nonNull) // حذف مقدار null از لیست
+                            .filter(Objects::nonNull)
                             .collect(Collectors.toList());
 
-
-                    if (typeList.isEmpty()) {
-                        return null;
-                    }
+                    if (typeList.isEmpty()) return null;
 
                     resultDTO.setTypes(typeList);
                     return resultDTO;
@@ -85,6 +82,7 @@ public class EncouragementReasonTypeService {
                 .filter(Objects::nonNull)
                 .collect(Collectors.toList());
     }
+
 
     private void checkForDuplicateType(UUID reasonId, UUID typeId, UUID reasonTypeId) {
 
