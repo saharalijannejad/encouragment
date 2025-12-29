@@ -13,4 +13,7 @@ public interface EncouragementTypeRepository extends JpaRepository<Encouragement
 {
     Optional<EncouragementType> findByEncouragementTypeTitle(String title);
     List<EncouragementType> findAll();
+    Optional<EncouragementType> findByEncouragementTypeId(UUID encouragementTypeId);
+
+
 }

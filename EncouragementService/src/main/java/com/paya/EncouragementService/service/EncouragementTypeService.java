@@ -108,6 +108,11 @@ public class EncouragementTypeService {
     }
 
 
+    public UUID getEncouragementTypeIdByTitle(String typeTitle) {
+        return repository.findByTypeTitle(typeTitle)
+                .map(EncouragementType::getEncouragementTypeId)
+                .orElse(null);  // اگر پیدا نشد null برمی‌گرداند
+    }
 
 
 }

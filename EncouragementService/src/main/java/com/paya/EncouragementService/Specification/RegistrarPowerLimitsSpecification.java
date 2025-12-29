@@ -1,13 +1,28 @@
 package com.paya.EncouragementService.Specification;
 
 import com.paya.EncouragementService.entity.RegistrarPowerLimits;
+import com.paya.EncouragementService.service.EncouragementTypeService;
 import org.springframework.data.jpa.domain.Specification;
+import org.springframework.beans.factory.annotation.Autowired;
+
+import java.util.UUID;
 
 public class RegistrarPowerLimitsSpecification {
 
-    public static Specification<RegistrarPowerLimits> filterByEncouragementTypeId(String encouragementTypeId) {
-        return (root, query, criteriaBuilder) ->
-                encouragementTypeId == null ? null : criteriaBuilder.equal(root.get("encouragementTypeId"), encouragementTypeId);
+    @Autowired
+    private static EncouragementTypeService encouragementTypeService;
+
+    public static Specification<RegistrarPowerLimits> filterByEncouragementTypeId(String typeTitle) {
+        return (root, query, criteriaBuilder) -> {
+            if (typeTitle == null) {
+                return null;
+            }
+            UUID encouragementTypeId = encouragementTypeService.getEncouragementTypeIdByTitle(typeTitle);
+            if (encouragementTypeId == null) {
+                return null; // اگر نوع تشویق پیدا نشد هیچ داده‌ای برنگردانیم
+            }
+            return criteriaBuilder.equal(root.get("encouragementTypeId"), encouragementTypeId);
+        };
     }
 
     public static Specification<RegistrarPowerLimits> filterByGradeId(String gradeId) {

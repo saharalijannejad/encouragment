@@ -23,19 +23,13 @@ public class RegistrarPowerLimitsController {
     }
 
     @GetMapping("/get")
-    public ResponseEntity<PowerLimitsResultDTO> getRegistrarPowerLimits() {
-
-        UUID defaultGradeId = UUID.randomUUID();
-        UUID defaultPositionId = UUID.randomUUID();
-
-        PowerLimitsResultDTO result = registrarPowerLimitsService.getRegistrarPowerLimits(defaultGradeId, defaultPositionId);
+    public ResponseEntity<PowerLimitsResultDTO> getRegistrarPowerLimits(@RequestParam UUID gradeId, @RequestParam UUID positionId, @RequestParam(required = false) String typeTitle) {
+        PowerLimitsResultDTO result = registrarPowerLimitsService.getRegistrarPowerLimits(gradeId, positionId, typeTitle);
         return ResponseEntity.ok(result);
     }
 
-
     @PostMapping("/update")
     public ResponseEntity<PowerLimitsResultDTO> updateRegistrarPowerLimits(@RequestBody PowerLimitsRequestDTO requestDTO) {
-
         PowerLimitsResultDTO updatedResult = registrarPowerLimitsService.updateRegistrarPowerLimits(requestDTO);
         return ResponseEntity.ok(updatedResult);
     }

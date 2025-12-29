@@ -10,8 +10,17 @@ import java.util.Optional;
 import java.util.UUID;
 
 @Repository
-public interface RegistrarPowerLimitsRepository extends JpaRepository<RegistrarPowerLimits, UUID> {
-    List<RegistrarPowerLimits> findByGradeIdAndJobPositionId(UUID gradeId, UUID jobPositionId);
+public interface RegistrarPowerLimitsRepository extends JpaRepository<RegistrarPowerLimits, UUID> ,JpaSpecificationExecutor<RegistrarPowerLimits> {
+
     void deleteByEncouragementTypeId(UUID encouragementTypeId);
+
+    // متد برای جستجو بر اساس gradeId
+    List<RegistrarPowerLimits> findByGradeId(UUID gradeId);
+
+    // متد برای جستجو بر اساس positionId
+    List<RegistrarPowerLimits> findByJobPositionId(UUID positionId);
+
+    // متد برای جستجو بر اساس هر دو
+    List<RegistrarPowerLimits> findByGradeIdAndJobPositionId(UUID gradeId, UUID jobPositionId);
 
 }
